@@ -79,15 +79,15 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-  <div class="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-semibold border border-slate-200">
-    <button type="button" onclick="setLanguage('vi')" class="lang-btn-vi px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition">
-      🇻🇳 Tiếng Việt
-    </button>
-    <button type="button" onclick="setLanguage('zh')" class="lang-btn-zh px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-900 transition">
-      🇹🇼 繁體中文
-    </button>
-  </div>
-</div>
+         <div class="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-semibold border border-slate-200">
+          <button type="button" onclick="setLanguage('vi')" class="lang-btn-vi px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition">
+          🇻🇳 Tiếng Việt
+         </button>
+           <button type="button" onclick="setLanguage('zh')" class="lang-btn-zh px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-900 transition">
+           🇹🇼 繁體中文
+         </button>
+           </div>
+         </div>
       </div>
     </header>
 
@@ -191,7 +191,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-cyan-600 transition"></i>
           </button>
 
-          <button type="button" onclick="quickActionTeachers()" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-sky-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <button type="button" onclick="window.openTeachersModal()" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-sky-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-base shrink-0">
                 <i class="fa-solid fa-graduation-cap"></i>
@@ -1075,6 +1075,7 @@
           <label data-i18n="accRoleLabel" class="block text-[11px] font-semibold text-slate-600 mb-1">Vai trò</label>
           <select id="newAccRole" onchange="toggleStaffAssignFields()" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white">
             <option value="OFFICER" data-i18n="optOfficer">Cán bộ tầng</option>
+            <option value="ASSISTANT_TEACHER" data-i18n="optAssistantTeacher">Trợ lý / Phó chủ nhiệm</option>
             <option value="DORM_TEACHER" data-i18n="optDormTeacher">GV quản lý KTX</option>
             <option value="HOMEROOM_TEACHER" data-i18n="optHomeroomTeacher">GV chủ nhiệm</option>
           </select>
@@ -1111,10 +1112,21 @@
           </select>
         </div>
         <div id="teacherAssignWrap" class="hidden sm:col-span-2">
-          <label data-i18n="lblClass" class="block text-[11px] font-semibold text-slate-600 mb-1">Lớp chủ nhiệm</label>
-          <input id="newAccClass" type="text" placeholder="VD: Lớp B" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white" />
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Các lớp phụ trách (1 GV nhiều lớp — cách nhau bởi dấu phẩy)</label>
+          <input id="newAccClasses" type="text" placeholder="VD: 國專餐飲秋二乙, 智工南向二甲" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white">
         </div>
-        <div>
+        <div id="rolePermissionWrap" class="hidden sm:col-span-6 bg-white p-2.5 rounded-lg border border-slate-200">
+        <div class="text-[11px] font-semibold text-slate-600 mb-1.5">Phân quyền truy cập chức năng (Admin tự chọn)</div>
+         <div id="rolePermissionChecks" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 text-xs">
+          <label class="flex items-center gap-1.5"><input type="checkbox" value="attendance" checked> Điểm danh</label>
+          <label class="flex items-center gap-1.5"><input type="checkbox" value="leave" checked> Nghỉ qua đêm</label>
+          <label class="flex items-center gap-1.5"><input type="checkbox" value="repair" checked> Báo sửa chữa</label>
+          <label class="flex items-center gap-1.5"><input type="checkbox" value="students" checked> QL Sinh viên</label>
+          <label class="flex items-center gap-1.5"><input type="checkbox" value="officers"> Cán bộ &amp; TT</label>
+          <label class="flex items-center gap-1.5"><input type="checkbox" value="stats"> Thống kê</label>
+        </div>
+      </div>
+        <div class="sm:col-span-6">
           <button type="submit" data-i18n="addAccBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold py-2 rounded-lg shadow transition">
             Thêm TK
           </button>
@@ -1138,7 +1150,32 @@
       </div>
     </div>
   </div>
-  
+  <div id="teachersModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+  <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-center border-b pb-3">
+      <h2 class="text-lg font-bold text-slate-800">Quản Lý Giáo Viên &amp; Danh Sách Lớp Phụ Trách</h2>
+      <button type="button" onclick="window.closeTeachersModal()" class="text-slate-400 hover:text-slate-600">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="border border-slate-200 rounded-xl p-3 space-y-2">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Danh sách giáo viên</div>
+        <div id="teacherListContainer" class="divide-y divide-slate-100 max-h-80 overflow-y-auto"></div>
+      </div>
+      <div class="border border-slate-200 rounded-xl p-3 space-y-3">
+        <div class="flex items-center justify-between">
+          <div id="selectedTeacherTitle" class="text-sm font-bold text-slate-800">Chọn một giáo viên để xem lớp</div>
+        </div>
+        <div id="selectedTeacherClassesList" class="flex flex-wrap gap-2 min-h-[60px]"></div>
+        <div class="flex gap-2 pt-2 border-t border-slate-100">
+          <input id="newTeacherClassInput" type="text" placeholder="Thêm mã lớp (VD: 國專餐飲秋二乙)" class="flex-1 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+          <button type="button" onclick="window.addClassToSelectedTeacher()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold">Thêm lớp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <!-- Modal Cài Đặt Hệ Thống -->
 <div id="systemSettingsModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
   <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
@@ -2091,31 +2128,31 @@
         window.quickNav("entryExitSection");
       }
     };
-window.openSystemSettingsModal = function() {
-  const isAdmin = currentUser && currentUser.role === "ADMIN";
-  const isStudent = currentUser && currentUser.role === "STUDENT";
+    window.openSystemSettingsModal = function() {
+     const isAdmin = currentUser && currentUser.role === "ADMIN";
+     const isStudent = currentUser && currentUser.role === "STUDENT";
 
-  document.getElementById("sysSetAddStudentBtn")?.classList.toggle("hidden", !isAdmin);
-  document.getElementById("sysSetAccountsBtn")?.classList.toggle("hidden", !isAdmin);
-  document.getElementById("sysSetCurfewBtn")?.classList.toggle("hidden", !isAdmin);
-  document.getElementById("sysSetImportBtn")?.classList.toggle("hidden", !isAdmin);
-  document.getElementById("sysSetTemplateBtn")?.classList.toggle("hidden", !isAdmin);
-  document.getElementById("sysSetExportBtn")?.classList.toggle("hidden", isStudent);
+     document.getElementById("sysSetAddStudentBtn")?.classList.toggle("hidden", !isAdmin);
+     document.getElementById("sysSetAccountsBtn")?.classList.toggle("hidden", !isAdmin);
+     document.getElementById("sysSetCurfewBtn")?.classList.toggle("hidden", !isAdmin);
+     document.getElementById("sysSetImportBtn")?.classList.toggle("hidden", !isAdmin);
+     document.getElementById("sysSetTemplateBtn")?.classList.toggle("hidden", !isAdmin);
+     document.getElementById("sysSetExportBtn")?.classList.toggle("hidden", isStudent);
 
-  document.getElementById("systemSettingsModal").classList.remove("hidden");
-  document.getElementById("systemSettingsModal").classList.add("flex");
-};
+     document.getElementById("systemSettingsModal").classList.remove("hidden");
+     document.getElementById("systemSettingsModal").classList.add("flex");
+    };
 
-window.closeSystemSettingsModal = function() {
-  document.getElementById("systemSettingsModal").classList.add("hidden");
-  document.getElementById("systemSettingsModal").classList.remove("flex");
-};
+    window.closeSystemSettingsModal = function() {
+     document.getElementById("systemSettingsModal").classList.add("hidden");
+     document.getElementById("systemSettingsModal").classList.remove("flex");
+    };
     window.quickActionSettings = function() {
-  if (typeof window.openSystemSettingsModal === "function") {
-    window.openSystemSettingsModal();
-  } else {
-    window.openChangePasswordModal();
-  }
+     if (typeof window.openSystemSettingsModal === "function") {
+       window.openSystemSettingsModal();
+    } else {
+      window.openChangePasswordModal();
+   }
 };
 
     function isHomeroomTeacherRole(role) {
@@ -2950,7 +2987,7 @@ window.closeSystemSettingsModal = function() {
       });
 
       const query = (document.getElementById("studentMgmtSearchInput")?.value || "").trim().toLowerCase();
-const listInTab = scopedAllResidents
+      const listInTab = scopedAllResidents
   .filter(r => {
     if (getResidentStatus(r) !== activeStudentMgmtTab) return false;
     if (!query) return true;
@@ -3257,12 +3294,45 @@ const listInTab = scopedAllResidents
     };
 
     window.toggleStaffAssignFields = function() {
-      const role = document.getElementById("newAccRole").value;
-      document.getElementById("officerAssignWrap").classList.toggle("hidden", role !== "OFFICER");
-      document.getElementById("dormTeacherAssignWrap").classList.toggle("hidden", role !== "DORM_TEACHER");
-      document.getElementById("teacherAssignWrap").classList.toggle("hidden", role !== "HOMEROOM_TEACHER");
-    };
+  const role = document.getElementById("newAccRole")?.value || "OFFICER";
+  document.getElementById("officerAssignWrap")?.classList.toggle("hidden", role !== "OFFICER");
+  document.getElementById("dormTeacherAssignWrap")?.classList.toggle("hidden", role !== "DORM_TEACHER");
+  const isClassTeacher = role === "HOMEROOM_TEACHER" || role === "ASSISTANT_TEACHER";
+  document.getElementById("teacherAssignWrap")?.classList.toggle("hidden", !isClassTeacher);
+  document.getElementById("rolePermissionWrap")?.classList.toggle("hidden", role !== "DORM_TEACHER" && role !== "STUDENT");
+};
 
+function getSelectedRolePermissions() {
+  const perms = {};
+  document.querySelectorAll('#rolePermissionChecks input[type="checkbox"]').forEach(cb => {
+    perms[cb.value] = cb.checked;
+  });
+  return perms;
+}
+
+function parseAssignedClasses(rawText) {
+  return String(rawText || "")
+    .split(/[,;，；\n]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+function isAssignedToClass(user, className) {
+  if (!user) return false;
+  if (user.role === "ADMIN" || user.role === "DORM_TEACHER") return true;
+  const list = Array.isArray(user.assignedClasses)
+    ? user.assignedClasses
+    : (user.assignedClass ? [user.assignedClass] : []);
+  return Boolean(className) && list.includes(String(className).trim());
+}
+
+function canAccessFeature(user, featureKey) {
+  if (!user) return false;
+  if (user.role === "ADMIN") return true;
+  if (user.permissions && typeof user.permissions[featureKey] === "boolean") {
+    return user.permissions[featureKey];
+  }
+  return true;
+}
     window.addStaffAccount = function(e) {
       e.preventDefault();
       const role = document.getElementById("newAccRole").value;
@@ -3283,20 +3353,29 @@ const listInTab = scopedAllResidents
       };
 
       if (role === "OFFICER") {
-        newAcc.assignedBuilding = document.getElementById("newAccBuilding").value;
-        newAcc.assignedFloor = document.getElementById("newAccFloor").value;
-      } else if (role === "DORM_TEACHER") {
-        newAcc.assignedBuilding = document.getElementById("newAccDormBuilding").value;
-      } else if (role === "HOMEROOM_TEACHER") {
-        newAcc.assignedClass = document.getElementById("newAccClass").value.trim() || "Lớp A";
-      }
+  newAcc.assignedBuilding = document.getElementById("newAccBuilding")?.value || "";
+  newAcc.assignedFloor = document.getElementById("newAccFloor")?.value || "";
+} else if (role === "DORM_TEACHER") {
+  newAcc.assignedBuilding = document.getElementById("newAccDormBuilding")?.value || "ALL";
+  newAcc.permissions = typeof getSelectedRolePermissions === "function"
+    ? getSelectedRolePermissions()
+    : {};
+} else if (role === "HOMEROOM_TEACHER" || role === "ASSISTANT_TEACHER") {
+  const rawClassVal =
+    document.getElementById("newAccClasses")?.value ??
+    document.getElementById("newAccClass")?.value ??
+    "";
+  const classes = parseAssignedClasses(rawClassVal);
+  newAcc.assignedClasses = classes;
+  newAcc.assignedClass = classes[0] || "";
+}
 
-      staffAccounts.push(newAcc);
-      persistAllState(true);
-      document.getElementById("newAccUsername").value = "";
-      document.getElementById("newAccDisplayName").value = "";
-      document.getElementById("newAccClass").value = "";
-      renderAccountsTable();
+staffAccounts.push(newAcc);
+persistAllState(true);
+document.getElementById("newAccUsername").value = "";
+document.getElementById("newAccDisplayName").value = "";
+const classInputEl = document.getElementById("newAccClasses") || document.getElementById("newAccClass");
+if (classInputEl) classInputEl.value = "";
       renderTable();
     };
 
@@ -3905,9 +3984,9 @@ const listInTab = scopedAllResidents
         }
         return list.filter(r => r.building === currentUser.assignedBuilding);
       }
-      if (isHomeroomTeacherRole(currentUser.role)) {
-        return list.filter(r => (r.className || "").trim().toLowerCase() === (currentUser.assignedClass || "").trim().toLowerCase());
-      }
+      if (isHomeroomTeacherRole(currentUser.role) || currentUser.role === "ASSISTANT_TEACHER") {
+  return list.filter(r => isAssignedToClass(currentUser, r.className));
+}
       if (currentUser.role === "STUDENT") {
         return list.filter(r => (r.studentId || "").trim().toLowerCase() === (currentUser.studentId || "").trim().toLowerCase());
       }
@@ -4906,6 +4985,118 @@ window.clearRequestPhoto = function() {
         renderTable();
       }
     }, 30000);
+    let selectedTeacherUsername = null;
+
+function getTeacherClassList(acc) {
+  if (Array.isArray(acc.assignedClasses) && acc.assignedClasses.length > 0) {
+    return acc.assignedClasses;
+  }
+  return acc.assignedClass ? [acc.assignedClass] : [];
+}
+
+window.openTeachersModal = function() {
+  if (!currentUser || currentUser.role !== "ADMIN") return;
+  const teachers = (typeof staffAccounts !== "undefined" ? staffAccounts : []).filter(a =>
+    ["HOMEROOM_TEACHER", "ASSISTANT_TEACHER", "DORM_TEACHER"].includes(a.role)
+  );
+  selectedTeacherUsername = teachers[0]?.username || null;
+  renderTeachersModalList(teachers);
+  renderSelectedTeacherClasses(teachers);
+  const modal = document.getElementById("teachersModal");
+  modal?.classList.remove("hidden");
+  modal?.classList.add("flex");
+};
+
+window.closeTeachersModal = function() {
+  const modal = document.getElementById("teachersModal");
+  modal?.classList.add("hidden");
+  modal?.classList.remove("flex");
+};
+
+window.selectTeacherForClasses = function(username) {
+  selectedTeacherUsername = username;
+  const teachers = (typeof staffAccounts !== "undefined" ? staffAccounts : []).filter(a =>
+    ["HOMEROOM_TEACHER", "ASSISTANT_TEACHER", "DORM_TEACHER"].includes(a.role)
+  );
+  renderTeachersModalList(teachers);
+  renderSelectedTeacherClasses(teachers);
+};
+
+function renderTeachersModalList(teachers) {
+  const box = document.getElementById("teacherListContainer");
+  if (!box) return;
+  if (!teachers.length) {
+    box.innerHTML = `<div class="py-4 text-xs text-slate-400 text-center">Chưa có tài khoản giáo viên</div>`;
+    return;
+  }
+  box.innerHTML = teachers.map(t => {
+    const active = t.username === selectedTeacherUsername;
+    const clsCount = getTeacherClassList(t).length;
+    return `
+      <button type="button" onclick="window.selectTeacherForClasses('${escapeHTML(t.username)}')"
+        class="w-full text-left px-3 py-2.5 flex items-center justify-between text-xs ${active ? "bg-indigo-50 text-indigo-700 font-semibold" : "hover:bg-slate-50 text-slate-700"}">
+        <div>
+          <div>${escapeHTML(t.displayName || t.username)} <span class="text-slate-400">(${escapeHTML(t.username)})</span></div>
+          <div class="text-[11px] text-slate-500">${escapeHTML(t.role)}</div>
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">${clsCount} lớp</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderSelectedTeacherClasses(teachers) {
+  const titleEl = document.getElementById("selectedTeacherTitle");
+  const listEl = document.getElementById("selectedTeacherClassesList");
+  const teacher = teachers.find(t => t.username === selectedTeacherUsername);
+  if (!teacher) {
+    if (titleEl) titleEl.textContent = "Chọn một giáo viên để xem lớp";
+    if (listEl) listEl.innerHTML = "";
+    return;
+  }
+  if (titleEl) titleEl.textContent = `Lớp phụ trách của ${teacher.displayName || teacher.username}`;
+  const classes = getTeacherClassList(teacher);
+  if (!listEl) return;
+  if (!classes.length) {
+    listEl.innerHTML = `<span class="text-xs text-slate-400">Chưa gán lớp nào</span>`;
+    return;
+  }
+  listEl.innerHTML = classes.map(cls => `
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-medium">
+      ${escapeHTML(cls)}
+      <button type="button" onclick="window.removeClassFromSelectedTeacher('${escapeHTML(cls).replace(/'/g, "\\'")}')" class="text-rose-500 hover:text-rose-700">×</button>
+    </span>
+  `).join("");
+}
+
+window.addClassToSelectedTeacher = function() {
+  const input = document.getElementById("newTeacherClassInput");
+  const added = typeof parseAssignedClasses === "function"
+    ? parseAssignedClasses(input?.value)
+    : String(input?.value || "").split(",").map(s => s.trim()).filter(Boolean);
+  if (!added.length || !selectedTeacherUsername) return;
+  const teacher = staffAccounts.find(a => a.username === selectedTeacherUsername);
+  if (!teacher) return;
+  const merged = Array.from(new Set([...getTeacherClassList(teacher), ...added]));
+  teacher.assignedClasses = merged;
+  teacher.assignedClass = merged[0] || "";
+  if (input) input.value = "";
+  if (typeof persistAllState === "function") persistAllState(true);
+  if (typeof renderAccountsTable === "function") renderAccountsTable();
+  window.selectTeacherForClasses(selectedTeacherUsername);
+};
+
+window.removeClassFromSelectedTeacher = function(className) {
+  if (!selectedTeacherUsername) return;
+  const teacher = staffAccounts.find(a => a.username === selectedTeacherUsername);
+  if (!teacher) return;
+  const next = getTeacherClassList(teacher).filter(c => c !== className);
+  teacher.assignedClasses = next;
+  teacher.assignedClass = next[0] || "";
+  if (typeof persistAllState === "function") persistAllState(true);
+  if (typeof renderAccountsTable === "function") renderAccountsTable();
+  window.selectTeacherForClasses(selectedTeacherUsername);
+};
   </script>
 </body>
 </html>
