@@ -79,50 +79,15 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <div class="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-semibold border border-slate-200">
-            <button type="button" onclick="setLanguage('vi')" class="lang-btn-vi px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition">
-              🇻🇳 Tiếng Việt
-            </button>
-            <button type="button" onclick="setLanguage('zh')" class="lang-btn-zh px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-900 transition">
-              🇹🇼 繁體中文
-            </button>
-          </div>
-
-          <button id="btnManageAccounts" onclick="openAccountsModal()" class="hidden bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5">
-            <i class="fa-solid fa-users-gear"></i>
-            <span data-i18n="manageAccountsBtn">Tài khoản & Phân tầng</span>
-          </button>
-
-          <button onclick="openChangePasswordModal()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5">
-            <i class="fa-solid fa-key"></i>
-            <span data-i18n="changePassBtn">Đổi mật khẩu</span>
-          </button>
-
-          <button id="btnImportCSV" onclick="triggerImportCSV()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5">
-            <i class="fa-solid fa-file-import"></i>
-            <span data-i18n="importBtn">Nhập CSV</span>
-          </button>
-
-          <button id="btnDownloadTemplate" onclick="downloadTemplateCSV()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5" data-i18n-title="templateTitle" title="Tải file CSV mẫu">
-            <i class="fa-solid fa-file-arrow-down"></i>
-            <span data-i18n="templateBtn">File Mẫu</span>
-          </button>
-
-          <button id="btnExportCSV" onclick="exportCSV()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5">
-            <i class="fa-solid fa-file-excel"></i>
-            <span data-i18n="exportBtn">Xuất CSV</span>
-          </button>
-
-          <button id="btnAddStudent" onclick="openModal()" class="bg-slate-900 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
-            <i class="fa-solid fa-plus"></i>
-            <span data-i18n="addBtn">Thêm Sinh Viên</span>
-          </button>
-
-          <button onclick="logout()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5" data-i18n-title="logoutBtn" title="Đăng xuất">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            <span data-i18n="logoutBtn">Đăng xuất</span>
-          </button>
-        </div>
+  <div class="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-semibold border border-slate-200">
+    <button type="button" onclick="setLanguage('vi')" class="lang-btn-vi px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition">
+      🇻🇳 Tiếng Việt
+    </button>
+    <button type="button" onclick="setLanguage('zh')" class="lang-btn-zh px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-900 transition">
+      🇹🇼 繁體中文
+    </button>
+  </div>
+</div>
       </div>
     </header>
 
@@ -148,14 +113,14 @@
             <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-indigo-600 transition"></i>
           </button>
 
-          <button type="button" onclick="quickNav('attendanceSection', true)" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-indigo-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <button type="button" onclick="quickNav('studentManagementSection', true)" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-indigo-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base shrink-0">
                 <i class="fa-solid fa-users"></i>
               </div>
               <div>
-                <div data-i18n="qaStudents" class="font-semibold text-slate-900 text-sm">Sinh viên</div>
-                <div data-i18n="qaStudentsDesc" class="text-xs text-slate-400 mt-0.5">Danh sách & hồ sơ nội trú</div>
+                <div data-i18n="qaStudents" class="font-semibold text-slate-900 text-sm">Quản lý sinh viên</div>
+                <div data-i18n="qaStudentsDesc" class="text-xs text-slate-400 mt-0.5">Đang ở, đã chuyển ra & thực tập</div>
               </div>
             </div>
             <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-indigo-600 transition"></i>
@@ -295,7 +260,7 @@
       <!-- Thống kê nhanh điểm danh -->
       <div id="statsSection" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-          <p data-i18n="statTotal" class="text-xs text-slate-500 font-medium">Tổng số sinh viên</p>
+          <p data-i18n="statTotal" class="text-xs text-slate-500 font-medium">Cần điểm danh (Đang ở)</p>
           <p id="statTotal" class="text-2xl font-bold text-slate-900 mt-1">0</p>
         </div>
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
@@ -380,6 +345,9 @@
             <select id="filterFloor" onchange="onFloorSelectChange(this.value)" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="ALL" data-i18n="allFloors">Tất cả tầng</option>
             </select>
+            <select id="filterRoom" onchange="renderTable()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+  <option value="ALL">Tất cả phòng / 全部房號</option>
+</select>
             <select id="filterAttendance" onchange="renderTable()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="ALL" data-i18n="allAttendance">Tất cả điểm danh</option>
               <option value="UNMARKED" data-i18n="attUnmarked">Chưa điểm danh</option>
@@ -431,6 +399,74 @@
             <i class="fa-regular fa-folder-open text-3xl mb-2"></i>
             <p data-i18n="emptyText" class="text-sm">Chưa có dữ liệu phù hợp.</p>
           </div>
+        </div>
+      </section>
+
+      <!-- ================= MỤC RIÊNG: QUẢN LÝ SINH VIÊN (ĐANG Ở / ĐÃ DỌN RA NGOÀI / ĐI THỰC TẬP) ================= -->
+      <section id="studentManagementSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base shrink-0 mt-0.5">
+              <i class="fa-solid fa-users-gear"></i>
+            </span>
+            <div>
+              <h2 data-i18n="studentMgmtTitle" class="text-base font-bold text-slate-900">Quản Lý Sinh Viên (Đang Ở · Đã Dọn Ra Ngoài · Đi Thực Tập)</h2>
+              <p data-i18n="studentMgmtSubtitle" class="text-xs text-slate-500">Sinh viên đã dọn ra ngoài hoặc đi thực tập ngoài trường sẽ tự động ẩn khỏi danh sách điểm danh ngày.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnAddStudentInSection" type="button" onclick="openModal()" class="hidden bg-slate-900 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i>
+              <span data-i18n="addBtn">Thêm Sinh Viên</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs trạng thái & ô tìm kiếm -->
+        <div class="px-5 py-3 bg-slate-50/80 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" id="studentStatusTabs">
+            <button type="button" id="tabStatus_ACTIVE" onclick="setStudentMgmtTab('ACTIVE')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-indigo-600 text-white border-indigo-600 shadow-sm">
+              <i class="fa-solid fa-bed"></i>
+              <span data-i18n="tabActiveResidents">Đang ở nội trú</span>
+              <span id="badgeCount_ACTIVE" class="px-1.5 py-0.2 rounded-full text-[11px] bg-white/20 text-white">0</span>
+            </button>
+
+            <button type="button" id="tabStatus_MOVED_OUT" onclick="setStudentMgmtTab('MOVED_OUT')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-white text-slate-700 border-slate-300 hover:bg-rose-50 hover:border-rose-300">
+              <i class="fa-solid fa-person-walking-arrow-right text-rose-600"></i>
+              <span data-i18n="tabMovedOutResidents">Đã dọn ra ngoài</span>
+              <span id="badgeCount_MOVED_OUT" class="px-1.5 py-0.2 rounded-full text-[11px] bg-rose-100 text-rose-700">0</span>
+            </button>
+
+            <button type="button" id="tabStatus_INTERNSHIP" onclick="setStudentMgmtTab('INTERNSHIP')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-white text-slate-700 border-slate-300 hover:bg-sky-50 hover:border-sky-300">
+              <i class="fa-solid fa-briefcase text-sky-600"></i>
+              <span data-i18n="tabInternshipResidents">Đi thực tập ngoài trường</span>
+              <span id="badgeCount_INTERNSHIP" class="px-1.5 py-0.2 rounded-full text-[11px] bg-sky-100 text-sky-700">0</span>
+            </button>
+          </div>
+
+          <div class="relative w-full lg:w-72">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+            <input id="studentMgmtSearchInput" type="text" oninput="renderStudentManagementSection()" data-i18n-placeholder="studentMgmtSearchPlaceholder" placeholder="Tìm tên, mã SV, phòng, nơi thực tập..." class="w-full pl-8 pr-3 py-1.5 border border-slate-300 bg-white rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
+                <th data-i18n="colRoom" class="py-3 px-4">Tòa / Tầng / Phòng</th>
+                <th data-i18n="colStudent" class="py-3 px-4">Họ Tên & Lớp</th>
+                <th data-i18n="colResidencyStatus" class="py-3 px-4">Trạng Thái Cư Trú</th>
+                <th data-i18n="colResidencyDetail" class="py-3 px-4">Chi Tiết (Dọn Ra / Thực Tập / Ghi Chú)</th>
+                <th id="colStudentMgmtActionHeader" data-i18n="colAction" class="py-3 px-4 text-right">Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="studentMgmtTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+        <div id="studentMgmtEmptyState" class="hidden py-8 text-center text-slate-400 text-xs" data-i18n="studentMgmtEmptyText">
+          Không có sinh viên nào trong mục này.
         </div>
       </section>
 
@@ -797,9 +833,9 @@
     </div>
   </div>
 
-  <!-- Modal Thêm / Sửa Sinh Viên (Admin) -->
+  <!-- Modal Thêm / Sửa Sinh Viên (Đang ở / Đã dọn ra ngoài / Đi thực tập ngoài trường) -->
   <div id="formModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-3">
         <h2 id="modalTitle" class="text-lg font-bold text-slate-800">Thêm Sinh Viên Nội Trú</h2>
         <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600">
@@ -836,16 +872,101 @@
             <input id="studentId" type="text" required data-i18n-placeholder="idPlaceholder" placeholder="VD: B1120101" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
           </div>
         </div>
-        <div>
-          <label data-i18n="lblClass" class="block text-xs font-semibold text-slate-600 mb-1">Lớp học</label>
-          <input id="className" type="text" required placeholder="VD: Lớp A" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label data-i18n="lblClass" class="block text-xs font-semibold text-slate-600 mb-1">Lớp học</label>
+            <input id="className" type="text" required placeholder="VD: Lớp A" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label data-i18n="lblResidencyStatus" class="block text-xs font-semibold text-slate-600 mb-1">Trạng thái cư trú</label>
+            <select id="residencyStatus" onchange="toggleResidencyExtraFields()" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-sm bg-white font-semibold">
+              <option value="ACTIVE" data-i18n="statusActiveLabel">Đang ở nội trú</option>
+              <option value="MOVED_OUT" data-i18n="statusMovedOutLabel">Đã dọn ra ngoài</option>
+              <option value="INTERNSHIP" data-i18n="statusInternshipLabel">Đi thực tập ngoài trường</option>
+            </select>
+          </div>
         </div>
+
+        <!-- Trường bổ sung khi Đã dọn ra ngoài -->
+        <div id="movedOutFields" class="hidden bg-rose-50/70 border border-rose-200 rounded-xl p-3 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label data-i18n="lblMoveOutDate" class="block text-[11px] font-semibold text-rose-800 mb-1">Ngày dọn ra ngoài</label>
+              <input id="moveOutDate" type="date" class="w-full border border-rose-200 bg-white rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label data-i18n="lblMoveOutReason" class="block text-[11px] font-semibold text-rose-800 mb-1">Lý do dọn ra</label>
+              <input id="moveOutReason" type="text" data-i18n-placeholder="moveOutReasonPlaceholder" placeholder="VD: Thuê trọ ngoài / Chuyển đi..." class="w-full border border-rose-200 bg-white rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Trường bổ sung khi Đi thực tập ngoài trường -->
+        <div id="internshipFields" class="hidden bg-sky-50/70 border border-sky-200 rounded-xl p-3 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label data-i18n="lblInternshipCompany" class="block text-[11px] font-semibold text-sky-900 mb-1">Nơi / Công ty thực tập</label>
+              <input id="internshipCompany" type="text" data-i18n-placeholder="internshipCompanyPlaceholder" placeholder="VD: Công ty TNHH ABC..." class="w-full border border-sky-200 bg-white rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label data-i18n="lblInternshipPeriod" class="block text-[11px] font-semibold text-sky-900 mb-1">Thời gian thực tập</label>
+              <input id="internshipPeriod" type="text" data-i18n-placeholder="internshipPeriodPlaceholder" placeholder="VD: 2026-11 ~ 2027-02" class="w-full border border-sky-200 bg-white rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+          </div>
+        </div>
+
         <div>
           <label data-i18n="lblNote" class="block text-xs font-semibold text-slate-600 mb-1">Ghi chú điểm danh</label>
           <textarea id="note" rows="2" data-i18n-placeholder="notePlaceholder" placeholder="VD: Ghi chú điểm danh / về muộn..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal()" data-i18n="cancelBtn" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl">Hủy</button>
+          <button type="submit" data-i18n="saveBtn" class="px-4 py-2 text-sm bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow">Lưu Thông Tin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Chuyển Nhanh Trạng Thái Dọn Ra Ngoài / Đi Thực Tập -->
+  <div id="quickStatusModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <div>
+          <h2 id="quickStatusModalTitle" class="text-lg font-bold text-slate-800">Cập Nhật Trạng Thái Sinh Viên</h2>
+          <p id="quickStatusStudentInfo" class="text-xs text-indigo-700 font-semibold mt-0.5"></p>
+        </div>
+        <button onclick="closeQuickStatusModal()" class="text-slate-400 hover:text-slate-600">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form onsubmit="submitQuickStatus(event)" class="space-y-3">
+        <input type="hidden" id="quickStatusResidentId" />
+        <input type="hidden" id="quickStatusTarget" />
+
+        <div id="quickMoveOutBox" class="hidden space-y-2.5">
+          <div>
+            <label data-i18n="lblMoveOutDate" class="block text-xs font-semibold text-slate-600 mb-1">Ngày dọn ra ngoài</label>
+            <input id="quickMoveOutDate" type="date" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label data-i18n="lblMoveOutReason" class="block text-xs font-semibold text-slate-600 mb-1">Lý do dọn ra ngoài</label>
+            <input id="quickMoveOutReason" type="text" required data-i18n-placeholder="moveOutReasonPlaceholder" placeholder="VD: Thuê trọ ngoài / Kết thúc ở KTX..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div id="quickInternshipBox" class="hidden space-y-2.5">
+          <div>
+            <label data-i18n="lblInternshipCompany" class="block text-xs font-semibold text-slate-600 mb-1">Nơi / Công ty thực tập ngoài trường</label>
+            <input id="quickInternshipCompany" type="text" required data-i18n-placeholder="internshipCompanyPlaceholder" placeholder="VD: Công ty TNHH..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label data-i18n="lblInternshipPeriod" class="block text-xs font-semibold text-slate-600 mb-1">Thời gian thực tập</label>
+            <input id="quickInternshipPeriod" type="text" data-i18n-placeholder="internshipPeriodPlaceholder" placeholder="VD: 2026-11 ~ 2027-02" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeQuickStatusModal()" data-i18n="cancelBtn" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl">Hủy</button>
           <button type="submit" data-i18n="saveBtn" class="px-4 py-2 text-sm bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow">Lưu Thông Tin</button>
         </div>
       </form>
@@ -883,7 +1004,20 @@
           <label id="reqTimeOrItemLabel" class="block text-xs font-semibold text-slate-600 mb-1">Hạng mục sửa chữa</label>
           <input id="reqMeta" type="text" placeholder="VD: Đèn bàn học / Điều hòa" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
         </div>
-
+        <div id="proofPhotoField" class="space-y-1.5">
+  <label id="reqPhotoLabel" class="block text-xs font-semibold text-slate-600">Ảnh bằng chứng (Chụp ảnh hoặc tải ảnh lên)</label>
+  <div class="flex flex-wrap items-center gap-2">
+    <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-300 transition inline-flex items-center gap-1.5">
+      <i class="fa-solid fa-camera text-indigo-600"></i>
+      <span>Chụp ảnh / Chọn ảnh</span>
+      <input id="reqPhotoInput" type="file" accept="image/*" capture="environment" onchange="handleRequestPhotoChange(event)" class="hidden" />
+    </label>
+    <button type="button" id="btnClearReqPhoto" onclick="clearRequestPhoto()" class="hidden text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-200">
+      Xóa ảnh
+    </button>
+  </div>
+  <img id="reqPhotoPreview" src="" alt="Preview" class="hidden mt-2 max-h-40 rounded-xl border border-slate-200 object-contain bg-slate-50 p-1" />
+</div>
         <div>
           <label id="reqDetailLabel" class="block text-xs font-semibold text-slate-600 mb-1">Lý do / Ghi chú</label>
           <textarea id="reqDetail" rows="3" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea>
@@ -1004,6 +1138,68 @@
       </div>
     </div>
   </div>
+  
+<!-- Modal Cài Đặt Hệ Thống -->
+<div id="systemSettingsModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+    <div class="flex justify-between items-center border-b pb-3">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-gear text-indigo-600"></i>
+        <h2 class="text-lg font-bold text-slate-800">Cài Đặt / 系統設定</h2>
+      </div>
+      <button type="button" onclick="closeSystemSettingsModal()" class="text-slate-400 hover:text-slate-600">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <button id="sysSetAddStudentBtn" type="button" onclick="closeSystemSettingsModal(); openModal();" class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition">
+        <i class="fa-solid fa-user-plus text-indigo-600"></i>
+        <span>Thêm Sinh Viên / 新增住宿生</span>
+      </button>
+
+      <button type="button" onclick="closeSystemSettingsModal(); openChangePasswordModal();" class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition">
+        <i class="fa-solid fa-key text-indigo-600"></i>
+        <span>Đổi mật khẩu / 修改密碼</span>
+      </button>
+
+      <button id="sysSetAccountsBtn" type="button" onclick="closeSystemSettingsModal(); openAccountsModal();" class="flex items-center gap-2.5 p-3 rounded-xl border border-amber-200 bg-amber-50/60 hover:bg-amber-100 text-left text-xs font-semibold text-amber-950 transition">
+        <i class="fa-solid fa-users-gear text-amber-700"></i>
+        <span>Tài khoản & Phân tầng</span>
+      </button>
+      <button id="sysSetCurfewBtn" type="button" onclick="closeSystemSettingsModal(); openCurfewSettingsModal();" class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition">
+        <i class="fa-solid fa-clock text-rose-600"></i>
+        <span>Giờ giới nghiêm / 門禁時間</span>
+      </button>
+
+      <button id="sysSetImportBtn" type="button" onclick="closeSystemSettingsModal(); triggerImportCSV();" class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition">
+        <i class="fa-solid fa-file-import text-emerald-600"></i>
+        <span>Nhập CSV / 匯入 CSV</span>
+      </button>
+
+      <button id="sysSetTemplateBtn" type="button" onclick="closeSystemSettingsModal(); downloadTemplateCSV();" class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition">
+        <i class="fa-solid fa-file-arrow-down text-sky-600"></i>
+        <span>File Mẫu / 範例檔</span>
+      </button>
+
+      <button id="sysSetExportBtn" type="button" onclick="closeSystemSettingsModal(); exportCSV();" class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition">
+        <i class="fa-solid fa-file-excel text-emerald-700"></i>
+        <span>Xuất CSV / 匯出名單</span>
+      </button>
+
+      <button type="button" onclick="closeSystemSettingsModal(); logout();" class="sm:col-span-2 flex items-center justify-center gap-2 p-3 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 transition">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Đăng xuất / 登出</span>
+      </button>
+    </div>
+
+    <div class="flex justify-end pt-2 border-t">
+      <button type="button" onclick="closeSystemSettingsModal()" class="px-4 py-2 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-xl">
+        Đóng / 關閉
+      </button>
+    </div>
+  </div>
+</div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -1018,7 +1214,46 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
+    function getFilteredManagementResidents(list) {
+     const inputEl =
+      document.getElementById("residentMgmtSearchInput") ||
+      document.getElementById("mgmtSearchInput") ||
+      document.querySelector('input[placeholder*="Tìm tên, mã SV, phòng"]');
 
+     const keyword = (inputEl ? inputEl.value : "").trim().toLowerCase();
+
+     const filtered = (Array.isArray(list) ? list : []).filter((r) => {
+      if (!keyword) return true;
+      const name = String(r.name || "").toLowerCase();
+      const sid = String(r.studentId || r.sid || r.id || "").toLowerCase();
+      const building = String(r.building || "").toLowerCase();
+      const floor = String(r.floor || "").toLowerCase();
+      const room = String(r.room || "").toLowerCase();
+      const cls = String(r.className || r.dept || "").toLowerCase();
+      const intern = String(r.internshipCompany || r.company || r.note || "").toLowerCase();
+
+      return (
+       name.includes(keyword) ||
+       sid.includes(keyword) ||
+       room.includes(keyword) ||
+       `${building} ${floor} ${room}`.includes(keyword) ||
+       cls.includes(keyword) ||
+       intern.includes(keyword)
+      );
+     });
+
+     if (typeof compareByBuildingFloorRoom === "function") {
+        filtered.sort(compareByBuildingFloorRoom);
+     } else {
+        filtered.sort((a, b) =>
+        String(a.building || "").localeCompare(String(b.building || ""), "zh-Hant") ||
+       (parseInt(a.floor, 10) || 0) - (parseInt(b.floor, 10) || 0) ||
+       String(a.room || "").localeCompare(String(b.room || ""), undefined, { numeric: true })
+       );
+      }
+
+      return filtered;
+    }
     const firebaseConfig = {
       apiKey: "AIzaSyCIOQ6WN78Y-9smbh-YagNjGSZOFfrp-K4",
       authDomain: "dorm-management-6c4bf.firebaseapp.com",
@@ -1051,8 +1286,8 @@
         quickActionsSubtitle: "Chức năng hệ thống thường dùng",
         qaAttendance: "Điểm danh",
         qaAttendanceDesc: "Điểm danh tối & khóa tầng",
-        qaStudents: "Sinh viên",
-        qaStudentsDesc: "Danh sách & hồ sơ nội trú",
+        qaStudents: "Quản lý sinh viên",
+        qaStudentsDesc: "Đang ở, đã chuyển ra & thực tập",
         qaRooms: "Phòng & Tầng",
         qaRoomsDesc: "Chọn tòa nhà & tầng quản lý",
         qaLeave: "Xin nghỉ qua đêm",
@@ -1075,9 +1310,9 @@
         roleLabel_HOMEROOM_TEACHER: "GV chủ nhiệm ({class})",
         roleLabel_TEACHER: "GV chủ nhiệm ({class})",
         roleLabel_STUDENT: "Sinh viên nội trú",
-        notice_ADMIN: "Quyền Admin: Điểm danh làm mới lúc 12:00 trưa. Bạn có thể tự cài đặt giờ giới nghiêm và mở khóa lại tầng nếu cần.",
-        notice_OFFICER: "Quyền Cán bộ tầng ({building} · {floor}): Điểm danh trong khung 22:30–00:00 (12:00 làm mới). Khi bấm Gửi điểm danh tầng, hệ thống sẽ khóa ngay phần điểm danh của tầng này.",
-        notice_DORM_TEACHER: "Quyền GV quản lý KTX ({buildingScope}): Theo dõi KTX và nhập chính xác Mã SV tại mục Lịch Sử Ra Vào khi sinh viên trở về KTX để chuyển sang Có mặt.",
+        notice_ADMIN: "Quyền Admin: Điểm danh làm mới lúc 12:00 trưa. SV đã dọn ra ngoài hoặc đi thực tập ngoài trường sẽ tự động ẩn khỏi danh sách điểm danh.",
+        notice_OFFICER: "Quyền Cán bộ tầng ({building} · {floor}): Điểm danh trong khung 22:30–00:00 (12:00 làm mới). SV đã dọn ra ngoài hoặc đi thực tập tự động ẩn khỏi danh sách điểm danh.",
+        notice_DORM_TEACHER: "Quyền GV quản lý KTX ({buildingScope}): Theo dõi KTX, quản lý SV dọn ra / thực tập và xác nhận SV trở về KTX.",
         notice_HOMEROOM_TEACHER: "Quyền GV chủ nhiệm ({class}): Chỉ hiển thị sinh viên thuộc {class} (chế độ chỉ xem).",
         notice_TEACHER: "Quyền GV chủ nhiệm ({class}): Chỉ hiển thị sinh viên thuộc {class} (chế độ chỉ xem).",
         notice_STUDENT: "Quyền Sinh viên: Có thể xin nghỉ qua đêm, đăng ký về muộn (12:00 – 22:00) hoặc đăng ký ra ngoài trong giờ giới nghiêm.",
@@ -1091,12 +1326,40 @@
         templateTitle: "Tải file CSV mẫu để điền danh sách",
         exportBtn: "Xuất CSV",
         addBtn: "Thêm Sinh Viên",
-        statTotal: "Tổng số sinh viên",
+        statTotal: "Cần điểm danh (Đang ở)",
         statAttUnmarked: "Chưa điểm danh",
         statAttPresent: "Có mặt ngày chọn",
         statAttAbsent: "Vắng mặt ngày chọn",
         statAttLate: "Về muộn (đã khóa)",
         statAttOnLeave: "Đang xin nghỉ ngoài",
+        studentMgmtTitle: "Quản Lý Sinh Viên (Đang Ở · Đã Dọn Ra Ngoài · Đi Thực Tập)",
+        studentMgmtSubtitle: "Sinh viên đã dọn ra ngoài hoặc đi thực tập ngoài trường sẽ tự động ẩn khỏi danh sách điểm danh ngày.",
+        studentMgmtSearchPlaceholder: "Tìm tên, mã SV, phòng, nơi thực tập...",
+        tabActiveResidents: "Đang ở nội trú",
+        tabMovedOutResidents: "Đã dọn ra ngoài",
+        tabInternshipResidents: "Đi thực tập ngoài trường",
+        colResidencyStatus: "Trạng Thái Cư Trú",
+        colResidencyDetail: "Chi Tiết (Dọn Ra / Thực Tập / Ghi Chú)",
+        studentMgmtEmptyText: "Không có sinh viên nào trong mục này.",
+        lblResidencyStatus: "Trạng thái cư trú",
+        statusActiveLabel: "Đang ở nội trú",
+        statusMovedOutLabel: "Đã dọn ra ngoài",
+        statusInternshipLabel: "Đi thực tập ngoài trường",
+        lblMoveOutDate: "Ngày dọn ra ngoài",
+        lblMoveOutReason: "Lý do dọn ra ngoài",
+        moveOutReasonPlaceholder: "VD: Thuê trọ ngoài / Chuyển đi...",
+        lblInternshipCompany: "Nơi / Công ty thực tập",
+        internshipCompanyPlaceholder: "VD: Công ty TNHH...",
+        lblInternshipPeriod: "Thời gian thực tập",
+        internshipPeriodPlaceholder: "VD: 2026-11 ~ 2027-02",
+        btnMarkMovedOut: "Chuyển ra ngoài",
+        btnMarkInternship: "Đi thực tập",
+        btnRestoreActive: "Quay lại ở KTX",
+        quickMoveOutTitle: "Xác Nhận Sinh Viên Dọn Ra Ngoài",
+        quickInternshipTitle: "Chuyển Sinh Viên Đi Thực Tập Ngoài Trường",
+        movedOutBadge: "Đã dọn ra ngoài",
+        internshipBadge: "Đi thực tập (Miễn điểm danh)",
+        activeBadge: "Đang ở nội trú",
         attDateLabel: "Phiên điểm danh tối (12:00 làm mới):",
         todayBtn: "Phiên hiện tại",
         attWindowOpen: "Đang mở điểm danh (22:30 - 00:00)",
@@ -1136,7 +1399,7 @@
         colAttendance: "Điểm Danh Ngày",
         colNote: "Ghi Chú Điểm Danh",
         colAction: "Thao Tác",
-        emptyText: "Chưa có dữ liệu phù hợp.",
+        emptyText: "Chưa có sinh viên đang ở nội trú phù hợp để điểm danh.",
         lateSectionTitle: "Lịch Sử Ra Vào KTX (Theo Từng Ngày): Về Muộn & Ra Ngoài Giờ Giới Nghiêm",
         lateSectionSubtitle: "Hiển thị lịch sử ra vào theo từng ngày. Đăng ký về muộn (12:00 – 22:00) hoặc ra ngoài trong giờ giới nghiêm tự động chuyển điểm danh sang Về muộn.",
         entryExitDateLabel: "Ngày lịch sử ra vào:",
@@ -1277,7 +1540,7 @@
         editTitle: "Sửa",
         deleteTitle: "Xóa",
         confirmDelete: "Bạn có chắc muốn xóa hồ sơ này không?",
-        csvHeaders: ["Toa nha", "Tang", "So phong", "Ho ten", "Ma SV", "Lop", "Ghi chu"],
+        csvHeaders: ["Toa nha", "Tang", "So phong", "Ho ten", "Ma SV", "Lop", "Trang thai", "Ngay don ra", "Ly do don ra", "Noi thuc tap", "Thoi gian thuc tap", "Ghi chu"],
         csvFileName: "Danh_Sach_KTX.csv",
         attCsvHeaders: ["Phien diem danh", "Toa nha", "Tang", "So phong", "Ho ten", "Ma SV", "Lop", "Diem danh", "Ghi chu"],
         attCsvFileName: "Diem_Danh_KTX_{date}.csv",
@@ -1301,8 +1564,8 @@
         quickActionsSubtitle: "常用系統功能",
         qaAttendance: "點名",
         qaAttendanceDesc: "晚間點名與樓層鎖定",
-        qaStudents: "學生",
-        qaStudentsDesc: "住宿生名單與資料",
+        qaStudents: "學生管理",
+        qaStudentsDesc: "住宿中、已搬出與校外實習",
         qaRooms: "房間",
         qaRoomsDesc: "選擇棟別與樓層",
         qaLeave: "請假申請",
@@ -1325,9 +1588,9 @@
         roleLabel_HOMEROOM_TEACHER: "導師 / 班級老師 ({class})",
         roleLabel_TEACHER: "導師 / 班級老師 ({class})",
         roleLabel_STUDENT: "住宿生",
-        notice_ADMIN: "管理員權限：每日 12:00 重置點名。可自行設定門禁時段，亦可解鎖已送出之樓層。",
-        notice_OFFICER: "樓層幹部權限（{building} · {floor}）：每日 12:00 重置名單，22:30–00:00 進行點名。按下「送出樓層點名」確認後，該樓層點名將立即鎖定。",
-        notice_DORM_TEACHER: "宿舍管理老師權限（{buildingScope}）：可檢視宿舍狀態，並於學生返宿時輸入正確學號確認，自動解鎖並轉為出席。",
+        notice_ADMIN: "管理員權限：每日 12:00 重置點名。已搬出或校外實習學生會自動從點名單隱藏。",
+        notice_OFFICER: "樓層幹部權限（{building} · {floor}）：每日 12:00 重置名單，22:30–00:00 進行點名。已搬出或校外實習學生會自動從點名單隱藏。",
+        notice_DORM_TEACHER: "宿舍管理老師權限（{buildingScope}）：可檢視宿舍狀態、管理搬出/實習名單並確認學生返宿。",
         notice_HOMEROOM_TEACHER: "導師 / 班級老師權限（{class}）：僅顯示 {class} 住宿生資料（唯讀）。",
         notice_TEACHER: "導師 / 班級老師權限（{class}）：僅顯示 {class} 住宿生資料（唯讀）。",
         notice_STUDENT: "住宿生權限：可申請過夜請假、登記晚歸（12:00–22:00）或門禁時段外出。",
@@ -1341,12 +1604,40 @@
         templateTitle: "下載空白/範例 CSV 檔案",
         exportBtn: "匯出 CSV",
         addBtn: "新增住宿生",
-        statTotal: "住宿生總數",
+        statTotal: "應點名人數（住宿中）",
         statAttUnmarked: "尚未點名",
         statAttPresent: "當日出席",
         statAttAbsent: "當日缺席",
         statAttLate: "晚歸（已鎖定）",
         statAttOnLeave: "請假外宿中",
+        studentMgmtTitle: "學生管理（住宿中 · 已搬出 · 校外實習）",
+        studentMgmtSubtitle: "已搬出或校外實習學生將自動隱藏於每日點名單之外。",
+        studentMgmtSearchPlaceholder: "搜尋姓名、學號、房號、實習單位...",
+        tabActiveResidents: "住宿中",
+        tabMovedOutResidents: "已搬出",
+        tabInternshipResidents: "校外實習",
+        colResidencyStatus: "住宿狀態",
+        colResidencyDetail: "詳細資訊（搬出 / 實習 / 備註）",
+        studentMgmtEmptyText: "此分類目前沒有學生資料。",
+        lblResidencyStatus: "住宿狀態",
+        statusActiveLabel: "住宿中",
+        statusMovedOutLabel: "已搬出",
+        statusInternshipLabel: "校外實習",
+        lblMoveOutDate: "搬出日期",
+        lblMoveOutReason: "搬出原因",
+        moveOutReasonPlaceholder: "例：校外租屋 / 退宿...",
+        lblInternshipCompany: "實習單位 / 公司",
+        internshipCompanyPlaceholder: "例：XX 股份有限公司...",
+        lblInternshipPeriod: "實習期間",
+        internshipPeriodPlaceholder: "例：2026-11 ~ 2027-02",
+        btnMarkMovedOut: "標記搬出",
+        btnMarkInternship: "標記實習",
+        btnRestoreActive: "恢復住宿",
+        quickMoveOutTitle: "學生搬出登記",
+        quickInternshipTitle: "學生校外實習登記",
+        movedOutBadge: "已搬出",
+        internshipBadge: "校外實習（免點名）",
+        activeBadge: "住宿中",
         attDateLabel: "晚間點名場次（12:00 重置）：",
         todayBtn: "目前場次",
         attWindowOpen: "點名開放中（22:30 - 00:00）",
@@ -1386,7 +1677,7 @@
         colAttendance: "當日點名",
         colNote: "點名備註",
         colAction: "操作",
-        emptyText: "尚無符合的資料。",
+        emptyText: "尚無符合的住宿中學生可點名。",
         lateSectionTitle: "宿舍進出紀錄（依每日檢視）：晚歸與門禁時段外出",
         lateSectionSubtitle: "依日期篩選每日進出紀錄。登記晚歸（12:00–22:00）或門禁時段外出後，點名狀態自動轉為「晚歸」。",
         entryExitDateLabel: "進出紀錄日期：",
@@ -1527,7 +1818,7 @@
         editTitle: "編輯",
         deleteTitle: "刪除",
         confirmDelete: "確定要刪除此筆住宿資料嗎？",
-        csvHeaders: ["棟別", "樓層", "房號", "姓名", "學號", "班級", "備註"],
+        csvHeaders: ["棟別", "樓層", "房號", "姓名", "學號", "班級", "住宿狀態", "搬出日期", "搬出原因", "實習單位", "實習期間", "備註"],
         csvFileName: "宿舍住宿名單.csv",
         attCsvHeaders: ["點名場次", "棟別", "樓層", "房號", "姓名", "學號", "班級", "點名狀態", "備註"],
         attCsvFileName: "宿舍點名紀錄_{date}.csv",
@@ -1553,15 +1844,17 @@
     let currentUser = JSON.parse(sessionStorage.getItem("dorm_session_user_v1")) || null;
     let adminOverrideAttendanceOpen = false;
     let editingId = null;
+    let currentRequestPhotoData = "";
     let entryExitShowAllDates = false;
+    let activeStudentMgmtTab = "ACTIVE"; // ACTIVE | MOVED_OUT | INTERNSHIP
 
     let hasSelectedBuildingStep = false;
     let hasSelectedFloorStep = false;
 
     const defaultData = [
-      { id: "res_1", building: "華苑樓", floor: "1F", room: "101-1", name: "趙德原", studentId: "B112001", className: "Lớp A", note: "Hồ sơ đầy đủ" },
-      { id: "res_2", building: "華苑樓", floor: "2F", room: "205-2", name: "阮文歡", studentId: "B112002", className: "Lớp A", note: "" },
-      { id: "res_3", building: "志清樓", floor: "3F", room: "304-1", name: "陳小武", studentId: "B112003", className: "Lớp B", note: "" }
+      { id: "res_1", building: "華苑樓", floor: "1F", room: "101-1", name: "趙德原", studentId: "B112001", className: "Lớp A", status: "ACTIVE", moveOutDate: "", moveOutReason: "", internshipCompany: "", internshipPeriod: "", note: "Hồ sơ đầy đủ" },
+      { id: "res_2", building: "華苑樓", floor: "2F", room: "205-2", name: "阮文歡", studentId: "B112002", className: "Lớp A", status: "ACTIVE", moveOutDate: "", moveOutReason: "", internshipCompany: "", internshipPeriod: "", note: "" },
+      { id: "res_3", building: "志清樓", floor: "3F", room: "304-1", name: "陳小武", studentId: "B112003", className: "Lớp B", status: "ACTIVE", moveOutDate: "", moveOutReason: "", internshipCompany: "", internshipPeriod: "", note: "" }
     ];
 
     const defaultLeaveRequests = [
@@ -1597,26 +1890,72 @@
       return `${prefix}_${Date.now()}_${uidCounter}_${Math.random().toString(36).slice(2, 7)}`;
     }
 
+    function normalizeResidentRecord(r) {
+      if (!r || typeof r !== "object") return r;
+      let st = (r.status || "ACTIVE").toString().toUpperCase();
+      if (st !== "ACTIVE" && st !== "MOVED_OUT" && st !== "INTERNSHIP") {
+        st = "ACTIVE";
+      }
+      return {
+        ...r,
+        status: st,
+        moveOutDate: r.moveOutDate || "",
+        moveOutReason: r.moveOutReason || "",
+        internshipCompany: r.internshipCompany || "",
+        internshipPeriod: r.internshipPeriod || "",
+        note: r.note || ""
+      };
+    }
+
     function ensureUniqueResidentIds() {
-      if (!Array.isArray(residents)) return false;
+      if (!Array.isArray(residents)) {
+        residents = [];
+        return true;
+      }
       const seenIds = new Set();
       let changed = false;
 
-      residents.forEach((r) => {
-        if (!r || typeof r !== "object") return;
-        const currentKey = r.id !== undefined && r.id !== null ? String(r.id) : "";
-        if (!currentKey || seenIds.has(currentKey)) {
-          r.id = generateUniqueId("res");
+      residents = residents.map((r) => {
+        if (!r || typeof r !== "object") {
+          changed = true;
+          return null;
+        }
+        const normalized = normalizeResidentRecord(r);
+        if (
+          normalized.status !== r.status ||
+          normalized.moveOutDate !== (r.moveOutDate || "") ||
+          normalized.moveOutReason !== (r.moveOutReason || "") ||
+          normalized.internshipCompany !== (r.internshipCompany || "") ||
+          normalized.internshipPeriod !== (r.internshipPeriod || "")
+        ) {
           changed = true;
         }
-        seenIds.add(String(r.id));
-      });
+        const currentKey = normalized.id !== undefined && normalized.id !== null ? String(normalized.id) : "";
+        if (!currentKey || seenIds.has(currentKey)) {
+          normalized.id = generateUniqueId("res");
+          changed = true;
+        }
+        seenIds.add(String(normalized.id));
+        return normalized;
+      }).filter(Boolean);
 
       return changed;
     }
 
     if (ensureUniqueResidentIds()) {
       localStorage.setItem("dorm_residents_v5", JSON.stringify(residents));
+    }
+
+    function getResidentStatus(resident) {
+      if (!resident) return "ACTIVE";
+      const st = (resident.status || "ACTIVE").toString().toUpperCase();
+      if (st === "MOVED_OUT" || st === "INTERNSHIP") return st;
+      return "ACTIVE";
+    }
+
+    // Chỉ sinh viên đang ở nội trú (ACTIVE) mới tham gia điểm danh hàng ngày
+    function isResidentEligibleForAttendance(resident) {
+      return getResidentStatus(resident) === "ACTIVE";
     }
 
     let activeQuickModule = null;
@@ -1626,6 +1965,11 @@
         titleKey: "qaAttendance",
         descKey: "qaAttendanceDesc",
         icon: "fa-user-check"
+      },
+      studentManagementSection: {
+        titleKey: "qaStudents",
+        descKey: "qaStudentsDesc",
+        icon: "fa-users-gear"
       },
       leaveSection: {
         titleKey: "qaLeave",
@@ -1659,12 +2003,13 @@
       const subBar = document.getElementById("workspaceSubBar");
       const statsEl = document.getElementById("statsSection");
       const attEl = document.getElementById("attendanceSection");
+      const studentMgmtEl = document.getElementById("studentManagementSection");
       const leaveEl = document.getElementById("leaveSection");
       const entryEl = document.getElementById("entryExitSection");
       const officerEl = document.getElementById("officerManagementSection");
       const repairEl = document.getElementById("repairSection");
 
-      const managedSections = [statsEl, attEl, leaveEl, entryEl, officerEl, repairEl];
+      const managedSections = [statsEl, attEl, studentMgmtEl, leaveEl, entryEl, officerEl, repairEl];
 
       if (!activeQuickModule) {
         if (quickHomeCard) quickHomeCard.classList.remove("hidden");
@@ -1711,16 +2056,21 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    window.quickNav = function(sectionId, openAllForSearch = false) {
+    window.quickNav = function(sectionId, focusSearch = false) {
       activeQuickModule = sectionId;
       syncWorkspaceVisibility();
       if (typeof renderTable === "function" && currentUser) {
         renderTable();
       }
-      if (openAllForSearch && currentUser && currentUser.role === "ADMIN") {
+      if (focusSearch) {
         setTimeout(() => {
-          const searchEl = document.getElementById("searchInput");
-          if (searchEl) searchEl.focus();
+          const mgmtSearch = document.getElementById("studentMgmtSearchInput");
+          if (sectionId === "studentManagementSection" && mgmtSearch) {
+            mgmtSearch.focus();
+          } else {
+            const searchEl = document.getElementById("searchInput");
+            if (searchEl) searchEl.focus();
+          }
         }, 50);
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1741,14 +2091,32 @@
         window.quickNav("entryExitSection");
       }
     };
+window.openSystemSettingsModal = function() {
+  const isAdmin = currentUser && currentUser.role === "ADMIN";
+  const isStudent = currentUser && currentUser.role === "STUDENT";
 
+  document.getElementById("sysSetAddStudentBtn")?.classList.toggle("hidden", !isAdmin);
+  document.getElementById("sysSetAccountsBtn")?.classList.toggle("hidden", !isAdmin);
+  document.getElementById("sysSetCurfewBtn")?.classList.toggle("hidden", !isAdmin);
+  document.getElementById("sysSetImportBtn")?.classList.toggle("hidden", !isAdmin);
+  document.getElementById("sysSetTemplateBtn")?.classList.toggle("hidden", !isAdmin);
+  document.getElementById("sysSetExportBtn")?.classList.toggle("hidden", isStudent);
+
+  document.getElementById("systemSettingsModal").classList.remove("hidden");
+  document.getElementById("systemSettingsModal").classList.add("flex");
+};
+
+window.closeSystemSettingsModal = function() {
+  document.getElementById("systemSettingsModal").classList.add("hidden");
+  document.getElementById("systemSettingsModal").classList.remove("flex");
+};
     window.quickActionSettings = function() {
-      if (currentUser && currentUser.role === "ADMIN") {
-        window.openCurfewSettingsModal();
-      } else {
-        window.openChangePasswordModal();
-      }
-    };
+  if (typeof window.openSystemSettingsModal === "function") {
+    window.openSystemSettingsModal();
+  } else {
+    window.openChangePasswordModal();
+  }
+};
 
     function isHomeroomTeacherRole(role) {
       return role === "HOMEROOM_TEACHER" || role === "TEACHER";
@@ -1938,7 +2306,7 @@
     }
 
     function getActiveOvernightLeave(resident, dateStr = getSelectedDate()) {
-      if (!resident || !dateStr) return null;
+      if (!resident || !dateStr || !isResidentEligibleForAttendance(resident)) return null;
       const rId = String(resident.id);
       return (leaveRequests || []).find(lv => {
         if (String(lv.residentId) !== rId) return false;
@@ -2242,7 +2610,7 @@
       return bVal !== "ALL" && hasSelectedBuildingStep && hasSelectedFloorStep;
     }
 
-    function renderBuildingAndFloorSteps(scopedList) {
+    function renderBuildingAndFloorSteps(scopedAttendanceResidents) {
       const tabsBar = document.getElementById("buildingTabsBar");
       const tabsList = document.getElementById("buildingTabsList");
       const floorStepBar = document.getElementById("floorStepBar");
@@ -2257,12 +2625,12 @@
       tabsBar.classList.remove("hidden");
       const activeBuilding = document.getElementById("filterBuilding").value;
 
-      const extraBuildings = scopedList
+      const extraBuildings = scopedAttendanceResidents
         .map(r => r.building)
         .filter(b => b && !buildingsList.includes(b));
       const allBuildings = [...buildingsList, ...new Set(extraBuildings)];
 
-      const allCount = scopedList.length;
+      const allCount = scopedAttendanceResidents.length;
       const allBtnCls = activeBuilding === "ALL"
         ? "bg-slate-900 text-white shadow-sm border-slate-900"
         : "bg-white text-slate-700 border-slate-300 hover:bg-indigo-50 hover:border-indigo-300";
@@ -2275,7 +2643,7 @@
       `;
 
       allBuildings.forEach(bName => {
-        const count = scopedList.filter(r => r.building === bName).length;
+        const count = scopedAttendanceResidents.filter(r => r.building === bName).length;
         const isActive = activeBuilding === bName && hasSelectedBuildingStep;
         const btnCls = isActive
           ? "bg-slate-900 text-white shadow-sm border-slate-900"
@@ -2295,7 +2663,7 @@
 
       if (activeBuilding !== "ALL" && hasSelectedBuildingStep) {
         floorStepBar.classList.remove("hidden");
-        const inBuilding = scopedList.filter(r => r.building === activeBuilding);
+        const inBuilding = scopedAttendanceResidents.filter(r => r.building === activeBuilding);
         const activeFloor = document.getElementById("filterFloor").value;
         const allFloors = getAllFloorsList();
 
@@ -2392,6 +2760,7 @@
       const canMarkAttendance = isAdmin || isOfficer;
       const isStudent = role === "STUDENT";
       const canCreateRequests = isAdmin || isOfficer || isStudent;
+      const canManageStudents = isAdmin || isDormTeacher;
 
       let roleBadgeText = t("roleLabel_" + role);
       if (role === "OFFICER") {
@@ -2439,6 +2808,8 @@
       document.getElementById("btnImportCSV").classList.toggle("hidden", !isAdmin);
       document.getElementById("btnDownloadTemplate").classList.toggle("hidden", !isAdmin);
       document.getElementById("btnAddStudent").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btnAddStudentInSection").classList.toggle("hidden", !isAdmin);
+      document.getElementById("colStudentMgmtActionHeader").classList.toggle("hidden", !canManageStudents);
       document.getElementById("btnExportCSV").classList.toggle("hidden", isStudent);
       document.getElementById("btnMarkAllPresent").classList.toggle("hidden", !canMarkAttendance);
       document.getElementById("btnExportAttendance").classList.toggle("hidden", isStudent);
@@ -2454,6 +2825,244 @@
       document.getElementById("btnRegisterLate").classList.toggle("hidden", !canRegisterAnyEntry);
 
       renderTable();
+    }
+
+    // ================= QUẢN LÝ TRẠNG THÁI SINH VIÊN (ĐANG Ở / ĐÃ DỌN RA NGOÀI / ĐI THỰC TẬP) =================
+    window.setStudentMgmtTab = function(tabName) {
+      if (!["ACTIVE", "MOVED_OUT", "INTERNSHIP"].includes(tabName)) return;
+      activeStudentMgmtTab = tabName;
+      renderStudentManagementSection(getScopedResidents());
+    };
+
+    function toggleResidencyExtraFields() {
+      const st = document.getElementById("residencyStatus").value;
+      document.getElementById("movedOutFields").classList.toggle("hidden", st !== "MOVED_OUT");
+      document.getElementById("internshipFields").classList.toggle("hidden", st !== "INTERNSHIP");
+      if (st === "MOVED_OUT" && !document.getElementById("moveOutDate").value) {
+        document.getElementById("moveOutDate").value = getSelectedDate();
+      }
+    }
+
+    window.openQuickStatusModal = function(residentId, targetStatus) {
+      if (!currentUser || (currentUser.role !== "ADMIN" && !isDormTeacherRole(currentUser.role))) return;
+      const res = residents.find(r => String(r.id) === String(residentId));
+      if (!res) return;
+
+      document.getElementById("quickStatusResidentId").value = String(res.id);
+      document.getElementById("quickStatusTarget").value = targetStatus;
+      document.getElementById("quickStatusStudentInfo").textContent =
+        `${res.name} (${res.studentId}) · ${res.building} ${res.floor} ${res.room}`;
+
+      const moveBox = document.getElementById("quickMoveOutBox");
+      const internBox = document.getElementById("quickInternshipBox");
+
+      if (targetStatus === "MOVED_OUT") {
+        document.getElementById("quickStatusModalTitle").textContent = t("quickMoveOutTitle");
+        moveBox.classList.remove("hidden");
+        internBox.classList.add("hidden");
+        document.getElementById("quickMoveOutDate").value = res.moveOutDate || getSelectedDate();
+        document.getElementById("quickMoveOutReason").value = res.moveOutReason || "";
+        document.getElementById("quickMoveOutReason").required = true;
+        document.getElementById("quickInternshipCompany").required = false;
+      } else if (targetStatus === "INTERNSHIP") {
+        document.getElementById("quickStatusModalTitle").textContent = t("quickInternshipTitle");
+        moveBox.classList.add("hidden");
+        internBox.classList.remove("hidden");
+        document.getElementById("quickInternshipCompany").value = res.internshipCompany || "";
+        document.getElementById("quickInternshipPeriod").value = res.internshipPeriod || "";
+        document.getElementById("quickInternshipCompany").required = true;
+        document.getElementById("quickMoveOutReason").required = false;
+      }
+
+      document.getElementById("quickStatusModal").classList.remove("hidden");
+      document.getElementById("quickStatusModal").classList.add("flex");
+    };
+
+    window.closeQuickStatusModal = function() {
+      document.getElementById("quickStatusModal").classList.add("hidden");
+      document.getElementById("quickStatusModal").classList.remove("flex");
+    };
+
+    window.submitQuickStatus = function(e) {
+      e.preventDefault();
+      if (!currentUser || (currentUser.role !== "ADMIN" && !isDormTeacherRole(currentUser.role))) return;
+      const rId = document.getElementById("quickStatusResidentId").value;
+      const targetStatus = document.getElementById("quickStatusTarget").value;
+      const idx = residents.findIndex(r => String(r.id) === String(rId));
+      if (idx === -1) return;
+
+      if (targetStatus === "MOVED_OUT") {
+        residents[idx].status = "MOVED_OUT";
+        residents[idx].moveOutDate = document.getElementById("quickMoveOutDate").value || getSelectedDate();
+        residents[idx].moveOutReason = document.getElementById("quickMoveOutReason").value.trim();
+        activeStudentMgmtTab = "MOVED_OUT";
+      } else if (targetStatus === "INTERNSHIP") {
+        residents[idx].status = "INTERNSHIP";
+        residents[idx].internshipCompany = document.getElementById("quickInternshipCompany").value.trim();
+        residents[idx].internshipPeriod = document.getElementById("quickInternshipPeriod").value.trim();
+        activeStudentMgmtTab = "INTERNSHIP";
+      }
+
+      persistAllState(true);
+      window.closeQuickStatusModal();
+      renderTable();
+    };
+
+    window.restoreResidentToActive = function(residentId) {
+      if (!currentUser || (currentUser.role !== "ADMIN" && !isDormTeacherRole(currentUser.role))) return;
+      const idx = residents.findIndex(r => String(r.id) === String(residentId));
+      if (idx === -1) return;
+      residents[idx].status = "ACTIVE";
+      activeStudentMgmtTab = "ACTIVE";
+      persistAllState(true);
+      renderTable();
+    };
+
+    function renderStudentManagementSection(scopedAllResidents = getScopedResidents()) {
+      const countActive = scopedAllResidents.filter(r => getResidentStatus(r) === "ACTIVE").length;
+      const countMovedOut = scopedAllResidents.filter(r => getResidentStatus(r) === "MOVED_OUT").length;
+      const countInternship = scopedAllResidents.filter(r => getResidentStatus(r) === "INTERNSHIP").length;
+
+      const bActive = document.getElementById("badgeCount_ACTIVE");
+      const bMovedOut = document.getElementById("badgeCount_MOVED_OUT");
+      const bIntern = document.getElementById("badgeCount_INTERNSHIP");
+      if (bActive) bActive.textContent = countActive;
+      if (bMovedOut) bMovedOut.textContent = countMovedOut;
+      if (bIntern) bIntern.textContent = countInternship;
+
+      const tabsConfig = [
+        { key: "ACTIVE", activeCls: "px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-indigo-600 text-white border-indigo-600 shadow-sm", badgeCls: "px-1.5 py-0.2 rounded-full text-[11px] bg-white/20 text-white" },
+        { key: "MOVED_OUT", activeCls: "px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-rose-600 text-white border-rose-600 shadow-sm", badgeCls: "px-1.5 py-0.2 rounded-full text-[11px] bg-white/20 text-white" },
+        { key: "INTERNSHIP", activeCls: "px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-sky-600 text-white border-sky-600 shadow-sm", badgeCls: "px-1.5 py-0.2 rounded-full text-[11px] bg-white/20 text-white" }
+      ];
+
+      tabsConfig.forEach(cfg => {
+        const btn = document.getElementById("tabStatus_" + cfg.key);
+        const badge = document.getElementById("badgeCount_" + cfg.key);
+        if (!btn || !badge) return;
+        if (activeStudentMgmtTab === cfg.key) {
+          btn.className = cfg.activeCls;
+          badge.className = cfg.badgeCls;
+        } else {
+          btn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
+          badge.className = "px-1.5 py-0.2 rounded-full text-[11px] bg-slate-100 text-slate-700";
+        }
+      });
+
+      const query = (document.getElementById("studentMgmtSearchInput")?.value || "").trim().toLowerCase();
+const listInTab = scopedAllResidents
+  .filter(r => {
+    if (getResidentStatus(r) !== activeStudentMgmtTab) return false;
+    if (!query) return true;
+    const building = String(r.building || "").toLowerCase();
+    const floor = String(r.floor || "").toLowerCase();
+    const room = String(r.room || "").toLowerCase();
+    const fullRoom = `${building} ${floor} ${room}`.trim();
+    return (
+      (r.name || "").toLowerCase().includes(query) ||
+      (r.studentId || "").toLowerCase().includes(query) ||
+      room.includes(query) ||
+      fullRoom.includes(query) ||
+      (r.className || "").toLowerCase().includes(query) ||
+      (r.internshipCompany || "").toLowerCase().includes(query) ||
+      (r.moveOutReason || "").toLowerCase().includes(query) ||
+      (r.note || "").toLowerCase().includes(query)
+    );
+  })
+  .sort((a, b) => {
+    if (typeof compareByBuildingFloorRoom === "function") {
+      return compareByBuildingFloorRoom(a, b);
+    }
+    return (
+      String(a.building || "").localeCompare(String(b.building || ""), "zh-Hant") ||
+      (parseInt(a.floor, 10) || 0) - (parseInt(b.floor, 10) || 0) ||
+      String(a.room || "").localeCompare(String(b.room || ""), undefined, { numeric: true })
+    );
+  });
+
+      const tbody = document.getElementById("studentMgmtTableBody");
+      const emptyEl = document.getElementById("studentMgmtEmptyState");
+      const canManage = currentUser && (currentUser.role === "ADMIN" || isDormTeacherRole(currentUser.role));
+      const isAdmin = currentUser && currentUser.role === "ADMIN";
+
+      if (listInTab.length === 0) {
+        tbody.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+
+      tbody.innerHTML = listInTab.map(res => {
+        const st = getResidentStatus(res);
+        const safeId = String(res.id).replace(/'/g, "\\'");
+
+        let statusBadgeHTML = "";
+        let detailHTML = "";
+
+        if (st === "MOVED_OUT") {
+          statusBadgeHTML = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200 inline-flex items-center gap-1"><i class="fa-solid fa-person-walking-arrow-right text-[11px]"></i>${t("movedOutBadge")}</span>`;
+          const datePart = res.moveOutDate ? `<div class="text-xs font-semibold text-rose-700">${t("lblMoveOutDate")}: ${escapeHTML(res.moveOutDate)}</div>` : "";
+          const reasonPart = res.moveOutReason ? `<div class="text-xs text-slate-700">${t("lblMoveOutReason")}: ${escapeHTML(res.moveOutReason)}</div>` : "";
+          const notePart = res.note ? `<div class="text-xs text-slate-500">${escapeHTML(res.note)}</div>` : "";
+          detailHTML = (datePart + reasonPart + notePart) || `<span class="text-slate-400 text-xs">-</span>`;
+        } else if (st === "INTERNSHIP") {
+          statusBadgeHTML = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 border border-sky-200 inline-flex items-center gap-1"><i class="fa-solid fa-briefcase text-[11px]"></i>${t("internshipBadge")}</span>`;
+          const compPart = res.internshipCompany ? `<div class="text-xs font-semibold text-sky-800">${t("lblInternshipCompany")}: ${escapeHTML(res.internshipCompany)}</div>` : "";
+          const perPart = res.internshipPeriod ? `<div class="text-xs text-slate-700">${t("lblInternshipPeriod")}: ${escapeHTML(res.internshipPeriod)}</div>` : "";
+          const notePart = res.note ? `<div class="text-xs text-slate-500">${escapeHTML(res.note)}</div>` : "";
+          detailHTML = (compPart + perPart + notePart) || `<span class="text-slate-400 text-xs">-</span>`;
+        } else {
+          statusBadgeHTML = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 inline-flex items-center gap-1"><i class="fa-solid fa-bed text-[11px]"></i>${t("activeBadge")}</span>`;
+          detailHTML = res.note ? `<div class="text-xs text-slate-600">${escapeHTML(res.note)}</div>` : `<span class="text-slate-400 text-xs">-</span>`;
+        }
+
+        let actionButtonsHTML = "";
+        if (canManage) {
+          if (st === "ACTIVE") {
+            actionButtonsHTML += `
+              <button type="button" onclick="openQuickStatusModal('${safeId}', 'MOVED_OUT')" class="text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-lg transition">
+                ${t("btnMarkMovedOut")}
+              </button>
+              <button type="button" onclick="openQuickStatusModal('${safeId}', 'INTERNSHIP')" class="text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-lg transition">
+                ${t("btnMarkInternship")}
+              </button>
+            `;
+          } else {
+            actionButtonsHTML += `
+              <button type="button" onclick="restoreResidentToActive('${safeId}')" class="text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg transition">
+                ${t("btnRestoreActive")}
+              </button>
+            `;
+          }
+          if (isAdmin) {
+            actionButtonsHTML += `
+              <button type="button" onclick="editStudent('${safeId}')" class="text-indigo-600 hover:text-indigo-800 p-1.5 rounded hover:bg-indigo-50" title="${t("editTitle")}">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button type="button" onclick="deleteStudent('${safeId}')" class="text-rose-500 hover:text-rose-700 p-1.5 rounded hover:bg-rose-50" title="${t("deleteTitle")}">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            `;
+          }
+        }
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4">
+              <span class="font-semibold text-indigo-700">${escapeHTML(res.building)}</span>
+              <div class="text-xs text-slate-500">${t("floorPrefix")} ${escapeHTML(res.floor || "1F")} · ${t("roomPrefix")} ${escapeHTML(res.room || "-")}</div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-semibold text-slate-800">${escapeHTML(res.name || "-")}</div>
+              <div class="text-xs font-mono text-indigo-600">${escapeHTML(res.studentId || "-")} · ${t("classPrefix")}: ${escapeHTML(res.className || "-")}</div>
+            </td>
+            <td class="py-3 px-4">${statusBadgeHTML}</td>
+            <td class="py-3 px-4">${detailHTML}</td>
+            ${canManage ? `<td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">${actionButtonsHTML}</td>` : ""}
+          </tr>
+        `;
+      }).join("");
     }
 
     window.openCurfewSettingsModal = function() {
@@ -2493,7 +3102,7 @@
         return;
       }
 
-      const scoped = getScopedResidents();
+      const scoped = getAttendanceEligibleResidents();
       if (scoped.length === 0) return;
 
       document.getElementById("curfewOutModalDesc").textContent = t("curfewOutModalDesc")
@@ -2532,7 +3141,7 @@
 
       const residentId = String(document.getElementById("curfewOutResidentId").value);
       const resident = residents.find(r => String(r.id) === residentId);
-      if (!resident) return;
+      if (!resident || !isResidentEligibleForAttendance(resident)) return;
 
       const leaveTime = document.getElementById("curfewOutLeaveTime").value || getCurrentHHMM();
       const expectedTime = document.getElementById("curfewOutExpectedTime").value || "23:30";
@@ -2839,7 +3448,7 @@
       const tbody = document.getElementById("officerLiveTableBody");
       tbody.innerHTML = officers.map(off => {
         const floorStudents = (residents || []).filter(r =>
-          r.building === off.assignedBuilding && r.floor === off.assignedFloor
+          r.building === off.assignedBuilding && r.floor === off.assignedFloor && isResidentEligibleForAttendance(r)
         );
         const totalFloor = floorStudents.length;
         const unmarkedFloor = floorStudents.filter(r => getAttendanceStatus(r) === "UNMARKED").length;
@@ -2909,10 +3518,9 @@
       renderTable();
     };
 
-    // Các hàm điều khiển lọc theo từng ngày ở mục Lịch sử ra vào
     window.onEntryExitDateChange = function() {
       entryExitShowAllDates = false;
-      renderEntryExitSection(getScopedResidents());
+      renderEntryExitSection(getAttendanceEligibleResidents());
     };
 
     window.shiftEntryExitDate = function(deltaDays) {
@@ -2926,7 +3534,7 @@
       const d = String(dt.getDate()).padStart(2, "0");
       if (inputEl) inputEl.value = `${y}-${m}-${d}`;
       entryExitShowAllDates = false;
-      renderEntryExitSection(getScopedResidents());
+      renderEntryExitSection(getAttendanceEligibleResidents());
     };
 
     window.setEntryExitToday = function() {
@@ -2934,12 +3542,12 @@
       const inputEl = document.getElementById("entryExitDateInput");
       if (inputEl) inputEl.value = activeSession;
       entryExitShowAllDates = false;
-      renderEntryExitSection(getScopedResidents());
+      renderEntryExitSection(getAttendanceEligibleResidents());
     };
 
     window.toggleEntryExitAllDates = function() {
       entryExitShowAllDates = !entryExitShowAllDates;
-      renderEntryExitSection(getScopedResidents());
+      renderEntryExitSection(getAttendanceEligibleResidents());
     };
 
     function getSelectedDate() {
@@ -2949,6 +3557,7 @@
     }
 
     function isResidentLateLocked(resident, dateStr = getSelectedDate()) {
+      if (!isResidentEligibleForAttendance(resident)) return false;
       const rKey = String(resident.id);
       const dayMap = attendanceRecords && attendanceRecords[dateStr];
       if (dayMap && dayMap[rKey] === "LATE") {
@@ -2979,6 +3588,7 @@
 
     function canModifyResident(resident) {
       if (!currentUser || !canActAttendanceNow()) return false;
+      if (!isResidentEligibleForAttendance(resident)) return false;
       if (getActiveOvernightLeave(resident, getSelectedDate())) return false;
       if (isResidentLateLocked(resident)) return false;
       if (isFloorSubmittedLocked(resident)) return false;
@@ -3029,7 +3639,7 @@
         alert(t("lateRegClosedAlert"));
         return;
       }
-      const scoped = getScopedResidents();
+      const scoped = getAttendanceEligibleResidents();
       if (scoped.length === 0) return;
 
       const selectEl = document.getElementById("lateResidentId");
@@ -3056,7 +3666,7 @@
       }
       const residentId = String(document.getElementById("lateResidentId").value);
       const resident = residents.find(r => String(r.id) === residentId);
-      if (!resident) return;
+      if (!resident || !isResidentEligibleForAttendance(resident)) return;
 
       const expectedTime = document.getElementById("lateExpectedTime").value || "23:00";
       const reason = document.getElementById("lateReasonInput").value.trim();
@@ -3162,7 +3772,7 @@
       const rawSid = inputEl.value.trim();
       if (!rawSid) return;
 
-      const scoped = getScopedResidents();
+      const scoped = getAttendanceEligibleResidents();
       const exactMatches = scoped.filter(
         r => (r.studentId || "").trim().toLowerCase() === rawSid.toLowerCase()
       );
@@ -3304,33 +3914,82 @@
       return list;
     }
 
-    function getFilteredResidents() {
-      const scoped = getScopedResidents();
-      if (currentUser && (currentUser.role === "STUDENT" || isHomeroomTeacherRole(currentUser.role))) {
-        return scoped;
-      }
-
-      const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
-      const buildingFilter = document.getElementById("filterBuilding").value;
-      const floorFilter = document.getElementById("filterFloor").value;
-      const attFilter = document.getElementById("filterAttendance").value;
-
-      return scoped.filter(item => {
-        const matchKeyword = !keyword ||
-          (item.name || "").toLowerCase().includes(keyword) ||
-          (item.studentId || "").toLowerCase().includes(keyword) ||
-          (item.room || "").toLowerCase().includes(keyword) ||
-          (item.className || "").toLowerCase().includes(keyword);
-        const matchBuilding = buildingFilter === "ALL" || item.building === buildingFilter;
-        const matchFloor = floorFilter === "ALL" || (item.floor || "1F").toUpperCase() === floorFilter;
-        const attStatus = getAttendanceStatus(item);
-        const matchAtt = attFilter === "ALL" || attStatus === attFilter;
-        return matchKeyword && matchBuilding && matchFloor && matchAtt;
-      });
+    // Sinh viên đang ở nội trú (loại trừ Đã dọn ra ngoài và Đi thực tập ngoài trường)
+    function getAttendanceEligibleResidents() {
+      return getScopedResidents().filter(r => isResidentEligibleForAttendance(r));
     }
+    function compareByBuildingFloorRoom(a, b) {
+  const bCmp = (a.building || "").localeCompare(b.building || "", "zh-Hant");
+  if (bCmp !== 0) return bCmp;
 
-    function renderEntryExitSection(scopedResidents) {
-      const scopedIds = new Set(scopedResidents.map(r => String(r.id)));
+  const fa = (a.floor || "1F").toUpperCase();
+  const fb = (b.floor || "1F").toUpperCase();
+  const numA = parseInt(fa, 10);
+  const numB = parseInt(fb, 10);
+  if (!isNaN(numA) && !isNaN(numB) && numA !== numB) return numA - numB;
+  const fCmp = fa.localeCompare(fb, undefined, { numeric: true });
+  if (fCmp !== 0) return fCmp;
+
+  return (a.room || "").localeCompare(b.room || "", undefined, { numeric: true, sensitivity: "base" });
+}
+
+function refreshRoomFilterOptions(eligibleResidents) {
+  const roomSelect = document.getElementById("filterRoom");
+  if (!roomSelect) return;
+  const prevVal = roomSelect.value;
+  const buildingVal = document.getElementById("filterBuilding")?.value || "ALL";
+  const floorVal = document.getElementById("filterFloor")?.value || "ALL";
+
+  const rooms = [...new Set(
+    eligibleResidents
+      .filter(r => (buildingVal === "ALL" || r.building === buildingVal))
+      .filter(r => (floorVal === "ALL" || (r.floor || "1F").toUpperCase() === floorVal))
+      .map(r => (r.room || "").trim())
+      .filter(Boolean)
+  )].sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+
+  const allLabel = currentLang === "zh" ? "全部房號" : "Tất cả phòng";
+  roomSelect.innerHTML = `<option value="ALL">${allLabel}</option>` +
+    rooms.map(rm => `<option value="${escapeHTML(rm)}">${escapeHTML(rm)}</option>`).join("");
+
+  if (prevVal && [...roomSelect.options].some(o => o.value === prevVal)) {
+    roomSelect.value = prevVal;
+  } else {
+    roomSelect.value = "ALL";
+  }
+}
+    function getFilteredResidents() {
+  const scoped = getAttendanceEligibleResidents();
+  refreshRoomFilterOptions(scoped);
+
+  if (currentUser && (currentUser.role === "STUDENT" || isHomeroomTeacherRole(currentUser.role))) {
+    return [...scoped].sort(compareByBuildingFloorRoom);
+  }
+
+  const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+  const buildingFilter = document.getElementById("filterBuilding").value;
+  const floorFilter = document.getElementById("filterFloor").value;
+  const roomFilter = document.getElementById("filterRoom")?.value || "ALL";
+  const attFilter = document.getElementById("filterAttendance").value;
+
+  return scoped
+    .filter(item => {
+      const matchKeyword = !keyword ||
+        (item.name || "").toLowerCase().includes(keyword) ||
+        (item.studentId || "").toLowerCase().includes(keyword) ||
+        (item.room || "").toLowerCase().includes(keyword) ||
+        (item.className || "").toLowerCase().includes(keyword);
+      const matchBuilding = buildingFilter === "ALL" || item.building === buildingFilter;
+      const matchFloor = floorFilter === "ALL" || (item.floor || "1F").toUpperCase() === floorFilter;
+      const matchRoom = roomFilter === "ALL" || (item.room || "").trim() === roomFilter;
+      const attStatus = getAttendanceStatus(item);
+      const matchAtt = attFilter === "ALL" || attStatus === attFilter;
+      return matchKeyword && matchBuilding && matchFloor && matchRoom && matchAtt;
+    })
+    .sort(compareByBuildingFloorRoom);
+}
+    function renderEntryExitSection(eligibleResidents) {
+      const scopedIds = new Set(eligibleResidents.map(r => String(r.id)));
       const dateInputEl = document.getElementById("entryExitDateInput");
       if (dateInputEl && !dateInputEl.value) {
         dateInputEl.value = getSelectedDate();
@@ -3458,7 +4117,7 @@
       renderLeaveLookupResults();
     };
 
-    function renderLeaveLookupResults(scopedResidents = getScopedResidents()) {
+    function renderLeaveLookupResults(eligibleResidents = getAttendanceEligibleResidents()) {
       const sidQuery = (document.getElementById("leaveLookupSidInput")?.value || "").trim().toLowerCase();
       const dateQuery = (document.getElementById("leaveLookupDateInput")?.value || "").trim();
 
@@ -3476,7 +4135,7 @@
       }
 
       promptEl.classList.add("hidden");
-      const scopedMap = new Map(scopedResidents.map(r => [String(r.id), r]));
+      const scopedMap = new Map(eligibleResidents.map(r => [String(r.id), r]));
 
       const matched = (leaveRequests || []).filter(req => {
         const res = scopedMap.get(String(req.residentId));
@@ -3524,7 +4183,10 @@
               <div class="text-xs font-mono text-indigo-600">${res.studentId} · ${t("classPrefix")}: ${res.className}</div>
             </td>
             <td class="py-3 px-4 font-semibold text-amber-800">${periodText}</td>
-            <td class="py-3 px-4 text-slate-600">${escapeHTML(req.reason)}</td>
+            <td class="py-3 px-4 text-slate-600">
+  <div>${escapeHTML(req.reason)}</div>
+  ${req.photoData ? `<a href="${req.photoData}" target="_blank" class="inline-block mt-1.5"><img src="${req.photoData}" alt="Proof" class="h-16 w-24 object-cover rounded-lg border border-slate-200 hover:opacity-90" /></a>` : ""}
+</td>
             <td class="py-3 px-4 text-right">
               ${canAct ? `<button onclick="deleteLeaveRequest('${safeReqId}')" class="text-rose-500 hover:text-rose-700 p-1.5 rounded hover:bg-rose-50" title="${t("deleteTitle")}"><i class="fa-solid fa-trash"></i></button>` : "-"}
             </td>
@@ -3533,10 +4195,11 @@
       }).join("");
     }
 
-    function renderDedicatedSections(scopedResidents) {
-      renderLeaveLookupResults(scopedResidents);
+    function renderDedicatedSections(scopedAllResidents, eligibleResidents) {
+      renderStudentManagementSection(scopedAllResidents);
+      renderLeaveLookupResults(eligibleResidents);
 
-      const scopedIds = new Set(scopedResidents.map(r => String(r.id)));
+      const scopedIds = new Set(scopedAllResidents.map(r => String(r.id)));
       const visibleRepairs = (repairRequests || []).filter(item => scopedIds.has(String(item.residentId)));
       document.getElementById("repairCountBadge").textContent = visibleRepairs.length;
       const repairBody = document.getElementById("repairTableBody");
@@ -3568,9 +4231,10 @@
                 <div class="text-xs text-slate-500">${res.studentId} · ${t("classPrefix")}: ${res.className}</div>
               </td>
               <td class="py-3 px-4">
-                <div class="font-semibold text-purple-900">${escapeHTML(req.item)}</div>
-                <div class="text-xs text-slate-500">${escapeHTML(req.detail)}</div>
-              </td>
+  <div class="font-semibold text-purple-900">${escapeHTML(req.item)}</div>
+  <div class="text-xs text-slate-500">${escapeHTML(req.detail)}</div>
+  ${req.photoData ? `<a href="${req.photoData}" target="_blank" class="inline-block mt-1.5"><img src="${req.photoData}" alt="Proof" class="h-16 w-24 object-cover rounded-lg border border-slate-200 hover:opacity-90" /></a>` : ""}
+</td>
               <td class="py-3 px-4">${statusBadge}</td>
               <td class="py-3 px-4 text-right space-x-1.5">
                 ${canAct && !req.done ? `<button onclick="toggleRepairDone('${safeReqId}')" class="text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-lg transition">${t("markDoneBtn")}</button>` : ""}
@@ -3588,15 +4252,16 @@
       getSelectedDate();
       updateAttendanceWindowBadge();
 
-      const scoped = getScopedResidents();
-      renderBuildingAndFloorSteps(scoped);
+      const scopedAll = getScopedResidents();
+      const eligible = getAttendanceEligibleResidents();
+      renderBuildingAndFloorSteps(eligible);
 
-      const total = scoped.length;
-      const unmarkedCount = scoped.filter(r => getAttendanceStatus(r) === "UNMARKED").length;
-      const presentCount = scoped.filter(r => getAttendanceStatus(r) === "PRESENT").length;
-      const absentCount = scoped.filter(r => getAttendanceStatus(r) === "ABSENT").length;
-      const lateCount = scoped.filter(r => getAttendanceStatus(r) === "LATE").length;
-      const onLeaveCount = scoped.filter(r => getAttendanceStatus(r) === "ON_LEAVE").length;
+      const total = eligible.length;
+      const unmarkedCount = eligible.filter(r => getAttendanceStatus(r) === "UNMARKED").length;
+      const presentCount = eligible.filter(r => getAttendanceStatus(r) === "PRESENT").length;
+      const absentCount = eligible.filter(r => getAttendanceStatus(r) === "ABSENT").length;
+      const lateCount = eligible.filter(r => getAttendanceStatus(r) === "LATE").length;
+      const onLeaveCount = eligible.filter(r => getAttendanceStatus(r) === "ON_LEAVE").length;
       const rate = total > 0 ? Math.round((presentCount / total) * 100) : 0;
 
       document.getElementById("statTotal").textContent = total;
@@ -3637,7 +4302,6 @@
 
           tbody.innerHTML = filtered.map(item => {
             const safeItemId = String(item.id).replace(/'/g, "\\'");
-            const canMod = isAdmin || (isOfficer && item.building === currentUser.assignedBuilding && item.floor === currentUser.assignedFloor);
             let actionCell = "";
             if (isAdmin) {
               actionCell = `
@@ -3650,31 +4314,22 @@
                   </button>
                 </td>
               `;
-            } else if (isOfficer && canMod) {
-              actionCell = `
-                <td class="py-3.5 px-4 text-right">
-                  <button onclick="editStudent('${safeItemId}')" class="text-indigo-600 hover:text-indigo-800 p-1.5 rounded hover:bg-indigo-50" title="${t("editTitle")}">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                  </button>
-                </td>
-              `;
+            } else if (isOfficer) {
+              actionCell = `<td class="py-3.5 px-4 text-right text-xs text-slate-400">-</td>`;
             }
 
-            const activeLeave = getActiveOvernightLeave(item, getSelectedDate());
-            const noteDisplay = item.note || (activeLeave ? `${t("attOnLeave")}: ${activeLeave.period}` : "-");
-
             return `
-              <tr class="hover:bg-slate-50 transition">
+              <tr class="hover:bg-slate-50/70 transition">
                 <td class="py-3.5 px-4">
-                  <span class="font-semibold text-indigo-700">${item.building}</span>
-                  <div class="text-xs text-slate-500">${t("floorPrefix")} ${item.floor || "1F"} · ${t("roomPrefix")} ${item.room || "-"}</div>
+                  <span class="font-semibold text-indigo-700">${escapeHTML(item.building)}</span>
+                  <div class="text-xs text-slate-500">${t("floorPrefix")} ${escapeHTML(item.floor || "1F")} · ${t("roomPrefix")} ${escapeHTML(item.room || "-")}</div>
                 </td>
                 <td class="py-3.5 px-4">
-                  <div class="font-semibold text-slate-800">${item.name || "-"}</div>
-                  <div class="text-xs text-slate-500">${item.studentId || "-"} · ${t("classPrefix")}: ${item.className || "-"}</div>
+                  <div class="font-semibold text-slate-800">${escapeHTML(item.name || "-")}</div>
+                  <div class="text-xs font-mono text-indigo-600">${escapeHTML(item.studentId || "-")} · ${t("classPrefix")}: ${escapeHTML(item.className || "-")}</div>
                 </td>
                 <td class="py-3.5 px-4">${getAttendanceCellHTML(item)}</td>
-                <td class="py-3.5 px-4 text-slate-600 max-w-xs truncate" title="${escapeHTML(noteDisplay)}">${escapeHTML(noteDisplay)}</td>
+                <td class="py-3.5 px-4 text-slate-600 max-w-xs">${escapeHTML(item.note || "-")}</td>
                 ${actionCell}
               </tr>
             `;
@@ -3682,50 +4337,199 @@
         }
       }
 
-      renderEntryExitSection(scoped);
+      renderEntryExitSection(eligible);
       renderOfficerManagementSection();
-      renderDedicatedSections(scoped);
+      renderDedicatedSections(scopedAll, eligible);
       syncWorkspaceVisibility();
     }
 
-    window.openDedicatedRequestModal = function(type) {
-      const scoped = getScopedResidents();
-      if (scoped.length === 0) return;
+    window.openModal = function() {
+      if (!currentUser || currentUser.role !== "ADMIN") return;
+      refreshFloorDropdowns();
+      editingId = null;
+      document.getElementById("modalTitle").textContent = t("modalAddTitle");
+      document.getElementById("studentForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("residencyStatus").value = "ACTIVE";
+      document.getElementById("moveOutDate").value = getSelectedDate();
+      toggleResidencyExtraFields();
+      document.getElementById("formModal").classList.remove("hidden");
+      document.getElementById("formModal").classList.add("flex");
+    };
 
+    window.editStudent = function(id) {
+      if (!currentUser || currentUser.role !== "ADMIN") return;
+      refreshFloorDropdowns();
+      const targetId = String(id);
+      const item = residents.find(r => String(r.id) === targetId);
+      if (!item) return;
+
+      editingId = targetId;
+      document.getElementById("modalTitle").textContent = t("modalEditTitle");
+      document.getElementById("editId").value = targetId;
+      document.getElementById("building").value = item.building || "華苑樓";
+      document.getElementById("floor").value = item.floor || "1F";
+      document.getElementById("room").value = item.room || "";
+      document.getElementById("name").value = item.name || "";
+      document.getElementById("studentId").value = item.studentId || "";
+      document.getElementById("className").value = item.className || "";
+      document.getElementById("residencyStatus").value = getResidentStatus(item);
+      document.getElementById("moveOutDate").value = item.moveOutDate || getSelectedDate();
+      document.getElementById("moveOutReason").value = item.moveOutReason || "";
+      document.getElementById("internshipCompany").value = item.internshipCompany || "";
+      document.getElementById("internshipPeriod").value = item.internshipPeriod || "";
+      document.getElementById("note").value = item.note || "";
+      toggleResidencyExtraFields();
+
+      document.getElementById("formModal").classList.remove("hidden");
+      document.getElementById("formModal").classList.add("flex");
+    };
+
+    window.closeModal = function() {
+      document.getElementById("formModal").classList.add("hidden");
+      document.getElementById("formModal").classList.remove("flex");
+    };
+
+    window.saveStudent = function(e) {
+      e.preventDefault();
+      if (!currentUser || currentUser.role !== "ADMIN") return;
+
+      const statusVal = document.getElementById("residencyStatus").value || "ACTIVE";
+      const data = {
+        building: document.getElementById("building").value,
+        floor: (document.getElementById("floor").value || "1F").toUpperCase(),
+        room: document.getElementById("room").value.trim(),
+        name: document.getElementById("name").value.trim(),
+        studentId: document.getElementById("studentId").value.trim(),
+        className: document.getElementById("className").value.trim(),
+        status: statusVal,
+        moveOutDate: statusVal === "MOVED_OUT" ? (document.getElementById("moveOutDate").value || getSelectedDate()) : document.getElementById("moveOutDate").value.trim(),
+        moveOutReason: document.getElementById("moveOutReason").value.trim(),
+        internshipCompany: document.getElementById("internshipCompany").value.trim(),
+        internshipPeriod: document.getElementById("internshipPeriod").value.trim(),
+        note: document.getElementById("note").value.trim()
+      };
+
+      const currentEditId = document.getElementById("editId").value || editingId;
+
+      if (currentEditId) {
+        const idx = residents.findIndex(r => String(r.id) === String(currentEditId));
+        if (idx !== -1) {
+          residents[idx] = { ...residents[idx], ...data };
+        }
+      } else {
+        residents.push({ id: generateUniqueId("res"), ...data });
+      }
+
+      persistAllState(true);
+      window.closeModal();
+      renderTable();
+    };
+
+    window.deleteStudent = function(id) {
+      if (!currentUser || currentUser.role !== "ADMIN") return;
+      if (!confirm(t("confirmDelete"))) return;
+      const targetId = String(id);
+      residents = residents.filter(r => String(r.id) !== targetId);
+      leaveRequests = leaveRequests.filter(req => String(req.residentId) !== targetId);
+      repairRequests = repairRequests.filter(req => String(req.residentId) !== targetId);
+      entryExitLogs = entryExitLogs.filter(log => String(log.residentId) !== targetId);
+      Object.keys(attendanceRecords || {}).forEach(dateKey => {
+        if (attendanceRecords[dateKey] && attendanceRecords[dateKey][targetId]) {
+          delete attendanceRecords[dateKey][targetId];
+        }
+      });
+      persistAllState(true);
+      renderTable();
+    };
+    window.handleRequestPhotoChange = function(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const maxDim = 900;
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        if (width > height) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+      currentRequestPhotoData = canvas.toDataURL("image/jpeg", 0.75);
+
+      const prev = document.getElementById("reqPhotoPreview");
+      prev.src = currentRequestPhotoData;
+      prev.classList.remove("hidden");
+      document.getElementById("btnClearReqPhoto").classList.remove("hidden");
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+};
+
+window.clearRequestPhoto = function() {
+  currentRequestPhotoData = "";
+  const input = document.getElementById("reqPhotoInput");
+  if (input) input.value = "";
+  const prev = document.getElementById("reqPhotoPreview");
+  if (prev) {
+    prev.src = "";
+    prev.classList.add("hidden");
+  }
+  document.getElementById("btnClearReqPhoto")?.classList.add("hidden");
+};
+
+    window.openDedicatedRequestModal = function(type) {
+  if (!currentUser) return;
+  window.clearRequestPhoto();
+  // ... giữ nguyên phần còn lại bên dưới
+      if (!currentUser) return;
+      const isLeave = type === "LEAVE";
+      const candidates = isLeave ? getAttendanceEligibleResidents() : getScopedResidents();
+      if (candidates.length === 0) return;
+
+      const todayStr = getSelectedDate();
       document.getElementById("reqType").value = type;
+      document.getElementById("dedicatedModalTitle").textContent = isLeave ? t("leaveModalTitle") : t("repairModalTitle");
+
       const selectEl = document.getElementById("reqResidentId");
-      selectEl.innerHTML = scoped.map(r =>
+      selectEl.innerHTML = candidates.map(r =>
         `<option value="${String(r.id)}">${r.name} (${r.studentId}) - ${r.building} ${r.floor} ${r.room}</option>`
       ).join("");
 
-      const leaveDatesEl = document.getElementById("leaveDateRangeFields");
-      const repairMetaEl = document.getElementById("repairMetaField");
+      const leaveRangeBox = document.getElementById("leaveDateRangeFields");
+      const repairMetaBox = document.getElementById("repairMetaField");
       const metaInput = document.getElementById("reqMeta");
-      const detailInput = document.getElementById("reqDetail");
-      const todayStr = getSelectedDate();
 
-      if (type === "LEAVE") {
-        document.getElementById("dedicatedModalTitle").textContent = t("leaveModalTitle");
-        leaveDatesEl.classList.remove("hidden");
-        repairMetaEl.classList.add("hidden");
+      if (isLeave) {
+        leaveRangeBox.classList.remove("hidden");
+        repairMetaBox.classList.add("hidden");
         metaInput.required = false;
         document.getElementById("reqLeaveStartDate").value = todayStr;
         document.getElementById("reqLeaveEndDate").value = todayStr;
-        document.getElementById("reqDetailLabel").textContent = t("leaveDetailLabel");
-        detailInput.placeholder = t("leaveDetailPlaceholder");
       } else {
-        document.getElementById("dedicatedModalTitle").textContent = t("repairModalTitle");
-        leaveDatesEl.classList.add("hidden");
-        repairMetaEl.classList.remove("hidden");
+        leaveRangeBox.classList.add("hidden");
+        repairMetaBox.classList.remove("hidden");
         metaInput.required = true;
         document.getElementById("reqTimeOrItemLabel").textContent = t("repairMetaLabel");
         metaInput.placeholder = t("repairMetaPlaceholder");
-        document.getElementById("reqDetailLabel").textContent = t("repairDetailLabel");
-        detailInput.placeholder = t("repairDetailPlaceholder");
+        metaInput.value = "";
       }
 
-      metaInput.value = "";
+      document.getElementById("reqDetailLabel").textContent = isLeave ? t("leaveDetailLabel") : t("repairDetailLabel");
+      const detailInput = document.getElementById("reqDetail");
+      detailInput.placeholder = isLeave ? t("leaveDetailPlaceholder") : t("repairDetailPlaceholder");
       detailInput.value = "";
+
       document.getElementById("dedicatedRequestModal").classList.remove("hidden");
       document.getElementById("dedicatedRequestModal").classList.add("flex");
     };
@@ -3735,35 +4539,50 @@
       document.getElementById("dedicatedRequestModal").classList.remove("flex");
     };
 
-    window.submitDedicatedRequest = function(e) {
-      e.preventDefault();
-      const type = document.getElementById("reqType").value;
-      const residentId = String(document.getElementById("reqResidentId").value);
-      const detail = document.getElementById("reqDetail").value.trim();
+   window.submitDedicatedRequest = function(e) {
+  e.preventDefault();
+  if (!currentUser) return;
+  const type = document.getElementById("reqType").value;
+  const residentId = String(document.getElementById("reqResidentId").value);
+  const detail = document.getElementById("reqDetail").value.trim();
 
-      if (type === "LEAVE") {
-        const startDate = document.getElementById("reqLeaveStartDate").value || getSelectedDate();
-        const endDate = document.getElementById("reqLeaveEndDate").value || startDate;
-        const normalizedEnd = endDate < startDate ? startDate : endDate;
-        const period = `${startDate} ~ ${normalizedEnd}`;
-        leaveRequests.unshift({
-          id: generateUniqueId("lv"),
-          residentId,
-          startDate,
-          endDate: normalizedEnd,
-          period,
-          reason: detail
-        });
-      } else {
-        const meta = document.getElementById("reqMeta").value.trim();
-        repairRequests.unshift({ id: generateUniqueId("rp"), residentId, item: meta, detail, done: false });
-      }
+  if (type === "LEAVE") {
+    let startDate = document.getElementById("reqLeaveStartDate").value || getSelectedDate();
+    let endDate = document.getElementById("reqLeaveEndDate").value || startDate;
+    if (endDate < startDate) {
+      const temp = startDate;
+      startDate = endDate;
+      endDate = temp;
+    }
+    leaveRequests.unshift({
+      id: generateUniqueId("lv"),
+      residentId,
+      startDate,
+      endDate,
+      period: `${startDate} ~ ${endDate}`,
+      reason: detail,
+      photoData: currentRequestPhotoData || ""
+    });
+    document.getElementById("leaveLookupSidInput").value = "";
+    document.getElementById("leaveLookupDateInput").value = startDate;
+  } else {
+    const meta = document.getElementById("reqMeta").value.trim();
+    repairRequests.unshift({
+      id: generateUniqueId("rp"),
+      residentId,
+      item: meta,
+      detail,
+      photoData: currentRequestPhotoData || "",
+      done: false
+    });
+  }
 
-      persistAllState(true);
-      window.closeDedicatedRequestModal();
-      renderTable();
-      alert(t("requestCreatedSuccess"));
-    };
+  persistAllState(true);
+  window.clearRequestPhoto();
+  window.closeDedicatedRequestModal();
+  renderTable();
+  alert(t("requestCreatedSuccess"));
+};
 
     window.deleteLeaveRequest = function(id) {
       leaveRequests = leaveRequests.filter(item => String(item.id) !== String(id));
@@ -3774,7 +4593,7 @@
     window.toggleRepairDone = function(id) {
       const target = repairRequests.find(item => String(item.id) === String(id));
       if (target) {
-        target.done = !target.done;
+        target.done = true;
         persistAllState(true);
         renderTable();
       }
@@ -3786,328 +4605,307 @@
       renderTable();
     };
 
-    function normalizeFloor(rawFloor) {
-      const cleaned = (rawFloor || "").trim().toUpperCase();
-      if (!cleaned) return "1F";
-      if (/^\d+$/.test(cleaned)) return `${cleaned}F`;
-      return cleaned;
+    function escapeCSVField(val) {
+      const str = String(val ?? "").replace(/"/g, '""');
+      return `"${str}"`;
     }
 
-    function normalizeBuilding(rawBuilding) {
-      const b = (rawBuilding || "").trim();
-      if (buildingsList.includes(b)) return b;
-      return b || "華苑樓";
-    }
-
-    function parseCSV(text) {
-      const cleanText = text.replace(/^\uFEFF/, "");
-      const rows = [];
-      let currentRow = [];
-      let currentField = "";
+    function parseCSVLine(line, delimiter = ",") {
+      const result = [];
+      let current = "";
       let inQuotes = false;
 
-      for (let i = 0; i < cleanText.length; i++) {
-        const char = cleanText[i];
-        const nextChar = cleanText[i + 1];
-
-        if (inQuotes) {
-          if (char === '"' && nextChar === '"') {
-            currentField += '"';
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
             i++;
-          } else if (char === '"') {
-            inQuotes = false;
           } else {
-            currentField += char;
+            inQuotes = !inQuotes;
           }
+        } else if (ch === delimiter && !inQuotes) {
+          result.push(current.trim());
+          current = "";
         } else {
-          if (char === '"') {
-            inQuotes = true;
-          } else if (char === ",") {
-            currentRow.push(currentField.trim());
-            currentField = "";
-          } else if (char === "\r" && nextChar === "\n") {
-            currentRow.push(currentField.trim());
-            rows.push(currentRow);
-            currentRow = [];
-            currentField = "";
-            i++;
-          } else if (char === "\n" || char === "\r") {
-            currentRow.push(currentField.trim());
-            rows.push(currentRow);
-            currentRow = [];
-            currentField = "";
-          } else {
-            currentField += char;
-          }
+          current += ch;
         }
       }
-
-      if (currentField.length > 0 || currentRow.length > 0) {
-        currentRow.push(currentField.trim());
-        rows.push(currentRow);
-      }
-
-      return rows.filter(r => r.some(cell => cell !== ""));
+      result.push(current.trim());
+      return result;
     }
 
+    function downloadCSVContent(csvString, fileName) {
+      const blob = new Blob(["\uFEFF" + csvString], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    window.downloadTemplateCSV = function() {
+      if (!currentUser || currentUser.role !== "ADMIN") return;
+      const headers = t("csvHeaders");
+      const sampleRows = [
+        ["華苑樓", "1F", "102-1", "林小明", "B113001", "Lớp A", "ACTIVE", "", "", "", "", ""],
+        ["華苑樓", "2F", "203-1", "黃大華", "B113002", "Lớp B", "MOVED_OUT", "2026-11-15", "Thuê trọ ngoài", "", "", ""],
+        ["志清樓", "3F", "305-2", "張美玲", "B113003", "Lớp A", "INTERNSHIP", "", "", "Công ty TNHH XYZ", "2026-11 ~ 2027-02", ""]
+      ];
+      const csvContent = [
+        headers.map(escapeCSVField).join(","),
+        ...sampleRows.map(row => row.map(escapeCSVField).join(","))
+      ].join("\n");
+      downloadCSVContent(csvContent, t("templateFileName"));
+    };
+
+    window.exportCSV = function() {
+      if (!currentUser || currentUser.role === "STUDENT") return;
+      const list = getScopedResidents();
+      const headers = t("csvHeaders");
+      const rows = list.map(r => [
+        r.building,
+        r.floor,
+        r.room,
+        r.name,
+        r.studentId,
+        r.className,
+        getResidentStatus(r),
+        r.moveOutDate || "",
+        r.moveOutReason || "",
+        r.internshipCompany || "",
+        r.internshipPeriod || "",
+        r.note || ""
+      ]);
+      const csvContent = [
+        headers.map(escapeCSVField).join(","),
+        ...rows.map(row => row.map(escapeCSVField).join(","))
+      ].join("\n");
+      downloadCSVContent(csvContent, t("csvFileName"));
+    };
+
+    window.exportAttendanceCSV = function() {
+      if (!currentUser || currentUser.role === "STUDENT") return;
+      const dateStr = getSelectedDate();
+      const list = getAttendanceEligibleResidents();
+      const headers = t("attCsvHeaders");
+      const rows = list.map(r => [
+        dateStr,
+        r.building,
+        r.floor,
+        r.room,
+        r.name,
+        r.studentId,
+        r.className,
+        getAttendanceLabel(getAttendanceStatus(r)),
+        r.note || ""
+      ]);
+      const csvContent = [
+        headers.map(escapeCSVField).join(","),
+        ...rows.map(row => row.map(escapeCSVField).join(","))
+      ].join("\n");
+      downloadCSVContent(csvContent, t("attCsvFileName").replace("{date}", dateStr));
+    };
+
     window.triggerImportCSV = function() {
-      document.getElementById("csvFileInput").click();
+      if (!currentUser || currentUser.role !== "ADMIN") return;
+      const input = document.getElementById("csvFileInput");
+      input.value = "";
+      input.click();
     };
 
     window.handleImportCSV = function(event) {
-      const file = event.target.files[0];
+      if (!currentUser || currentUser.role !== "ADMIN") return;
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
 
       const reader = new FileReader();
       reader.onload = function(e) {
-        const rows = parseCSV(e.target.result);
-        if (rows.length === 0) {
+        const text = String(e.target.result || "").replace(/^\uFEFF/, "");
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+        if (lines.length === 0) {
           alert(t("importEmpty"));
-          event.target.value = "";
           return;
         }
 
-        const firstCell = (rows[0][0] || "").toLowerCase();
-        const isHeader = ["toa nha", "tòa nhà", "棟別", "building"].includes(firstCell);
-        const dataRows = isHeader ? rows.slice(1) : rows;
+        const firstLine = lines[0];
+        const delimiter = (firstLine.split(";").length > firstLine.split(",").length) ? ";" : ",";
+        const firstCols = parseCSVLine(firstLine, delimiter).map(c => c.toLowerCase());
 
-        let importedCount = 0;
-        const newItems = [];
+        const isHeaderRow =
+          firstCols.includes("ho ten") ||
+          firstCols.includes("họ tên") ||
+          firstCols.includes("姓名") ||
+          firstCols.includes("ma sv") ||
+          firstCols.includes("mã sv") ||
+          firstCols.includes("學號");
 
-        dataRows.forEach((cols) => {
-          const building = normalizeBuilding(cols[0]);
-          const floor = normalizeFloor(cols[1]);
-          const room = (cols[2] || "").trim();
-          const name = (cols[3] || "").trim();
-          const studentId = (cols[4] || "").trim();
-          const className = (cols[5] || "Lớp A").trim();
-          const note = (cols[6] || "").trim();
+        const dataLines = isHeaderRow ? lines.slice(1) : lines;
+        let addedCount = 0;
 
-          if (name || studentId || room) {
-            newItems.push({
-              id: generateUniqueId("res"),
-              building,
-              floor,
-              room,
-              name,
-              studentId,
-              className,
-              note
-            });
-            if (studentId && !studentPasswords[studentId]) {
-              studentPasswords[studentId] = "123456";
-            }
-            importedCount++;
+        dataLines.forEach(line => {
+          const cols = parseCSVLine(line, delimiter);
+          if (cols.length < 4) return;
+
+          const building = cols[0] || "華苑樓";
+          const floor = (cols[1] || "1F").toUpperCase();
+          const room = cols[2] || "";
+          const name = cols[3] || "";
+          const studentId = cols[4] || "";
+          const className = cols[5] || "Lớp A";
+          let statusVal = (cols[6] || "ACTIVE").toUpperCase();
+          if (statusVal.includes("MOVE") || statusVal.includes("RA") || statusVal.includes("搬出")) {
+            statusVal = "MOVED_OUT";
+          } else if (statusVal.includes("INTERN") || statusVal.includes("THỰC TẬP") || statusVal.includes("實習")) {
+            statusVal = "INTERNSHIP";
+          } else {
+            statusVal = "ACTIVE";
           }
+          const moveOutDate = cols[7] || "";
+          const moveOutReason = cols[8] || "";
+          const internshipCompany = cols[9] || "";
+          const internshipPeriod = cols[10] || "";
+          const note = cols[11] || "";
+
+          if (!name && !studentId) return;
+
+          residents.push({
+            id: generateUniqueId("res"),
+            building,
+            floor,
+            room,
+            name,
+            studentId,
+            className,
+            status: statusVal,
+            moveOutDate,
+            moveOutReason,
+            internshipCompany,
+            internshipPeriod,
+            note
+          });
+          addedCount++;
         });
 
-        if (importedCount === 0) {
+        if (addedCount === 0) {
           alert(t("importEmpty"));
-          event.target.value = "";
           return;
         }
 
-        residents = [...newItems, ...residents];
-        ensureUniqueResidentIds();
         persistAllState(true);
         renderTable();
-        alert(t("importSuccess").replace("{count}", importedCount));
-        event.target.value = "";
+        alert(t("importSuccess").replace("{count}", addedCount));
       };
-
-      reader.readAsText(file, "utf-8");
+      reader.readAsText(file, "UTF-8");
     };
 
-    window.downloadTemplateCSV = function() {
-      const headers = t("csvHeaders").join(",");
-      const sampleRows = [
-        `"華苑樓","1F","102-1","林大明","B113010","Lớp A",""`,
-        `"橫渠樓","9F","901-1","Trần Minh","B113011","Lớp B",""`
-      ];
-      const csvContent = "\uFEFF" + [headers, ...sampleRows].join("\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = t("templateFileName");
-      link.click();
-    };
-
-    window.openModal = function() {
-      refreshFloorDropdowns();
-      editingId = null;
-      document.getElementById("editId").value = "";
-      document.getElementById("studentForm").reset();
-      const currentBuildingFilter = document.getElementById("filterBuilding").value;
-      const currentFloorFilter = document.getElementById("filterFloor").value;
-      if (buildingsList.includes(currentBuildingFilter)) {
-        document.getElementById("building").value = currentBuildingFilter;
-      }
-      const allFloors = getAllFloorsList();
-      if (allFloors.includes(currentFloorFilter)) {
-        document.getElementById("floor").value = currentFloorFilter;
-      }
-      document.getElementById("modalTitle").textContent = t("modalAddTitle");
-      document.getElementById("formModal").classList.remove("hidden");
-      document.getElementById("formModal").classList.add("flex");
-    };
-
-    window.closeModal = function() {
-      editingId = null;
-      document.getElementById("formModal").classList.add("hidden");
-      document.getElementById("formModal").classList.remove("flex");
-    };
-
-    window.saveStudent = function(e) {
-      e.preventDefault();
-      const editId = document.getElementById("editId").value;
-      const sid = document.getElementById("studentId").value.trim();
-      const data = {
-        building: document.getElementById("building").value,
-        floor: document.getElementById("floor").value,
-        room: document.getElementById("room").value.trim(),
-        name: document.getElementById("name").value.trim(),
-        studentId: sid,
-        className: document.getElementById("className").value.trim(),
-        note: document.getElementById("note").value.trim()
-      };
-
-      if (sid && !studentPasswords[sid]) {
-        studentPasswords[sid] = "123456";
+    function applyCloudSnapshot(val) {
+      if (!val || typeof val !== "object") return;
+      const remoteUpdatedAt = Number(val.updatedAt || 0);
+      if (remoteUpdatedAt > 0 && remoteUpdatedAt < lastLocalMutationAt) {
+        return;
       }
 
-      if (editId) {
-        const index = residents.findIndex(r => String(r.id) === String(editId));
-        if (index !== -1) residents[index] = { ...residents[index], ...data };
-      } else {
-        residents.unshift({ id: generateUniqueId("res"), ...data });
-      }
-
-      ensureUniqueResidentIds();
-      persistAllState(true);
-      renderTable();
-      window.closeModal();
-    };
-
-    window.editStudent = function(id) {
-      const item = residents.find(r => String(r.id) === String(id));
-      if (!item || !currentUser) return;
-      const canEditInfo = currentUser.role === "ADMIN" ||
-        (currentUser.role === "OFFICER" && item.building === currentUser.assignedBuilding && item.floor === currentUser.assignedFloor);
-      if (!canEditInfo) return;
-      refreshFloorDropdowns();
-      editingId = item.id;
-      document.getElementById("editId").value = item.id;
-      document.getElementById("building").value = item.building;
-      document.getElementById("floor").value = item.floor || "1F";
-      document.getElementById("room").value = item.room;
-      document.getElementById("name").value = item.name;
-      document.getElementById("studentId").value = item.studentId;
-      document.getElementById("className").value = item.className || "Lớp A";
-      document.getElementById("note").value = item.note;
-      document.getElementById("modalTitle").textContent = t("modalEditTitle");
-      document.getElementById("formModal").classList.remove("hidden");
-      document.getElementById("formModal").classList.add("flex");
-    };
-
-    window.deleteStudent = function(id) {
-      if (!currentUser || currentUser.role !== "ADMIN") return;
-      if (confirm(t("confirmDelete"))) {
-        residents = residents.filter(r => String(r.id) !== String(id));
-        persistAllState(true);
-        renderTable();
-      }
-    };
-
-    window.exportCSV = function() {
-      const scoped = getScopedResidents();
-      const headers = t("csvHeaders").join(",");
-      const rows = scoped.map(r => {
-        return `"${r.building}","${r.floor || "1F"}","${r.room}","${r.name}","${r.studentId}","${r.className || ""}","${(r.note || "").replace(/"/g, '""')}"`;
-      });
-      const csvContent = "\uFEFF" + [headers, ...rows].join("\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = t("csvFileName");
-      link.click();
-    };
-
-    window.exportAttendanceCSV = function() {
-      const dateStr = getSelectedDate();
-      const scoped = getScopedResidents();
-      const headers = t("attCsvHeaders").join(",");
-      const rows = scoped.map(r => {
-        const att = getAttendanceStatus(r);
-        const attLabel = getAttendanceLabel(att);
-        return `"${dateStr}","${r.building}","${r.floor || "1F"}","${r.room}","${r.name}","${r.studentId}","${r.className || ""}","${attLabel}","${(r.note || "").replace(/"/g, '""')}"`;
-      });
-      const csvContent = "\uFEFF" + [headers, ...rows].join("\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = t("attCsvFileName").replace("{date}", dateStr);
-      link.click();
-    };
-
-    onValue(dbRef, (snapshot) => {
-      const val = snapshot.val();
-      if (val) {
-        if (val.updatedAt && lastLocalMutationAt && val.updatedAt < lastLocalMutationAt && (Date.now() - lastLocalMutationAt < 2500)) {
-          return;
+      isApplyingRemoteData = true;
+      try {
+        if (Array.isArray(val.residents)) {
+          residents = val.residents.filter(Boolean).map(normalizeResidentRecord);
+          ensureUniqueResidentIds();
         }
-        isApplyingRemoteData = true;
-        if (Array.isArray(val.residents)) residents = val.residents;
-        const fixedDupIds = ensureUniqueResidentIds();
-        if (Array.isArray(val.staffAccounts)) staffAccounts = val.staffAccounts;
-        studentPasswords = val.studentPasswords && typeof val.studentPasswords === "object" ? val.studentPasswords : {};
-        attendanceRecords = val.attendanceRecords && typeof val.attendanceRecords === "object" ? val.attendanceRecords : {};
-        submittedFloors = val.submittedFloors && typeof val.submittedFloors === "object" ? val.submittedFloors : {};
-        entryExitLogs = Array.isArray(val.entryExitLogs) ? val.entryExitLogs : [];
-        leaveRequests = Array.isArray(val.leaveRequests) ? val.leaveRequests : [];
-        repairRequests = Array.isArray(val.repairRequests) ? val.repairRequests : [];
-        if (val.curfewSettings && val.curfewSettings.start && val.curfewSettings.end) {
-          curfewSettings = val.curfewSettings;
+        if (Array.isArray(val.staffAccounts) && val.staffAccounts.length > 0) {
+          staffAccounts = val.staffAccounts.filter(Boolean);
         }
+        if (val.studentPasswords && typeof val.studentPasswords === "object") {
+          studentPasswords = val.studentPasswords;
+        }
+        if (val.attendanceRecords && typeof val.attendanceRecords === "object") {
+          attendanceRecords = val.attendanceRecords;
+        }
+        if (val.submittedFloors && typeof val.submittedFloors === "object") {
+          submittedFloors = val.submittedFloors;
+        }
+        if (Array.isArray(val.entryExitLogs)) {
+          entryExitLogs = val.entryExitLogs.filter(Boolean);
+        }
+        if (Array.isArray(val.leaveRequests)) {
+          leaveRequests = val.leaveRequests.filter(Boolean);
+        }
+        if (Array.isArray(val.repairRequests)) {
+          repairRequests = val.repairRequests.filter(Boolean);
+        }
+        if (val.curfewSettings && typeof val.curfewSettings === "object") {
+          curfewSettings = {
+            start: val.curfewSettings.start || "22:00",
+            end: val.curfewSettings.end || "06:00"
+          };
+        }
+
         persistAllState(false);
+
+        if (currentUser) {
+          const refreshedUser = getAllAccountsList().find(
+            a => a.username.trim().toLowerCase() === currentUser.username.trim().toLowerCase()
+          );
+          if (refreshedUser) {
+            currentUser = refreshedUser;
+            sessionStorage.setItem("dorm_session_user_v1", JSON.stringify(currentUser));
+          }
+          updateAuthUI();
+        }
+        if (!document.getElementById("accountsModal").classList.contains("hidden")) {
+          renderAccountsTable();
+        }
+      } finally {
         isApplyingRemoteData = false;
-        if (fixedDupIds) {
+      }
+    }
+
+    function initRealtimeSync() {
+      setSyncStatus("saving", "Connecting...");
+      onValue(dbRef, (snapshot) => {
+        const val = snapshot.val();
+        if (val) {
+          applyCloudSnapshot(val);
+          setSyncStatus("ok", "Firebase Live");
+        } else {
+          setSyncStatus("ok", "Firebase Live");
           pushCloudState();
         }
-        setSyncStatus("ok", "Firebase Live");
-      } else {
-        setSyncStatus("ok", "Firebase Live");
-        pushCloudState();
-      }
-      if (currentUser) {
-        renderTable();
-      }
-    }, () => {
-      setSyncStatus("err", "Local Saved (Rules Err)");
-    });
+      }, () => {
+        setSyncStatus("err", "Offline / Local");
+      });
+    }
 
     lastTrackedSessionDate = getActiveAttendanceSessionDate();
     document.getElementById("attendanceDate").value = lastTrackedSessionDate;
-    const initEntryDateInput = document.getElementById("entryExitDateInput");
-    if (initEntryDateInput) initEntryDateInput.value = lastTrackedSessionDate;
-
+    const initialEntryDateInput = document.getElementById("entryExitDateInput");
+    if (initialEntryDateInput) initialEntryDateInput.value = lastTrackedSessionDate;
+    refreshFloorDropdowns();
     applyLanguageUI();
     updateAuthUI();
+    syncWorkspaceVisibility();
+    initRealtimeSync();
 
     setInterval(() => {
       const currentSession = getActiveAttendanceSessionDate();
-      if (lastTrackedSessionDate && currentSession !== lastTrackedSessionDate) {
+      if (currentSession !== lastTrackedSessionDate) {
+        const prevSession = lastTrackedSessionDate;
         lastTrackedSessionDate = currentSession;
-        document.getElementById("attendanceDate").value = currentSession;
-        const entryDateInput = document.getElementById("entryExitDateInput");
-        if (entryDateInput && !entryExitShowAllDates) entryDateInput.value = currentSession;
-        if (currentUser) renderTable();
-        return;
+        const dateInput = document.getElementById("attendanceDate");
+        if (dateInput && (!dateInput.value || dateInput.value === prevSession)) {
+          dateInput.value = currentSession;
+        }
+        const entryInput = document.getElementById("entryExitDateInput");
+        if (entryInput && !entryExitShowAllDates && (!entryInput.value || entryInput.value === prevSession)) {
+          entryInput.value = currentSession;
+        }
       }
-      if (currentUser) updateAttendanceWindowBadge();
+      if (currentUser) {
+        updateAttendanceWindowBadge();
+        renderTable();
+      }
     }, 30000);
-
-    window.renderTable = renderTable;
-    window.renderLeaveLookupResults = renderLeaveLookupResults;
   </script>
 </body>
 </html>
