@@ -100,7 +100,7 @@
         </div>
 
         <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <button type="button" onclick="quickNav('attendanceSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-indigo-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <button type="button" data-student-allowed="1" onclick="quickNav('attendanceSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-indigo-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base shrink-0">
                 <i class="fa-solid fa-user-check"></i>
@@ -139,7 +139,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-purple-600 transition"></i>
           </button>
 
-          <button type="button" onclick="quickNav('leaveSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-amber-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <button type="button" data-student-allowed="1" onclick="quickNav('leaveSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-amber-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base shrink-0">
                 <i class="fa-regular fa-file-lines"></i>
@@ -152,7 +152,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-amber-600 transition"></i>
           </button>
 
-          <button type="button" onclick="quickNav('entryExitSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-slate-400 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <button type="button" data-student-allowed="1" onclick="quickNav('entryExitSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-slate-400 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-base shrink-0">
                 <i class="fa-solid fa-clock-rotate-left"></i>
@@ -165,7 +165,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-slate-800 transition"></i>
           </button>
 
-          <button type="button" onclick="quickNav('repairSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-orange-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <button type="button" data-student-allowed="1" onclick="quickNav('repairSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-orange-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center text-base shrink-0">
                 <i class="fa-solid fa-screwdriver-wrench"></i>
@@ -178,7 +178,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-orange-600 transition"></i>
           </button>
 
-          <button type="button" onclick="quickActionAdmins()" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-cyan-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <button type="button" onclick="window.openOfficersModal()" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-cyan-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-base shrink-0">
                 <i class="fa-solid fa-shield-halved"></i>
@@ -204,7 +204,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-sky-600 transition"></i>
           </button>
 
-          <button type="button" onclick="quickNav('statsSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-rose-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <button type="button" data-student-allowed="1" onclick="quickNav('statsSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-rose-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center text-base shrink-0">
                 <i class="fa-solid fa-chart-simple"></i>
@@ -217,7 +217,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-rose-600 transition"></i>
           </button>
 
-          <button type="button" onclick="quickActionSettings()" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-slate-400 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <button type="button" data-student-allowed="1" onclick="quickActionSettings()" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-slate-400 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-base shrink-0">
                 <i class="fa-solid fa-gear"></i>
@@ -284,6 +284,18 @@
           <p id="statAttOnLeave" class="text-2xl font-bold text-amber-600 mt-1">0</p>
         </div>
       </div>
+    <div id="statDrilldownPanel" class="hidden bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3 mt-4">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+    <div>
+      <div id="statDrilldownTitle" class="text-sm font-bold text-slate-800">Danh sách sinh viên</div>
+      <div id="statDrilldownSub" class="text-xs text-slate-500"></div>
+    </div>
+    <button type="button" onclick="window.closeStatDrilldown()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700">
+      Đóng danh sách ×
+    </button>
+  </div>
+  <div id="statDrilldownList" class="divide-y divide-slate-100 max-h-80 overflow-y-auto text-xs"></div>
+</div>
 
       <!-- ================= ĐIỂM DANH HÀNG NGÀY ================= -->
       <section id="attendanceSection" class="space-y-4">
@@ -1172,6 +1184,30 @@
           <input id="newTeacherClassInput" type="text" placeholder="Thêm mã lớp (VD: 國專餐飲秋二乙)" class="flex-1 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
           <button type="button" onclick="window.addClassToSelectedTeacher()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold">Thêm lớp</button>
         </div>
+        <div class="pt-3 border-t border-slate-100 space-y-2">
+         <div class="text-[11px] font-semibold text-slate-500 uppercase">Các lớp đang có sinh viên (bấm để gán nhanh)</div>
+         <div id="availableStudentClassesList" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="officersModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+  <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-center border-b pb-3">
+      <h2 class="text-lg font-bold text-slate-800">Quản Lý Cán Bộ &amp; Phân Tầng KTX</h2>
+      <button type="button" onclick="window.closeOfficersModal()" class="text-slate-400 hover:text-slate-600">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="border border-slate-200 rounded-xl p-3 space-y-2">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Danh sách cán bộ &amp; tài khoản</div>
+        <div id="officerListContainer" class="divide-y divide-slate-100 max-h-80 overflow-y-auto"></div>
+      </div>
+      <div class="border border-slate-200 rounded-xl p-3 space-y-3">
+        <div id="selectedOfficerTitle" class="text-sm font-bold text-slate-800">Chọn một cán bộ để quản lý</div>
+        <div id="selectedOfficerDetails" class="space-y-3 text-xs"></div>
       </div>
     </div>
   </div>
@@ -1908,6 +1944,7 @@
     };
 
     let residents = JSON.parse(localStorage.getItem("dorm_residents_v5")) || defaultData;
+    window.residents = residents;
     let staffAccounts = JSON.parse(localStorage.getItem("dorm_staff_accounts_v1")) || defaultStaffAccounts;
     let studentPasswords = JSON.parse(localStorage.getItem("dorm_student_passwords_v1")) || {};
     let attendanceRecords = JSON.parse(localStorage.getItem("dorm_attendance_v4")) || {};
@@ -4890,6 +4927,7 @@ window.clearRequestPhoto = function() {
       try {
         if (Array.isArray(val.residents)) {
           residents = val.residents.filter(Boolean).map(normalizeResidentRecord);
+          window.residents = residents;
           ensureUniqueResidentIds();
         }
         if (Array.isArray(val.staffAccounts) && val.staffAccounts.length > 0) {
@@ -5052,6 +5090,7 @@ function renderSelectedTeacherClasses(teachers) {
   if (!teacher) {
     if (titleEl) titleEl.textContent = "Chọn một giáo viên để xem lớp";
     if (listEl) listEl.innerHTML = "";
+    renderAvailableStudentClasses(null);
     return;
   }
   if (titleEl) titleEl.textContent = `Lớp phụ trách của ${teacher.displayName || teacher.username}`;
@@ -5067,8 +5106,78 @@ function renderSelectedTeacherClasses(teachers) {
       <button type="button" onclick="window.removeClassFromSelectedTeacher('${escapeHTML(cls).replace(/'/g, "\\'")}')" class="text-rose-500 hover:text-rose-700">×</button>
     </span>
   `).join("");
+  renderAvailableStudentClasses(teacher);
+}
+function getAvailableStudentClasses() {
+  let sourceList = [];
+  try {
+    if (Array.isArray(residents)) {
+      sourceList = residents;
+    } else if (Array.isArray(window.residents)) {
+      sourceList = window.residents;
+    }
+  } catch (e) {
+    sourceList = [];
+  }
+  if (!sourceList.length && typeof getAllResidents === "function") {
+    try {
+      const all = getAllResidents();
+      if (Array.isArray(all)) sourceList = all;
+    } catch (e) {}
+  }
+
+  const map = new Map();
+  sourceList.forEach(r => {
+    if (!r || typeof r !== "object") return;
+    const cls = String(r.className || r.dept || "").trim();
+    if (!cls) return;
+    map.set(cls, (map.get(cls) || 0) + 1);
+  });
+
+  return Array.from(map.entries())
+    .sort((a, b) => a[0].localeCompare(b[0], "zh-Hant", { numeric: true }))
+    .map(([cls, count]) => ({ cls, count }));
 }
 
+function renderAvailableStudentClasses(teacher) {
+  const box = document.getElementById("availableStudentClassesList");
+  if (!box) return;
+  const studentClasses = getAvailableStudentClasses();
+  if (!studentClasses.length) {
+    box.innerHTML = `<span class="text-xs text-slate-400">Chưa có dữ liệu lớp của sinh viên</span>`;
+    return;
+  }
+  const assigned = teacher ? new Set(getTeacherClassList(teacher)) : new Set();
+  box.innerHTML = studentClasses.map(({ cls, count }) => {
+    const isAdded = assigned.has(cls);
+    const safeCls = escapeHTML(cls).replace(/'/g, "\\'");
+    return `
+      <button type="button" onclick="window.toggleStudentClassForSelectedTeacher('${safeCls}')"
+        class="px-2 py-1 rounded-lg text-[11px] font-medium border transition ${
+          isAdded
+            ? "bg-emerald-50 border-emerald-300 text-emerald-700"
+            : "bg-white border-slate-200 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300"
+        }">
+        ${escapeHTML(cls)} <span class="text-slate-400">(${count})</span>
+      </button>
+    `;
+  }).join("");
+}
+
+window.toggleStudentClassForSelectedTeacher = function(className) {
+  if (!selectedTeacherUsername) return;
+  const teacher = staffAccounts.find(a => a.username === selectedTeacherUsername);
+  if (!teacher) return;
+  const current = getTeacherClassList(teacher);
+  const next = current.includes(className)
+    ? current.filter(c => c !== className)
+    : Array.from(new Set([...current, className]));
+  teacher.assignedClasses = next;
+  teacher.assignedClass = next[0] || "";
+  if (typeof persistAllState === "function") persistAllState(true);
+  if (typeof renderAccountsTable === "function") renderAccountsTable();
+  window.selectTeacherForClasses(selectedTeacherUsername);
+};
 window.addClassToSelectedTeacher = function() {
   const input = document.getElementById("newTeacherClassInput");
   const added = typeof parseAssignedClasses === "function"
@@ -5097,6 +5206,872 @@ window.removeClassFromSelectedTeacher = function(className) {
   if (typeof renderAccountsTable === "function") renderAccountsTable();
   window.selectTeacherForClasses(selectedTeacherUsername);
 };
-  </script>
+let selectedOfficerUsername = null;
+
+function getOfficerAccountsList() {
+  const list = typeof staffAccounts !== "undefined" && Array.isArray(staffAccounts) ? staffAccounts : [];
+  return list.filter(a => !["HOMEROOM_TEACHER", "ASSISTANT_TEACHER"].includes(a.role));
+}
+
+window.openOfficersModal = function() {
+  if (!currentUser || currentUser.role !== "ADMIN") return;
+  const officers = getOfficerAccountsList();
+  selectedOfficerUsername = officers[0]?.username || null;
+  renderOfficersModalList(officers);
+  renderSelectedOfficerDetails(officers);
+  const modal = document.getElementById("officersModal");
+  modal?.classList.remove("hidden");
+  modal?.classList.add("flex");
+};
+
+window.closeOfficersModal = function() {
+  const modal = document.getElementById("officersModal");
+  modal?.classList.add("hidden");
+  modal?.classList.remove("flex");
+};
+
+window.selectOfficerForManage = function(username) {
+  selectedOfficerUsername = username;
+  const officers = getOfficerAccountsList();
+  renderOfficersModalList(officers);
+  renderSelectedOfficerDetails(officers);
+};
+
+function renderOfficersModalList(officers) {
+  const box = document.getElementById("officerListContainer");
+  if (!box) return;
+  if (!officers.length) {
+    box.innerHTML = `<div class="py-4 text-xs text-slate-400 text-center">Chưa có tài khoản cán bộ</div>`;
+    return;
+  }
+  box.innerHTML = officers.map(o => {
+    const active = o.username === selectedOfficerUsername;
+    const scopeText = o.role === "OFFICER"
+      ? `${o.assignedBuilding || "ALL"} • ${o.assignedFloor || "ALL"}`
+      : (o.assignedBuilding || "ALL");
+    return `
+      <button type="button" onclick="window.selectOfficerForManage('${escapeHTML(o.username)}')"
+        class="w-full text-left px-3 py-2.5 flex items-center justify-between text-xs ${active ? "bg-cyan-50 text-cyan-800 font-semibold" : "hover:bg-slate-50 text-slate-700"}">
+        <div>
+          <div>${escapeHTML(o.displayName || o.username)} <span class="text-slate-400">(${escapeHTML(o.username)})</span></div>
+          <div class="text-[11px] text-slate-500">${escapeHTML(o.role)}</div>
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-medium">${escapeHTML(scopeText)}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderSelectedOfficerDetails(officers) {
+  const titleEl = document.getElementById("selectedOfficerTitle");
+  const box = document.getElementById("selectedOfficerDetails");
+  const officer = officers.find(o => o.username === selectedOfficerUsername);
+  if (!officer || !box) {
+    if (titleEl) titleEl.textContent = "Chọn một cán bộ để quản lý";
+    if (box) box.innerHTML = "";
+    return;
+  }
+  if (titleEl) titleEl.textContent = `Quản lý: ${officer.displayName || officer.username} (${officer.username})`;
+
+  box.innerHTML = `
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Vai trò</label>
+        <select id="officerEditRole" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+          <option value="OFFICER" ${officer.role === "OFFICER" ? "selected" : ""}>Cán bộ tầng (OFFICER)</option>
+          <option value="DORM_TEACHER" ${officer.role === "DORM_TEACHER" ? "selected" : ""}>GV quản lý KTX (DORM_TEACHER)</option>
+          <option value="ADMIN" ${officer.role === "ADMIN" ? "selected" : ""}>Quản trị viên (ADMIN)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tên hiển thị</label>
+        <input id="officerEditName" type="text" value="${escapeHTML(officer.displayName || "")}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tòa phụ trách</label>
+        <input id="officerEditBuilding" type="text" value="${escapeHTML(officer.assignedBuilding || "")}" placeholder="VD: 橫渠樓 / 志清樓 / 華苑樓 / ALL" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tầng phụ trách</label>
+        <input id="officerEditFloor" type="text" value="${escapeHTML(officer.assignedFloor || "")}" placeholder="VD: 1F, 2F, 9F+" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mật khẩu tài khoản</label>
+        <input id="officerEditPassword" type="text" value="${escapeHTML(officer.password || "")}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+      </div>
+    </div>
+    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+      <button type="button" onclick="window.deleteSelectedOfficer('${escapeHTML(officer.username).replace(/'/g, "\\'")}')"
+        class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 font-semibold">Xóa tài khoản</button>
+      <button type="button" onclick="window.saveSelectedOfficerChanges()"
+        class="px-4 py-1.5 rounded-lg bg-cyan-600 text-white hover:bg-cyan-700 font-semibold">Lưu thay đổi cán bộ</button>
+    </div>
+  `;
+}
+
+window.saveSelectedOfficerChanges = function() {
+  if (!selectedOfficerUsername) return;
+  const officer = staffAccounts.find(a => a.username === selectedOfficerUsername);
+  if (!officer) return;
+  const roleVal = document.getElementById("officerEditRole")?.value;
+  const nameVal = document.getElementById("officerEditName")?.value.trim();
+  const bldgVal = document.getElementById("officerEditBuilding")?.value.trim();
+  const floorVal = document.getElementById("officerEditFloor")?.value.trim();
+  const passVal = document.getElementById("officerEditPassword")?.value;
+
+  if (roleVal) officer.role = roleVal;
+  if (nameVal) officer.displayName = nameVal;
+  officer.assignedBuilding = bldgVal || "";
+  officer.assignedFloor = floorVal || "";
+  if (passVal !== undefined && passVal !== "") {
+    officer.password = passVal;
+    if (typeof studentPasswords === "object" && studentPasswords) {
+      studentPasswords[officer.username] = passVal;
+    }
+  }
+
+  if (typeof persistAllState === "function") persistAllState(true);
+  if (typeof renderAccountsTable === "function") renderAccountsTable();
+  window.selectOfficerForManage(selectedOfficerUsername);
+};
+
+window.deleteSelectedOfficer = function(username) {
+  if (!username || username === currentUser?.username) return;
+  const idx = staffAccounts.findIndex(a => a.username === username);
+  if (idx === -1) return;
+  staffAccounts.splice(idx, 1);
+  if (typeof persistAllState === "function") persistAllState(true);
+  if (typeof renderAccountsTable === "function") renderAccountsTable();
+  const remaining = getOfficerAccountsList();
+  selectedOfficerUsername = remaining[0]?.username || null;
+  renderOfficersModalList(remaining);
+  renderSelectedOfficerDetails(remaining);
+};
+let activeStatFilterKey = null;
+
+function getSelectedAttendanceSessionKey() {
+  const dateInput = document.getElementById("attendanceDate");
+  if (dateInput && dateInput.value) return dateInput.value;
+  if (typeof currentSession !== "undefined" && currentSession) return currentSession;
+  return new Date().toISOString().slice(0, 10);
+}
+
+function getResidentStatusForStat(resident, sessionKey) {
+  const recMap = (typeof attendanceRecords !== "undefined" && attendanceRecords && attendanceRecords[sessionKey])
+    ? attendanceRecords[sessionKey]
+    : {};
+  const rid = resident.id ?? resident.studentId ?? resident.sid ?? "";
+  const rawRec = recMap[rid] ?? recMap[resident.studentId] ?? recMap[resident.id] ?? null;
+  const status = typeof rawRec === "string" ? rawRec : (rawRec?.status || rawRec?.state || "");
+  return String(status || "").toUpperCase();
+}
+
+function isResidentOnLeaveNow(resident) {
+  const leaves = (typeof leaveRequests !== "undefined" && Array.isArray(leaveRequests)) ? leaveRequests : [];
+  const rid = String(resident.id ?? resident.studentId ?? resident.sid ?? "");
+  const sid = String(resident.studentId ?? "");
+  return leaves.some(lv => {
+    const matchId = String(lv.residentId ?? lv.studentId ?? "") === rid || (sid && String(lv.studentId ?? "") === sid);
+    const st = String(lv.status || "").toUpperCase();
+    return matchId && (st === "APPROVED" || st === "ACTIVE" || st === "ON_LEAVE" || !lv.status);
+  });
+}
+
+function filterResidentsByStatKey(statKey) {
+  const baseList = typeof getScopedResidents === "function"
+    ? getScopedResidents()
+    : (Array.isArray(window.residents) ? window.residents : []);
+  const activeResidents = baseList.filter(r => {
+    if (!r) return false;
+    if (typeof isResidentEligibleForAttendance === "function") {
+      return isResidentEligibleForAttendance(r);
+    }
+    return true;
+  });
+
+  const sessionKey = getSelectedAttendanceSessionKey();
+
+  if (statKey === "NEED_ATTENDANCE") {
+    return activeResidents;
+  }
+  if (statKey === "ON_LEAVE") {
+    return activeResidents.filter(r => isResidentOnLeaveNow(r));
+  }
+  if (statKey === "PRESENT") {
+    return activeResidents.filter(r => ["PRESENT", "HAS_ATTENDED", "CHECKED_IN"].includes(getResidentStatusForStat(r, sessionKey)));
+  }
+  if (statKey === "ABSENT") {
+    return activeResidents.filter(r => ["ABSENT", "MISSING"].includes(getResidentStatusForStat(r, sessionKey)));
+  }
+  if (statKey === "LATE") {
+    return activeResidents.filter(r => ["LATE", "CURFEW_LATE", "LOCKED_LATE"].includes(getResidentStatusForStat(r, sessionKey)));
+  }
+  if (statKey === "UNMARKED") {
+    return activeResidents.filter(r => {
+      const st = getResidentStatusForStat(r, sessionKey);
+      return !st || st === "UNMARKED";
+    });
+  }
+  return activeResidents;
+}
+
+const STAT_CARD_META = {
+  NEED_ATTENDANCE: { label: "Cần điểm danh (Đang ở)", badge: "bg-slate-100 text-slate-700" },
+  UNMARKED: { label: "Chưa điểm danh", badge: "bg-amber-50 text-amber-700" },
+  PRESENT: { label: "Có mặt ngày chọn", badge: "bg-emerald-50 text-emerald-700" },
+  ABSENT: { label: "Vắng mặt ngày chọn", badge: "bg-rose-50 text-rose-700" },
+  LATE: { label: "Về muộn (đã khóa)", badge: "bg-orange-50 text-orange-700" },
+  ON_LEAVE: { label: "Đang xin nghỉ ngoài", badge: "bg-sky-50 text-sky-700" }
+};
+
+window.openStatDrilldown = function(statKey) {
+  activeStatFilterKey = statKey;
+  const panel = document.getElementById("statDrilldownPanel");
+  const titleEl = document.getElementById("statDrilldownTitle");
+  const subEl = document.getElementById("statDrilldownSub");
+  const listEl = document.getElementById("statDrilldownList");
+  if (!panel || !listEl) return;
+
+  const meta = STAT_CARD_META[statKey] || { label: statKey, badge: "bg-slate-100 text-slate-700" };
+  const sessionKey = getSelectedAttendanceSessionKey();
+  const matched = filterResidentsByStatKey(statKey);
+
+  if (titleEl) titleEl.textContent = `${meta.label} (${matched.length} sinh viên)`;
+  if (subEl) subEl.textContent = `Ngày thống kê: ${sessionKey}`;
+
+  if (!matched.length) {
+    listEl.innerHTML = `<div class="py-6 text-center text-slate-400">Không có sinh viên nào thuộc trạng thái này trong ngày ${escapeHTML(sessionKey)}.</div>`;
+  } else {
+    listEl.innerHTML = matched.map((r, idx) => {
+      const name = r.name || r.fullName || "—";
+      const sid = r.studentId || r.sid || r.id || "—";
+      const cls = r.className || r.dept || "—";
+      const loc = [r.building, r.floor, r.room].filter(Boolean).join(" • ") || "—";
+      return `
+        <div class="py-2.5 px-2 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50 rounded-lg">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 text-slate-400 font-semibold">${idx + 1}.</span>
+            <div>
+              <div class="font-semibold text-slate-800">${escapeHTML(name)} <span class="text-slate-400 font-normal">(${escapeHTML(sid)})</span></div>
+              <div class="text-[11px] text-slate-500">Lớp: ${escapeHTML(cls)} • Phòng: ${escapeHTML(loc)}</div>
+            </div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${meta.badge}">${escapeHTML(meta.label)}</span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  panel.classList.remove("hidden");
+  panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+};
+
+window.closeStatDrilldown = function() {
+  activeStatFilterKey = null;
+  document.getElementById("statDrilldownPanel")?.classList.add("hidden");
+};
+
+function getSafeCurrentUser() {
+  try {
+    if (typeof currentUser !== "undefined" && currentUser) return currentUser;
+  } catch (e) {}
+  return window.currentUser || null;
+}
+
+function bindStatCardsClick() {
+  const statsSection = document.getElementById("statsSection");
+  if (!statsSection) return;
+  const cards = statsSection.querySelectorAll("div, button");
+  const keywordMap = [
+    { key: "NEED_ATTENDANCE", text: "Cần điểm danh" },
+    { key: "UNMARKED", text: "Chưa điểm danh" },
+    { key: "PRESENT", text: "Có mặt ngày chọn" },
+    { key: "ABSENT", text: "Vắng mặt ngày chọn" },
+    { key: "LATE", text: "Về muộn" },
+    { key: "ON_LEAVE", text: "Đang xin nghỉ ngoài" }
+  ];
+
+  cards.forEach(el => {
+    if (el.dataset.statBound === "1") return;
+    const raw = (el.textContent || "").trim();
+    const matchedRule = keywordMap.find(item => raw.includes(item.text) && raw.length < 120);
+    if (matchedRule && el.childElementCount >= 1 && el.childElementCount <= 4) {
+      el.dataset.statBound = "1";
+      el.style.cursor = "pointer";
+      el.addEventListener("click", () => {
+        if (typeof window.openStatDrilldown === "function") {
+          window.openStatDrilldown(matchedRule.key);
+        }
+      });
+    }
+  });
+}
+
+function isCurrentStudentRole() {
+  const u = getSafeCurrentUser();
+  if (!u || !u.role) return false;
+  const r = String(u.role).toUpperCase();
+  return r === "STUDENT" || r === "RESIDENT" || r.includes("STUDENT");
+}
+
+function applyStudentQuickActionsFilter() {
+  const isStudent = isCurrentStudentRole();
+  const quickActionRoot = document.querySelector("#appContainer main") || document.body;
+  if (!quickActionRoot) return;
+
+  const cards = quickActionRoot.querySelectorAll("button");
+  const allowedKeywords = [
+    "Điểm danh",
+    "Xin nghỉ qua đêm",
+    "Lịch sử ra vào",
+    "Báo sửa chữa",
+    "Thống kê",
+    "Cài đặt"
+  ];
+
+  cards.forEach(btn => {
+    const text = (btn.textContent || "").trim();
+    const onclickAttr = btn.getAttribute("onclick") || "";
+    const isQuickCard =
+      btn.hasAttribute("onclick") &&
+      (onclickAttr.includes("quick") ||
+        onclickAttr.includes("Modal") ||
+        allowedKeywords.some(k => text.includes(k)));
+
+    if (!isQuickCard) return;
+
+    const explicitlyAllowed = btn.getAttribute("data-student-allowed") === "1";
+    const matchesBasic = allowedKeywords.some(k => text.includes(k));
+    const shouldShow = !isStudent || explicitlyAllowed || matchesBasic;
+
+    if (isStudent && !explicitlyAllowed && !matchesBasic) {
+      btn.classList.add("hidden");
+    } else if (shouldShow) {
+      btn.classList.remove("hidden");
+    }
+  });
+}
+
+function ensureSectionStudentActionButton(sectionId, btnId, labelText, fallbackFn) {
+  const sec = document.getElementById(sectionId);
+  if (!sec) return null;
+
+  let existingBtn = document.getElementById(btnId);
+  if (!existingBtn) {
+    const candidates = Array.from(sec.querySelectorAll("button"));
+    existingBtn = candidates.find(b => {
+      const t = (b.textContent || "").toLowerCase();
+      const oc = (b.getAttribute("onclick") || "").toLowerCase();
+      return (
+        t.includes("đăng ký") ||
+        t.includes("tạo") ||
+        t.includes("gửi") ||
+        t.includes("báo") ||
+        oc.includes("modal") ||
+        oc.includes("request") ||
+        oc.includes("entryexit") ||
+        oc.includes("repair")
+      );
+    }) || null;
+  }
+
+  if (existingBtn) {
+    existingBtn.dataset.studentManaged = "1";
+    return existingBtn;
+  }
+
+  const headerRow = sec.querySelector(":scope > div");
+  if (!headerRow) return null;
+
+  const created = document.createElement("button");
+  created.id = btnId;
+  created.type = "button";
+  created.dataset.studentManaged = "1";
+  created.className = "px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0";
+  created.innerHTML = `<i class="fa-solid fa-plus"></i><span>${labelText}</span>`;
+  created.addEventListener("click", fallbackFn);
+  headerRow.appendChild(created);
+  return created;
+}
+
+function syncStudentActionToolbar() {
+  const u = getSafeCurrentUser();
+  const roleStr = String(u?.role || "").toUpperCase();
+  const hasStudentBadge = Array.from(document.querySelectorAll("span, div")).some(
+    el => el.childElementCount === 0 && (el.textContent || "").includes("Sinh viên nội trú")
+  );
+  const isStudent = isCurrentStudentRole() || roleStr.includes("RESIDENT") || hasStudentBadge;
+
+  const entryBtn = ensureSectionStudentActionButton(
+    "entryExitSection",
+    "studentEntryExitBtn",
+    "Đăng ký về muộn / ra ngoài",
+    () => window.openStudentEntryExitForm()
+  );
+  const repairBtn = ensureSectionStudentActionButton(
+    "repairSection",
+    "studentRepairBtn",
+    "Báo sửa chữa",
+    () => window.openStudentRepairForm()
+  );
+
+  if (isStudent) {
+    [entryBtn, repairBtn, document.getElementById("btnAddLeave")].forEach(btn => {
+      if (!btn) return;
+      btn.classList.remove("hidden");
+      btn.style.display = "";
+      btn.disabled = false;
+    });
+
+    document.querySelectorAll('#entryExitSection button, #repairSection button').forEach(btn => {
+      const t = (btn.textContent || "").toLowerCase();
+      const oc = (btn.getAttribute("onclick") || "").toLowerCase();
+      if (
+        t.includes("đăng ký") ||
+        t.includes("báo sửa") ||
+        t.includes("gửi yêu cầu") ||
+        t.includes("tạo") ||
+        oc.includes("entryexit") ||
+        oc.includes("repair") ||
+        oc.includes("dedicatedrequestmodal")
+      ) {
+        btn.classList.remove("hidden");
+        btn.style.display = "";
+        btn.disabled = false;
+      }
+    });
+  }
+}
+
+window.openStudentEntryExitForm = function() {
+  const candidates = ["openEntryExitModal", "openLateReturnModal", "showEntryExitForm"];
+  for (const fn of candidates) {
+    if (typeof window[fn] === "function") return window[fn]();
+  }
+  const modal = document.getElementById("entryExitModal") || document.getElementById("lateReturnModal");
+  if (modal) {
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+};
+
+window.openStudentLeaveForm = function() {
+  const candidates = ["openLeaveModal", "openLeaveRequestModal", "showLeaveForm"];
+  for (const fn of candidates) {
+    if (typeof window[fn] === "function") return window[fn]();
+  }
+  const modal = document.getElementById("leaveModal") || document.getElementById("leaveRequestModal");
+  if (modal) {
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+};
+
+window.openStudentRepairForm = function() {
+  const candidates = ["openRepairModal", "openRepairRequestModal", "showRepairForm"];
+  for (const fn of candidates) {
+    if (typeof window[fn] === "function") return window[fn]();
+  }
+  const modal = document.getElementById("repairModal") || document.getElementById("repairRequestModal");
+  if (modal) {
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+};
+
+function runUiSyncHooks() {
+  bindStatCardsClick();
+  applyStudentQuickActionsFilter();
+  syncStudentActionToolbar();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  runUiSyncHooks();
+  setTimeout(runUiSyncHooks, 600);
+});
+setInterval(runUiSyncHooks, 1500);
+function validateAndNormalizeOvernightLeaveForm(formEl) {
+  if (!formEl) return true;
+
+  const rawText = (formEl.textContent || "").toLowerCase();
+  const rawHtml = (formEl.innerHTML || "").toLowerCase();
+  const rawId = (formEl.id || "").toLowerCase();
+  const onSubmitAttr = (formEl.getAttribute("onsubmit") || "").toLowerCase();
+
+  // Luôn cho qua nếu là form tra cứu / lọc
+  if (
+    onSubmitAttr.includes("lookup") ||
+    onSubmitAttr.includes("search") ||
+    onSubmitAttr.includes("filter") ||
+    rawId.includes("lookup") ||
+    rawId.includes("search") ||
+    rawId.includes("filter") ||
+    rawText.includes("tra cứu theo mã sv") ||
+    rawText.includes("tra cứu theo ngày") ||
+    rawText.includes("xóa lọc")
+  ) {
+    return true;
+  }
+
+  // Chỉ kiểm tra khi thực sự là form/modal tạo đơn xin nghỉ qua đêm
+  const hasFileField = !!formEl.querySelector('input[type="file"]');
+  const isCreateLeaveForm =
+    window.__activeRequestType === "LEAVE" ||
+    rawText.includes("tạo đơn xin nghỉ qua đêm") ||
+    (hasFileField && (rawText.includes("xin nghỉ qua đêm") || rawHtml.includes("leave")));
+
+  if (!isCreateLeaveForm) return true;
+
+  const fields = Array.from(formEl.querySelectorAll("input, select, textarea")).filter(el => {
+    if (el.disabled || el.type === "hidden" || el.type === "button" || el.type === "submit") return false;
+    const style = window.getComputedStyle(el);
+    return style.display !== "none" && style.visibility !== "hidden" && !el.closest(".hidden");
+  });
+
+  for (const el of fields) {
+    if (el.type === "file") {
+      const hasFile = el.files && el.files.length > 0;
+      const scope = el.closest("form, [id*='Modal'], [id*='modal'], [id*='Leave'], [id*='leave']") || formEl;
+      const hasPreview = Array.from(scope.querySelectorAll("img")).some(img => {
+        const src = String(img.getAttribute("src") || "").trim();
+        const st = window.getComputedStyle(img);
+        const rect = img.getBoundingClientRect();
+        const visible =
+          st.display !== "none" &&
+          st.visibility !== "hidden" &&
+          !img.closest(".hidden") &&
+          (rect.width > 24 || rect.height > 24 || src.startsWith("data:image") || src.startsWith("blob:"));
+        return visible && (src.startsWith("data:image") || src.startsWith("blob:") || src.startsWith("http"));
+      });
+      if (!hasFile && !hasPreview) {
+        el.focus();
+        if (typeof _origAlert === "function") {
+          _origAlert("Vui lòng chọn đầy đủ ảnh đính kèm cho đơn xin nghỉ qua đêm.");
+        } else {
+          alert("Vui lòng chọn đầy đủ ảnh đính kèm cho đơn xin nghỉ qua đêm.");
+        }
+        return false;
+      }
+    } else if (el.type === "checkbox" || el.type === "radio") {
+      const group = formEl.querySelectorAll(`[name="${el.name}"]`);
+      const checked = group.length > 1 ? Array.from(group).some(i => i.checked) : el.checked;
+      if (!checked) {
+        el.focus();
+        if (typeof _origAlert === "function") {
+          _origAlert("Vui lòng chọn đầy đủ các mục bắt buộc.");
+        } else {
+          alert("Vui lòng chọn đầy đủ các mục bắt buộc.");
+        }
+        return false;
+      }
+    } else {
+      const val = String(el.value ?? "").trim();
+      if (!val) {
+        el.focus();
+        if (typeof _origAlert === "function") {
+          _origAlert("Vui lòng điền đầy đủ tất cả các trường thông tin trước khi gửi đơn.");
+        } else {
+          alert("Vui lòng điền đầy đủ tất cả các trường thông tin trước khi gửi đơn.");
+        }
+        return false;
+      }
+    }
+  }
+
+  return true;
+}
+
+function forcePendingStatusOnNewLeave() {
+  if (typeof leaveRequests === "undefined" || !Array.isArray(leaveRequests)) return;
+  let changed = false;
+  leaveRequests.forEach(item => {
+    if (!item || typeof item !== "object") return;
+    const st = String(item.status || item.approvalStatus || "").toUpperCase();
+    const isNewlySubmittedWithoutApproval =
+      !item.reviewedBy &&
+      !item.approvedBy &&
+      !item.approvedAt &&
+      (st === "" || st === "SUCCESS" || st === "APPROVED" || st === "COMPLETED");
+    if (isNewlySubmittedWithoutApproval) {
+      item.status = "PENDING";
+      item.approvalStatus = "PENDING";
+      changed = true;
+    }
+  });
+  if (changed && typeof persistAllState === "function") {
+    try { persistAllState(true); } catch (e) {}
+  }
+}
+
+document.addEventListener(
+  "submit",
+  e => {
+    const formEl = e.target;
+    if (!(formEl instanceof HTMLFormElement)) return;
+    const ok = validateAndNormalizeOvernightLeaveForm(formEl);
+    if (!ok) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return;
+    }
+    setTimeout(() => {
+      forcePendingStatusOnNewLeave();
+      if (typeof renderLeaveTable === "function") {
+        try { renderLeaveTable(); } catch (err) {}
+      }
+    }, 50);
+  },
+  true
+);
+
+setInterval(forcePendingStatusOnNewLeave, 1500);
+function canApproveOvernightLeave() {
+  const u = typeof getSafeCurrentUser === "function"
+    ? getSafeCurrentUser()
+    : (typeof currentUser !== "undefined" ? currentUser : null);
+  const role = String(u?.role || "").toUpperCase();
+  return role === "ADMIN" || role === "DORM_TEACHER";
+}
+
+function setLeaveApprovalStatus(leaveId, nextStatus) {
+  if (!canApproveOvernightLeave()) {
+    alert("Chỉ Giáo viên quản lý KTX hoặc Admin mới có quyền duyệt đơn xin nghỉ qua đêm.");
+    return;
+  }
+  if (typeof leaveRequests === "undefined" || !Array.isArray(leaveRequests)) return;
+
+  const u = typeof getSafeCurrentUser === "function" ? getSafeCurrentUser() : currentUser;
+  const target = leaveRequests.find(lv => String(lv.id ?? lv.leaveId ?? "") === String(leaveId));
+  if (!target) return;
+
+  target.status = nextStatus;
+  target.approvalStatus = nextStatus;
+  target.reviewedBy = u?.displayName || u?.username || u?.role || "STAFF";
+  target.reviewedAt = new Date().toISOString();
+  if (nextStatus === "APPROVED") {
+    target.approvedBy = target.reviewedBy;
+    target.approvedAt = target.reviewedAt;
+  }
+
+  if (typeof persistAllState === "function") {
+    try { persistAllState(true); } catch (e) {}
+  }
+  if (typeof renderLeaveTable === "function") {
+    try { renderLeaveTable(); } catch (e) {}
+  }
+  syncOvernightLeaveApprovalUi();
+}
+
+window.approveOvernightLeave = function(leaveId) {
+  setLeaveApprovalStatus(leaveId, "APPROVED");
+};
+
+window.rejectOvernightLeave = function(leaveId) {
+  setLeaveApprovalStatus(leaveId, "REJECTED");
+};
+
+function syncOvernightLeaveApprovalUi() {
+  const canApprove = canApproveOvernightLeave();
+  const tbody = document.getElementById("leaveTableBody");
+  if (!tbody || typeof leaveRequests === "undefined" || !Array.isArray(leaveRequests)) return;
+
+  const rows = Array.from(tbody.querySelectorAll("tr"));
+  rows.forEach((tr, idx) => {
+    const item = leaveRequests[idx];
+    if (!item) return;
+
+    const st = String(item.status || item.approvalStatus || "PENDING").toUpperCase();
+    const statusLabel =
+      st === "APPROVED" || st === "SUCCESS"
+        ? "Xin nghỉ thành công (Đã duyệt)"
+        : st === "REJECTED"
+          ? "Từ chối"
+          : "Chờ duyệt (GV KTX / Admin)";
+
+    const statusBadgeClass =
+      st === "APPROVED" || st === "SUCCESS"
+        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+        : st === "REJECTED"
+          ? "bg-rose-50 text-rose-700 border border-rose-200"
+          : "bg-amber-50 text-amber-700 border border-amber-200";
+
+    const lastCell = tr.lastElementChild;
+    if (!lastCell) return;
+
+    let box = lastCell.querySelector(".leave-approval-control");
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "leave-approval-control flex flex-wrap items-center gap-1.5 mt-1";
+      lastCell.appendChild(box);
+    }
+
+    const leaveId = item.id ?? item.leaveId ?? idx;
+    if (canApprove && st !== "APPROVED" && st !== "REJECTED") {
+      box.innerHTML = `
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusBadgeClass}">${statusLabel}</span>
+        <button type="button" onclick="window.approveOvernightLeave('${String(leaveId).replace(/'/g, "\\'")}')"
+          class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold">
+          Duyệt
+        </button>
+        <button type="button" onclick="window.rejectOvernightLeave('${String(leaveId).replace(/'/g, "\\'")}')"
+          class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">
+          Từ chối
+        </button>
+      `;
+    } else {
+      box.innerHTML = `
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusBadgeClass}">${statusLabel}</span>
+      `;
+    }
+  });
+}
+
+setInterval(() => {
+  try { syncOvernightLeaveApprovalUi(); } catch (e) {}
+}, 1500);
+
+document.addEventListener("click", e => {
+  const btn = e.target instanceof Element ? e.target.closest("button") : null;
+  if (!btn) return;
+  const label = (btn.textContent || "").trim();
+  if (/gửi yêu cầu/i.test(label)) {
+    setTimeout(() => {
+      if (typeof forcePendingStatusOnNewLeave === "function") forcePendingStatusOnNewLeave();
+      if (typeof syncOvernightLeaveApprovalUi === "function") syncOvernightLeaveApprovalUi();
+    }, 80);
+  }
+}, true);
+function getOvernightLeaveContainers() {
+  return Array.from(document.querySelectorAll("form, [id*='Modal'], [id*='modal'], [id*='Leave'], [id*='leave']")).filter(el => {
+    const txt = (el.textContent || "").toLowerCase();
+    const id = (el.id || "").toLowerCase();
+    return (
+      window.__activeRequestType === "LEAVE" ||
+      id.includes("leave") ||
+      id.includes("dedicatedrequest") ||
+      txt.includes("xin nghỉ qua đêm") ||
+      txt.includes("tạo đơn xin nghỉ qua đêm")
+    );
+  });
+}
+
+function markLeaveImageInputsRequired() {
+  const containers = getOvernightLeaveContainers();
+  containers.forEach(box => {
+    const fileInputs = Array.from(box.querySelectorAll('input[type="file"]'));
+    fileInputs.forEach(inp => {
+      inp.required = true;
+      inp.setAttribute("required", "required");
+      inp.dataset.leaveImageRequired = "1";
+
+      const wrap = inp.closest("div, label") || inp.parentElement;
+      if (wrap && !wrap.querySelector(".leave-required-star")) {
+        const star = document.createElement("span");
+        star.className = "leave-required-star text-rose-600 font-bold ml-1";
+        star.textContent = "* (Bắt buộc)";
+        const heading = wrap.querySelector("label, p, span, div");
+        if (heading && heading !== inp && heading.childElementCount === 0) {
+          heading.appendChild(star);
+        } else {
+          inp.insertAdjacentElement("beforebegin", star);
+        }
+      }
+    });
+  });
+}
+
+function hasSelectedLeaveImage(container) {
+  const fileInputs = Array.from(container.querySelectorAll('input[type="file"]'));
+  if (!fileInputs.length) return true;
+  return fileInputs.every(inp => {
+    const hasFile = !!(inp.files && inp.files.length > 0);
+    const scope = inp.closest("form, [id*='Modal'], [id*='modal'], [id*='Leave'], [id*='leave']") || container;
+    const hasPreview = Array.from(scope.querySelectorAll("img")).some(img => {
+      const src = String(img.getAttribute("src") || "").trim();
+      const style = window.getComputedStyle(img);
+      const visible = style.display !== "none" && style.visibility !== "hidden" && !img.closest(".hidden");
+      return visible && (src.startsWith("data:image") || src.startsWith("blob:") || src.startsWith("http"));
+    });
+    return hasFile || hasPreview;
+  });
+}
+
+function guardLeaveSubmitBeforeSave(e) {
+  const target = e.target instanceof Element ? e.target : null;
+  if (!target) return;
+
+  const isSubmitEvent = e.type === "submit" && target.tagName === "FORM";
+  const btn = e.type === "click" ? target.closest("button") : null;
+  const isSubmitBtn = !!(btn && /gửi yêu cầu|lưu đơn|gửi đơn/i.test((btn.textContent || "").trim()));
+
+  if (!isSubmitEvent && !isSubmitBtn) return;
+
+  const container = (btn ? btn.closest("form, [id*='Modal'], [id*='modal'], [id*='Leave'], [id*='leave']") : target.closest("form, [id*='Modal'], [id*='modal'], [id*='Leave'], [id*='leave']")) || document;
+  const isLeaveFlow =
+    window.__activeRequestType === "LEAVE" ||
+    /xin nghỉ qua đêm/i.test(container.textContent || "");
+
+  if (!isLeaveFlow) return;
+
+  markLeaveImageInputsRequired();
+  if (!hasSelectedLeaveImage(container)) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+    const fileInput = container.querySelector('input[type="file"]');
+    if (fileInput) {
+      fileInput.classList.add("ring-2", "ring-rose-500", "border-rose-500");
+    }
+    if (typeof _origAlert === "function") {
+      _origAlert("Vui lòng chọn ảnh đính kèm bắt buộc trước khi gửi đơn xin nghỉ qua đêm.");
+    } else {
+      alert("Vui lòng chọn ảnh đính kèm bắt buộc trước khi gửi đơn xin nghỉ qua đêm.");
+    }
+  }
+}
+
+document.addEventListener("click", guardLeaveSubmitBeforeSave, true);
+document.addEventListener("submit", guardLeaveSubmitBeforeSave, true);
+setInterval(markLeaveImageInputsRequired, 800);
+const _origAlert = window.alert.bind(window);
+window.alert = function(msg) {
+  const str = String(msg || "");
+  const isStudent = typeof isCurrentStudentRole === "function" ? isCurrentStudentRole() : false;
+
+  if (isStudent && /đã lưu đơn thành công/i.test(str)) {
+    const activeText = Array.from(
+      document.querySelectorAll("form, [id*='Modal'], [id*='modal'], [id*='Section'], [id*='section']")
+    )
+      .filter(el => {
+        const st = window.getComputedStyle(el);
+        return st.display !== "none" && st.visibility !== "hidden" && !el.closest(".hidden");
+      })
+      .map(el => el.textContent || "")
+      .join(" ");
+
+    const isRepairCtx =
+      window.__activeRequestType === "REPAIR" ||
+      /báo sửa chữa|hạng mục \/ thiết bị cần sửa|mô tả sự cố/i.test(activeText);
+
+    const isEntryExitCtx =
+      window.__activeRequestType === "ENTRY_EXIT" ||
+      /về muộn|ra ngoài giờ giới nghiêm|lịch sử ra vào/i.test(activeText);
+
+    if (isRepairCtx) {
+      return _origAlert("Đã gửi phiếu báo sửa chữa! Vui lòng chờ Giáo viên quản lý KTX hoặc Admin xử lý.");
+    }
+    if (isEntryExitCtx) {
+      return _origAlert("Đã gửi đăng ký ra vào / về muộn thành công!");
+    }
+    _origAlert("Đã gửi yêu cầu xin nghỉ qua đêm! Vui lòng chờ Giáo viên quản lý KTX hoặc Admin duyệt.");
+    if (typeof forcePendingStatusOnNewLeave === "function") {
+      forcePendingStatusOnNewLeave();
+    }
+    return;
+  }
+
+  return _origAlert(msg);
+};
+ </script>
 </body>
 </html>
