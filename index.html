@@ -1619,8 +1619,24 @@
         attCsvFileName: "Diem_Danh_KTX_{date}.csv",
         templateFileName: "Mau_Nhap_KTX.csv",
         importSuccess: "Đã thêm thành công {count} sinh viên từ file.",
-        importEmpty: "Không tìm thấy dòng dữ liệu hợp lệ nào trong file CSV."
-      },
+        importEmpty: "Không tìm thấy dòng dữ liệu hợp lệ nào trong file CSV.",
+        teachersModalTitle: "Quản Lý Giáo Viên & Danh Sách Lớp Phụ Trách",
+        teachersListLabel: "Danh sách giáo viên",
+        selectTeacherHint: "Chọn một giáo viên để xem lớp",
+        addClassBtn: "Thêm lớp",
+        availableClassesHint: "Các lớp đang có sinh viên (bấm để gán nhanh)",
+        officersModalTitle: "Quản Lý Cán Bộ & Phân Tầng KTX",
+        officersListLabel: "Danh sách cán bộ & tài khoản",
+        selectOfficerHint: "Chọn một cán bộ để quản lý",
+        leaveStatusPending: "Chờ duyệt (GV KTX / Admin)",
+        leaveStatusApproved: "Đã duyệt (Đang xin nghỉ)",
+        leaveStatusRejected: "Từ chối",
+        approveLeaveBtn: "Duyệt",
+        rejectLeaveBtn: "Từ chối",
+        leavePhotoRequiredAlert: "Vui lòng chọn ảnh đính kèm bắt buộc trước khi gửi đơn xin nghỉ qua đêm.",
+        leaveFieldsRequiredAlert: "Vui lòng điền đầy đủ tất cả các trường thông tin trước khi gửi đơn.",
+        leaveSentPendingAlert: "Đã gửi yêu cầu xin nghỉ qua đêm! Trạng thái điểm danh đã chuyển sang Đang xin nghỉ và chờ GV KTX / Admin duyệt."
+     },
       zh: {
         loginTitle: "宿舍管理系統登入",
         loginSubtitle: "可使用帳號、老師帳號或學號登入（初始密碼皆為 123456）",
@@ -1897,7 +1913,23 @@
         attCsvFileName: "宿舍點名紀錄_{date}.csv",
         templateFileName: "宿舍匯入範例.csv",
         importSuccess: "已成功匯入 {count} 筆住宿生資料。",
-        importEmpty: "CSV 檔案中未找到可匯入的有效資料。"
+        importEmpty: "CSV 檔案中未找到可匯入的有效資料。",
+        teachersModalTitle: "教師管理與負責班級清單",
+        teachersListLabel: "教師帳號清單",
+        selectTeacherHint: "請選擇一位教師以檢視負責班級",
+        addClassBtn: "新增班級",
+        availableClassesHint: "目前有住宿生的班級（點擊可快速指派）",
+        officersModalTitle: "幹部管理與樓層分配",
+        officersListLabel: "幹部與管理帳號清單",
+        selectOfficerHint: "請選擇一位幹部進行管理",
+        leaveStatusPending: "待審核（宿管老師 / Admin）",
+        leaveStatusApproved: "已核准（外宿請假中）",
+        leaveStatusRejected: "已拒絕",
+        approveLeaveBtn: "核准",
+        rejectLeaveBtn: "拒絕",
+        leavePhotoRequiredAlert: "送出外宿請假單前，請務必上傳證明照片。",
+        leaveFieldsRequiredAlert: "送出申請前，請完整填寫所有必填欄位。",
+        leaveSentPendingAlert: "已送出外宿請假申請！點名狀態已同步更新為外宿請假中，等待宿管老師或 Admin 審核。"
       }
     };
 
@@ -2380,18 +2412,21 @@
     }
 
     function getActiveOvernightLeave(resident, dateStr = getSelectedDate()) {
-      if (!resident || !dateStr || !isResidentEligibleForAttendance(resident)) return null;
-      const rId = String(resident.id);
-      return (leaveRequests || []).find(lv => {
-        if (String(lv.residentId) !== rId) return false;
-        const sDate = lv.startDate || "";
-        const eDate = lv.endDate || sDate;
-        if (sDate && eDate) {
-          return dateStr >= sDate && dateStr <= eDate;
-        }
-        return (lv.period || "").includes(dateStr);
-      }) || null;
+  if (!resident || !dateStr || !isResidentEligibleForAttendance(resident)) return null;
+  const rId = String(resident.id);
+  return (leaveRequests || []).find(lv => {
+    if (String(lv.residentId) !== rId) return false;
+    const st = String(lv.status || lv.approvalStatus || "PENDING").toUpperCase();
+    if (st === "REJECTED") return false;
+    if (!["PENDING", "APPROVED", "SUCCESS"].includes(st)) return false;
+    const sDate = lv.startDate || "";
+    const eDate = lv.endDate || sDate;
+    if (sDate && eDate) {
+      return dateStr >= sDate && dateStr <= eDate;
     }
+    return (lv.period || "").includes(dateStr);
+  }) || null;
+}
 
     window.openSubmitFloorModal = function() {
       if (!currentUser || (currentUser.role !== "ADMIN" && currentUser.role !== "OFFICER")) return;
@@ -2810,96 +2845,108 @@
     };
 
     function updateAuthUI() {
-      const loginScreen = document.getElementById("loginScreen");
-      const appContainer = document.getElementById("appContainer");
+  const loginScreen = document.getElementById("loginScreen");
+  const appContainer = document.getElementById("appContainer");
 
-      if (!currentUser) {
-        loginScreen.classList.remove("hidden");
-        appContainer.classList.add("hidden");
-        return;
-      }
+  if (!currentUser) {
+    loginScreen.classList.remove("hidden");
+    appContainer.classList.add("hidden");
+    return;
+  }
 
-      const latestAcc = getAllAccountsList().find(a => a.username.trim().toLowerCase() === currentUser.username.trim().toLowerCase());
-      if (latestAcc) currentUser = latestAcc;
+  const latestAcc = getAllAccountsList().find(
+    a => a.username.trim().toLowerCase() === currentUser.username.trim().toLowerCase()
+  );
+  if (latestAcc) currentUser = latestAcc;
 
-      refreshFloorDropdowns();
-      loginScreen.classList.add("hidden");
-      appContainer.classList.remove("hidden");
+  refreshFloorDropdowns();
+  loginScreen.classList.add("hidden");
+  appContainer.classList.remove("hidden");
 
-      const role = currentUser.role;
-      const isAdmin = role === "ADMIN";
-      const isOfficer = role === "OFFICER";
-      const isDormTeacher = isDormTeacherRole(role);
-      const isHomeroomTeacher = isHomeroomTeacherRole(role);
-      const canMarkAttendance = isAdmin || isOfficer;
-      const isStudent = role === "STUDENT";
-      const canCreateRequests = isAdmin || isOfficer || isStudent;
-      const canManageStudents = isAdmin || isDormTeacher;
+  const role = currentUser.role;
+  const isAdmin = role === "ADMIN";
+  const isOfficer = role === "OFFICER";
+  const isDormTeacher = isDormTeacherRole(role);
+  const isHomeroomTeacher = isHomeroomTeacherRole(role) || role === "ASSISTANT_TEACHER";
+  const canMarkAttendance = isAdmin || isOfficer;
+  const isStudent = role === "STUDENT";
+  const canCreateRequests = isAdmin || isOfficer || isStudent;
+  const canManageStudents = isAdmin || isDormTeacher;
 
-      let roleBadgeText = t("roleLabel_" + role);
-      if (role === "OFFICER") {
-        roleBadgeText = roleBadgeText
-          .replace("{building}", currentUser.assignedBuilding || "")
-          .replace("{floor}", currentUser.assignedFloor || "");
-      } else if (isDormTeacher) {
-        roleBadgeText = roleBadgeText.replace("{buildingScope}", getDormBuildingScopeLabel(currentUser.assignedBuilding));
-      } else if (isHomeroomTeacher) {
-        roleBadgeText = roleBadgeText.replace("{class}", currentUser.assignedClass || "");
-      }
-      document.getElementById("userRoleBadge").textContent = roleBadgeText;
-      document.getElementById("welcomeUserText").textContent = `${t("welcomePrefix")} ${currentUser.displayName}`;
+  let roleBadgeText = t("roleLabel_" + role);
+  if (role === "OFFICER") {
+    roleBadgeText = roleBadgeText
+      .replace("{building}", currentUser.assignedBuilding || "")
+      .replace("{floor}", currentUser.assignedFloor || "");
+  } else if (isDormTeacher) {
+    roleBadgeText = roleBadgeText.replace("{buildingScope}", getDormBuildingScopeLabel(currentUser.assignedBuilding));
+  } else if (isHomeroomTeacher) {
+    roleBadgeText = roleBadgeText.replace("{class}", currentUser.assignedClass || "");
+  }
+  document.getElementById("userRoleBadge").textContent = roleBadgeText;
+  document.getElementById("welcomeUserText").textContent = `${t("welcomePrefix")} ${currentUser.displayName}`;
 
-      let notice = t("notice_" + role);
-      if (role === "OFFICER") {
-        notice = notice
-          .replace("{building}", currentUser.assignedBuilding || "")
-          .replace("{floor}", currentUser.assignedFloor || "");
-      } else if (isDormTeacher) {
-        notice = notice.replace("{buildingScope}", getDormBuildingScopeLabel(currentUser.assignedBuilding));
-      } else if (isHomeroomTeacher) {
-        notice = notice.replace("{class}", currentUser.assignedClass || "");
-      }
-      document.getElementById("roleNoticeText").textContent = notice;
+  let notice = t("notice_" + role);
+  if (role === "OFFICER") {
+    notice = notice
+      .replace("{building}", currentUser.assignedBuilding || "")
+      .replace("{floor}", currentUser.assignedFloor || "");
+  } else if (isDormTeacher) {
+    notice = notice.replace("{buildingScope}", getDormBuildingScopeLabel(currentUser.assignedBuilding));
+  } else if (isHomeroomTeacher) {
+    notice = notice.replace("{class}", currentUser.assignedClass || "");
+  }
+  document.getElementById("roleNoticeText").textContent = notice;
 
-      const filterBuildingEl = document.getElementById("filterBuilding");
-      const filterFloorEl = document.getElementById("filterFloor");
-      if (isOfficer) {
-        filterBuildingEl.value = currentUser.assignedBuilding;
-        filterFloorEl.value = currentUser.assignedFloor;
-        filterBuildingEl.disabled = true;
-        filterFloorEl.disabled = true;
-      } else if (isDormTeacher && currentUser.assignedBuilding && currentUser.assignedBuilding !== "ALL") {
-        filterBuildingEl.value = currentUser.assignedBuilding;
-        filterBuildingEl.disabled = true;
-        filterFloorEl.disabled = false;
-      } else {
-        filterBuildingEl.disabled = false;
-        filterFloorEl.disabled = false;
-      }
+  const filterBuildingEl = document.getElementById("filterBuilding");
+  const filterFloorEl = document.getElementById("filterFloor");
+  if (isOfficer) {
+    filterBuildingEl.value = currentUser.assignedBuilding;
+    filterFloorEl.value = currentUser.assignedFloor;
+    filterBuildingEl.disabled = true;
+    filterFloorEl.disabled = true;
+  } else if (isDormTeacher && currentUser.assignedBuilding && currentUser.assignedBuilding !== "ALL") {
+    filterBuildingEl.value = currentUser.assignedBuilding;
+    filterBuildingEl.disabled = true;
+    filterFloorEl.disabled = false;
+  } else {
+    filterBuildingEl.disabled = false;
+    filterFloorEl.disabled = false;
+  }
 
-      document.getElementById("officerManagementSection").classList.toggle("hidden", !isAdmin);
-      document.getElementById("btnManageAccounts").classList.toggle("hidden", !isAdmin);
-      document.getElementById("btnImportCSV").classList.toggle("hidden", !isAdmin);
-      document.getElementById("btnDownloadTemplate").classList.toggle("hidden", !isAdmin);
-      document.getElementById("btnAddStudent").classList.toggle("hidden", !isAdmin);
-      document.getElementById("btnAddStudentInSection").classList.toggle("hidden", !isAdmin);
-      document.getElementById("colStudentMgmtActionHeader").classList.toggle("hidden", !canManageStudents);
-      document.getElementById("btnExportCSV").classList.toggle("hidden", isStudent);
-      document.getElementById("btnMarkAllPresent").classList.toggle("hidden", !canMarkAttendance);
-      document.getElementById("btnExportAttendance").classList.toggle("hidden", isStudent);
-      document.getElementById("filterBar").classList.toggle("hidden", isStudent || isHomeroomTeacher);
-      document.getElementById("colActionHeader").classList.toggle("hidden", !(isAdmin || isOfficer));
-      document.getElementById("btnAddLeave").classList.toggle("hidden", !canCreateRequests);
-      document.getElementById("btnAddRepair").classList.toggle("hidden", !canCreateRequests);
-      document.getElementById("dutyCheckInBar").classList.toggle("hidden", !canConfirmStudentReturn());
-      document.getElementById("colLateActionHeader").classList.toggle("hidden", !canConfirmStudentReturn());
+  document.getElementById("officerManagementSection")?.classList.toggle("hidden", !isAdmin);
+  document.getElementById("btnManageAccounts")?.classList.toggle("hidden", !isAdmin);
+  document.getElementById("btnImportCSV")?.classList.toggle("hidden", !isAdmin);
+  document.getElementById("btnDownloadTemplate")?.classList.toggle("hidden", !isAdmin);
+  document.getElementById("btnAddStudent")?.classList.toggle("hidden", !isAdmin);
+  document.getElementById("btnAddStudentInSection")?.classList.toggle("hidden", !isAdmin);
+  document.getElementById("colStudentMgmtActionHeader")?.classList.toggle("hidden", !canManageStudents);
+  document.getElementById("btnExportCSV")?.classList.toggle("hidden", isStudent);
+  document.getElementById("btnMarkAllPresent")?.classList.toggle("hidden", !canMarkAttendance);
+  document.getElementById("btnExportAttendance")?.classList.toggle("hidden", isStudent);
+  document.getElementById("filterBar")?.classList.toggle("hidden", isStudent || isHomeroomTeacher);
+  document.getElementById("colActionHeader")?.classList.toggle("hidden", !(isAdmin || isOfficer));
+  document.getElementById("btnAddLeave")?.classList.toggle("hidden", !canCreateRequests);
+  document.getElementById("btnAddRepair")?.classList.toggle("hidden", !canCreateRequests);
+  document.getElementById("dutyCheckInBar")?.classList.toggle("hidden", !canConfirmStudentReturn());
+  document.getElementById("colLateActionHeader")?.classList.toggle("hidden", !canConfirmStudentReturn());
 
-      const canRegisterAnyEntry = isAdmin || isOfficer || isStudent;
-      document.getElementById("btnRegisterCurfewOut").classList.toggle("hidden", !canRegisterAnyEntry);
-      document.getElementById("btnRegisterLate").classList.toggle("hidden", !canRegisterAnyEntry);
+  const canRegisterAnyEntry = isAdmin || isOfficer || isStudent;
+  document.getElementById("btnRegisterCurfewOut")?.classList.toggle("hidden", !canRegisterAnyEntry);
+  document.getElementById("btnRegisterLate")?.classList.toggle("hidden", !canRegisterAnyEntry);
 
-      renderTable();
+  // Ẩn các thẻ Admin-only và thẻ Phòng & Tầng trùng lặp trong Thao tác nhanh
+  document.querySelectorAll('#quickActionsHomeCard button').forEach(btn => {
+    const oc = btn.getAttribute("onclick") || "";
+    if (oc.includes("openOfficersModal") || oc.includes("openTeachersModal")) {
+      btn.classList.toggle("hidden", !isAdmin);
+    } else if (btn.querySelector('[data-i18n="qaRooms"]')) {
+      btn.classList.add("hidden");
     }
+  });
+
+  renderTable();
+}
 
     // ================= QUẢN LÝ TRẠNG THÁI SINH VIÊN (ĐANG Ở / ĐÃ DỌN RA NGOÀI / ĐI THỰC TẬP) =================
     window.setStudentMgmtTab = function(tabName) {
@@ -4283,32 +4330,61 @@ function refreshRoomFilterOptions(eligibleResidents) {
       leaveBody.innerHTML = matched.map(req => {
         const res = scopedMap.get(String(req.residentId));
         if (!res) return "";
-        const safeReqId = String(req.id).replace(/'/g, "\\'");
-        const canAct = (currentUser && (currentUser.role === "ADMIN" || currentUser.role === "STUDENT")) ||
-          (currentUser && currentUser.role === "OFFICER" && res.building === currentUser.assignedBuilding && res.floor === currentUser.assignedFloor);
+        const safeReqJs = jsAttr(req.id ?? "");
+        const canDelete = (currentUser && (currentUser.role === "ADMIN" || currentUser.role === "STUDENT")) ||
+        (currentUser && currentUser.role === "OFFICER" && res.building === currentUser.assignedBuilding && res.floor === currentUser.assignedFloor);
+        const canApproveLeave = currentUser && (currentUser.role === "ADMIN" || (typeof isDormTeacherRole === "function" && isDormTeacherRole(currentUser.role)));
         const periodText = req.period || `${req.startDate || ""} ~ ${req.endDate || ""}`;
+        const st = String(req.status || req.approvalStatus || "PENDING").toUpperCase();
 
-        return `
-          <tr class="hover:bg-amber-50/30 transition">
-            <td class="py-3 px-4">
-              <span class="font-semibold text-indigo-700">${res.building}</span>
-              <div class="text-xs text-slate-500">${t("floorPrefix")} ${res.floor} · ${t("roomPrefix")} ${res.room}</div>
-            </td>
-            <td class="py-3 px-4">
-              <div class="font-semibold text-slate-800">${res.name}</div>
-              <div class="text-xs font-mono text-indigo-600">${res.studentId} · ${t("classPrefix")}: ${res.className}</div>
-            </td>
-            <td class="py-3 px-4 font-semibold text-amber-800">${periodText}</td>
-            <td class="py-3 px-4 text-slate-600">
-  <div>${escapeHTML(req.reason)}</div>
-  ${req.photoData ? `<a href="${req.photoData}" target="_blank" class="inline-block mt-1.5"><img src="${req.photoData}" alt="Proof" class="h-16 w-24 object-cover rounded-lg border border-slate-200 hover:opacity-90" /></a>` : ""}
-</td>
-            <td class="py-3 px-4 text-right">
-              ${canAct ? `<button onclick="deleteLeaveRequest('${safeReqId}')" class="text-rose-500 hover:text-rose-700 p-1.5 rounded hover:bg-rose-50" title="${t("deleteTitle")}"><i class="fa-solid fa-trash"></i></button>` : "-"}
-            </td>
-          </tr>
-        `;
-      }).join("");
+        const statusLabel =
+        st === "APPROVED" || st === "SUCCESS"
+        ? t("leaveStatusApproved")
+        : st === "REJECTED"
+        ? t("leaveStatusRejected")
+        : t("leaveStatusPending");
+
+        const statusBadgeClass =
+         st === "APPROVED" || st === "SUCCESS"
+          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+           : st === "REJECTED"
+            ? "bg-rose-50 text-rose-700 border border-rose-200"
+             : "bg-amber-50 text-amber-700 border border-amber-200";
+
+       const approveControls = (canApproveLeave && st !== "APPROVED" && st !== "SUCCESS" && st !== "REJECTED")
+        ? `<button type="button" onclick="window.approveOvernightLeave('${safeReqJs}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold">${escapeHTML(t("approveLeaveBtn"))}</button>
+         <button type="button" onclick="window.rejectOvernightLeave('${safeReqJs}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">${escapeHTML(t("rejectLeaveBtn"))}</button>`
+        : "";
+
+  const safePhotoUrl = req.photoData && /^(data:image\/|blob:|https?:\/\/)/i.test(String(req.photoData).trim())
+    ? escapeHTML(String(req.photoData).trim())
+    : "";
+
+  return `
+    <tr data-leave-id="${escapeHTML(String(req.id ?? ""))}" class="hover:bg-amber-50/30 transition">
+      <td class="py-3 px-4">
+        <span class="font-semibold text-indigo-700">${escapeHTML(res.building)}</span>
+        <div class="text-xs text-slate-500">${escapeHTML(t("floorPrefix"))} ${escapeHTML(res.floor)} · ${escapeHTML(t("roomPrefix"))} ${escapeHTML(res.room)}</div>
+      </td>
+      <td class="py-3 px-4">
+        <div class="font-semibold text-slate-800">${escapeHTML(res.name)}</div>
+        <div class="text-xs font-mono text-indigo-600">${escapeHTML(res.studentId)} · ${escapeHTML(t("classPrefix"))}: ${escapeHTML(res.className)}</div>
+      </td>
+      <td class="py-3 px-4 font-semibold text-amber-800">${escapeHTML(periodText)}</td>
+      <td class="py-3 px-4 text-slate-600">
+        <div>${escapeHTML(req.reason)}</div>
+        ${safePhotoUrl ? `<a href="${safePhotoUrl}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1.5"><img src="${safePhotoUrl}" alt="Proof" class="h-16 w-24 object-cover rounded-lg border border-slate-200 hover:opacity-90" /></a>` : ""}
+      </td>
+      <td class="py-3 px-4 text-right">
+        <div class="inline-flex flex-wrap items-center justify-end gap-1.5">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusBadgeClass}">${escapeHTML(statusLabel)}</span>
+          ${approveControls}
+          ${canDelete ? `<button type="button" onclick="deleteLeaveRequest('${safeReqJs}')" class="text-rose-500 hover:text-rose-700 p-1.5 rounded hover:bg-rose-50" title="${escapeHTML(t("deleteTitle"))}"><i class="fa-solid fa-trash"></i></button>` : ""}
+        </div>
+      </td>
+    </tr>
+  `;
+}).join("");
     }
 
     function renderDedicatedSections(scopedAllResidents, eligibleResidents) {
@@ -4606,9 +4682,9 @@ window.clearRequestPhoto = function() {
 
     window.openDedicatedRequestModal = function(type) {
   if (!currentUser) return;
+  window.__activeRequestType = type;
   window.clearRequestPhoto();
   // ... giữ nguyên phần còn lại bên dưới
-      if (!currentUser) return;
       const isLeave = type === "LEAVE";
       const candidates = isLeave ? getAttendanceEligibleResidents() : getScopedResidents();
       if (candidates.length === 0) return;
@@ -4677,7 +4753,9 @@ window.clearRequestPhoto = function() {
       endDate,
       period: `${startDate} ~ ${endDate}`,
       reason: detail,
-      photoData: currentRequestPhotoData || ""
+      photoData: currentRequestPhotoData || "",
+      status: "PENDING",
+      approvalStatus: "PENDING"
     });
     document.getElementById("leaveLookupSidInput").value = "";
     document.getElementById("leaveLookupDateInput").value = startDate;
