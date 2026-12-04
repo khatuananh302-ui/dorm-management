@@ -6,6 +6,8 @@
   <title>宿舍管理系統 | Quản lý Ký túc xá</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
 
@@ -77,8 +79,17 @@
             <p id="welcomeUserText" class="text-xs text-slate-500"></p>
           </div>
         </div>
-
+       
         <div class="flex flex-wrap items-center gap-2">
+        <button id="headerTeacherQrBtn" type="button" onclick="openTeacherDynamicQrModal()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-qrcode"></i>
+          <span id="headerTeacherQrText">Mã QR Trực (30s)</span>
+        </button>
+
+        <button id="headerStudentScanQrBtn" type="button" onclick="openStudentScanQrModal()" class="hidden bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-camera"></i>
+          <span id="headerStudentScanQrText">Quét QR Về Muộn</span>
+        </button>
          <div class="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-semibold border border-slate-200">
           <button type="button" onclick="setLanguage('vi')" class="lang-btn-vi px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition">
           🇻🇳 Tiếng Việt
@@ -126,7 +137,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-indigo-600 transition"></i>
           </button>
 
-          <button type="button" onclick="quickNav('attendanceSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-purple-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <button type="button" onclick="quickNav('roomManagementSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-purple-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base shrink-0">
                 <i class="fa-regular fa-building"></i>
@@ -413,7 +424,71 @@
           </div>
         </div>
       </section>
+     <section id="roomManagementSection" class="hidden space-y-5">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 id="roomMgmtTitle" class="text-2xl font-bold text-slate-900">Quản lý phòng</h2>
+      <p id="roomMgmtSubtitle" class="text-sm text-slate-500">Quản lý phòng ở và phân phòng cho sinh viên</p>
+    </div>
+  </div>
 
+  <div id="roomStatsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 font-semibold text-slate-800 text-lg">
+        <span>🏢</span>
+        <span id="roomMgmtListTitle">Danh sách phòng</span>
+      </div>
+      <button id="roomMgmtAddBtn" type="button" onclick="openAddRoomModal()"
+        class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800">
+        + Thêm phòng
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+      <div class="md:col-span-8 relative">
+        <input id="roomSearchInput" type="text" oninput="renderRoomManagement()"
+          placeholder="Tìm kiếm số phòng, tòa, tầng hoặc tên sinh viên..."
+          class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-300" />
+        <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
+      </div>
+      <div class="md:col-span-2">
+        <select id="roomBuildingFilter" onchange="renderRoomManagement()"
+          class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+          <option value="ALL">Tất cả tòa</option>
+        </select>
+      </div>
+      <div class="md:col-span-2">
+        <select id="roomStatusFilter" onchange="renderRoomManagement()"
+          class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+          <option value="ALL">Tất cả</option>
+          <option value="AVAILABLE">Còn chỗ</option>
+          <option value="FULL">Đầy</option>
+          <option value="MAINTENANCE">Bảo trì</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+           <tr class="border-b border-slate-200 text-slate-500 font-medium">
+            <th id="thRoomBuilding" class="py-3 px-3">Tòa</th>
+            <th id="thRoomFloor" class="py-3 px-3">Tầng</th>
+            <th id="thRoomNumber" class="py-3 px-3">Số phòng</th>
+            <th id="thRoomType" class="py-3 px-3">Loại phòng</th>
+            <th id="thRoomOccupancy" class="py-3 px-3">Tình trạng phòng</th>
+            <th id="thRoomFee" class="py-3 px-3">Phí hàng tháng</th>
+            <th id="thRoomStatus" class="py-3 px-3">Trạng thái</th>
+            <th id="thRoomAction" class="py-3 px-3 text-right">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="roomManagementTbody" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
       <!-- ================= MỤC RIÊNG: QUẢN LÝ SINH VIÊN (ĐANG Ở / ĐÃ DỌN RA NGOÀI / ĐI THỰC TẬP) ================= -->
       <section id="studentManagementSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -1273,10 +1348,59 @@
     </div>
   </div>
 </div>
+  <!-- Modal Giáo viên trực chiếu QR động 30s -->
+<div id="teacherDynamicQrModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center">
+    <div class="flex justify-between items-center border-b pb-3 text-left">
+      <div>
+        <h2 id="qrModalTitle" class="text-lg font-bold text-slate-900">Mã QR Động Xác Nhận Về Muộn</h2>
+        <p id="qrModalSubtitle" class="text-xs text-slate-500">Tự động làm mới sau mỗi 30 giây</p>
+      </div>
+      <button type="button" onclick="closeTeacherDynamicQrModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col items-center space-y-3">
+      <div id="dynamicQrCanvasBox" class="bg-white p-3.5 rounded-2xl border border-slate-200 min-h-[228px] min-w-[228px] flex items-center justify-center"></div>
+      <div class="w-full max-w-[240px] space-y-1">
+        <div class="flex justify-between text-xs font-semibold">
+          <span id="qrCountdownLabel">Làm mới mã sau:</span>
+          <span id="qrCountdownSeconds" class="text-emerald-600 font-mono font-bold">30s</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="qrCountdownBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 100%"></div>
+        </div>
+      </div>
+      <div>
+        <span class="text-[11px] text-slate-500 block">Mã dự phòng (6 số):</span>
+        <span id="qrBackupCodeDisplay" class="font-mono text-xl font-extrabold tracking-widest text-indigo-700 bg-indigo-50 px-3.5 py-1 rounded-xl border border-indigo-200 inline-block mt-1">------</span>
+      </div>
+    </div>
+  </div>
+</div>
 
+<!-- Modal Sinh viên quét QR động 30s -->
+<div id="studentScanQrModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+    <div class="flex justify-between items-center border-b pb-3">
+      <div>
+        <h2 id="qrModalTitle" class="text-lg font-bold text-slate-900">Quét QR Giáo Viên Trực</h2>
+        <p id="qrModalSubtitle" class="text-xs text-slate-500">Đưa camera vào mã QR động (30s) của giáo viên trực</p>
+      </div>
+      <button type="button" onclick="closeStudentScanQrModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+    <div id="qrReaderViewport" class="w-full rounded-2xl overflow-hidden border border-slate-300 bg-slate-900 min-h-[240px]"></div>
+    <p id="qrScanFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></p>
+    <form onsubmit="submitManualDynamicQrCode(event)" class="pt-2 border-t border-slate-100 space-y-2">
+      <label class="block text-xs font-semibold text-slate-600">Hoặc nhập mã 6 số hiển thị dưới QR của giáo viên trực:</label>
+      <div class="flex gap-2">
+        <input id="manualDynamicCodeInput" type="text" maxlength="6" placeholder="VD: 849201" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono font-bold uppercase tracking-widest" />
+        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-xl">Xác nhận</button>
+      </div>
+    </form>
+  </div>
+</div>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     function escapeHTML(value) {
       if (value === null || value === undefined) return "";
@@ -2101,7 +2225,12 @@
         titleKey: "qaStats",
         descKey: "qaStatsDesc",
         icon: "fa-chart-simple"
-      }
+      },
+      roomManagementSection: {
+        titleKey: "qaRooms",
+        descKey: "qaRoomsDesc",
+        icon: "fa-building"
+      },
     };
 
     function syncWorkspaceVisibility() {
@@ -2114,9 +2243,10 @@
       const entryEl = document.getElementById("entryExitSection");
       const officerEl = document.getElementById("officerManagementSection");
       const repairEl = document.getElementById("repairSection");
+      const roomEl = document.getElementById("roomManagementSection");
 
-      const managedSections = [statsEl, attEl, studentMgmtEl, leaveEl, entryEl, officerEl, repairEl];
-
+      const managedSections = [statsEl, attEl, studentMgmtEl, leaveEl, entryEl, officerEl, repairEl, roomEl];
+      
       if (!activeQuickModule) {
         if (quickHomeCard) quickHomeCard.classList.remove("hidden");
         if (subBar) subBar.classList.add("hidden");
@@ -2149,7 +2279,9 @@
           sec.classList.add("hidden");
         }
       });
-
+      if (activeQuickModule === "roomManagementSection" && typeof window.renderRoomManagement === "function") {
+         window.renderRoomManagement();
+      }
       if (activeQuickModule === "officerManagementSection" && currentUser && currentUser.role !== "ADMIN") {
         activeQuickModule = "attendanceSection";
         syncWorkspaceVisibility();
@@ -2171,12 +2303,15 @@
       if (focusSearch) {
         setTimeout(() => {
           const mgmtSearch = document.getElementById("studentMgmtSearchInput");
+
           if (sectionId === "studentManagementSection" && mgmtSearch) {
             mgmtSearch.focus();
+          } else if (sectionId === "roomManagementSection") {
+           document.getElementById("roomSearchInput")?.focus();
           } else {
-            const searchEl = document.getElementById("searchInput");
-            if (searchEl) searchEl.focus();
-          }
+           const searchEl = document.getElementById("searchInput");
+           if (searchEl) searchEl.focus();
+         }
         }, 50);
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2295,7 +2430,20 @@
         pushCloudState();
       }
     }
-
+   function persistPartialState(partialObj) {
+      if (partialObj.attendanceRecords) localStorage.setItem("dorm_attendance_v4", JSON.stringify(attendanceRecords));
+      if (partialObj.entryExitLogs) localStorage.setItem("dorm_entry_exit_v1", JSON.stringify(entryExitLogs));
+      if (isApplyingRemoteData) return;
+     const nowTs = Date.now();
+        lastLocalMutationAt = nowTs;
+       update(dbRef, { ...partialObj, updatedAt: nowTs })
+      .then(() => {
+       setSyncStatus("ok", "Firebase Live");
+      })
+      .catch(() => {
+      setSyncStatus("err", "Local Saved (Cloud Err)");
+      });
+    } 
     function t(key) {
       return translations[currentLang][key] || translations.vi[key] || key;
     }
@@ -2853,6 +3001,8 @@
     appContainer.classList.add("hidden");
     return;
   }
+  document.getElementById("headerTeacherQrBtn")?.classList.toggle("hidden", !canConfirmStudentReturn());
+  document.getElementById("headerStudentScanQrBtn")?.classList.toggle("hidden", currentUser.role !== "STUDENT");
 
   const latestAcc = getAllAccountsList().find(
     a => a.username.trim().toLowerCase() === currentUser.username.trim().toLowerCase()
@@ -2935,13 +3085,11 @@
   document.getElementById("btnRegisterCurfewOut")?.classList.toggle("hidden", !canRegisterAnyEntry);
   document.getElementById("btnRegisterLate")?.classList.toggle("hidden", !canRegisterAnyEntry);
 
-  // Ẩn các thẻ Admin-only và thẻ Phòng & Tầng trùng lặp trong Thao tác nhanh
+  // Ẩn các thẻ Admin-only trong Thao tác nhanh
   document.querySelectorAll('#quickActionsHomeCard button').forEach(btn => {
     const oc = btn.getAttribute("onclick") || "";
     if (oc.includes("openOfficersModal") || oc.includes("openTeachersModal")) {
-      btn.classList.toggle("hidden", !isAdmin);
-    } else if (btn.querySelector('[data-i18n="qaRooms"]')) {
-      btn.classList.add("hidden");
+      btn.classList.toggle("hidden", !(isAdmin || isOfficer));
     }
   });
 
@@ -3992,7 +4140,11 @@ if (classInputEl) classInputEl.value = "";
         el.title = t(key);
       });
 
-      document.getElementById("modalTitle").textContent = editingId ? t("modalEditTitle") : t("modalAddTitle");
+      const modalTitleEl = document.getElementById("modalTitle");
+      if (modalTitleEl) modalTitleEl.textContent = editingId ? t("modalEditTitle") : t("modalAddTitle");
+      if (typeof applyTeachersAndOfficersModalLanguage === "function") {
+        applyTeachersAndOfficersModalLanguage();
+      }
       if (currentUser) {
         updateAuthUI();
       }
@@ -4004,6 +4156,19 @@ if (classInputEl) classInputEl.value = "";
       localStorage.setItem("dorm_lang_v1", lang);
       applyLanguageUI();
       if (currentUser) renderTable();
+      if (typeof window.renderRoomManagement === "function") {
+        window.renderRoomManagement();
+      }
+      const isZh = (typeof currentLang !== "undefined" && currentLang === "zh") || document.documentElement.lang === "zh";
+      const teacherQrText = document.getElementById("headerTeacherQrText");
+      const studentScanQrText = document.getElementById("headerStudentScanQrText");
+
+     if (teacherQrText) {
+       teacherQrText.textContent = isZh ? "即時 QR 碼 (30秒)" : "Mã QR Trực (30s)";
+      }
+     if (studentScanQrText) {
+       studentScanQrText.textContent = isZh ? "掃描晚歸 QR" : "Quét QR Về Muộn";
+      }
     };
 
     function getAttendanceCellHTML(resident) {
@@ -5112,6 +5277,7 @@ function getTeacherClassList(acc) {
 
 window.openTeachersModal = function() {
   if (!currentUser || currentUser.role !== "ADMIN") return;
+  if (typeof applyTeachersAndOfficersModalLanguage === "function") applyTeachersAndOfficersModalLanguage();
   const teachers = (typeof staffAccounts !== "undefined" ? staffAccounts : []).filter(a =>
     ["HOMEROOM_TEACHER", "ASSISTANT_TEACHER", "DORM_TEACHER"].includes(a.role)
   );
@@ -5138,11 +5304,78 @@ window.selectTeacherForClasses = function(username) {
   renderSelectedTeacherClasses(teachers);
 };
 
+function isZhLang() {
+  return (typeof currentLang !== "undefined" ? currentLang : (localStorage.getItem("dorm_lang_v1") || "vi")) === "zh";
+}
+
+function getAllAssignedTeacherClasses() {
+  const assignedSet = new Set();
+  const list = typeof staffAccounts !== "undefined" && Array.isArray(staffAccounts) ? staffAccounts : [];
+  list.forEach(acc => {
+    if (!acc || !["HOMEROOM_TEACHER", "ASSISTANT_TEACHER", "DORM_TEACHER"].includes(acc.role)) return;
+    getTeacherClassList(acc).forEach(cls => {
+      if (cls) assignedSet.add(String(cls).trim());
+    });
+  });
+  return assignedSet;
+}
+
+function applyTeachersAndOfficersModalLanguage() {
+  const zh = isZhLang();
+  const teachersModal = document.getElementById("teachersModal");
+  if (teachersModal) {
+    const h2 = teachersModal.querySelector("h2");
+    if (h2) h2.textContent = zh ? "教師與負責班級管理" : "Quản Lý Giáo Viên & Danh Sách Lớp Phụ Trách";
+    teachersModal.querySelectorAll("div").forEach(d => {
+      if (d.children.length > 0) return;
+      const txt = d.textContent.trim();
+      if (txt === "Danh sách giáo viên" || txt === "教師名單") {
+        d.textContent = zh ? "教師名單" : "Danh sách giáo viên";
+      } else if (txt.startsWith("Các lớp đang có sinh viên") || txt.startsWith("現有學生班級")) {
+        d.textContent = zh
+          ? "現有學生班級（點擊快速指派，已指派班級將自動隱藏）"
+          : "Các lớp đang có sinh viên (bấm để gán nhanh, lớp đã gán sẽ tự ẩn)";
+      }
+    });
+    const input = document.getElementById("newTeacherClassInput");
+    if (input) input.placeholder = zh ? "新增班級代碼（例：國專餐飲秋二乙）" : "Thêm mã lớp (VD: 國專餐飲秋二乙)";
+    const addBtn = teachersModal.querySelector('button[onclick="window.addClassToSelectedTeacher()"]');
+    if (addBtn) addBtn.textContent = zh ? "新增班級" : "Thêm lớp";
+  }
+
+  const officersModal = document.getElementById("officersModal");
+  if (officersModal) {
+    const h2 = officersModal.querySelector("h2");
+    if (h2) h2.textContent = zh ? "幹部與宿舍樓層分配管理" : "Quản Lý Cán Bộ & Phân Tầng KTX";
+    officersModal.querySelectorAll("div").forEach(d => {
+      if (d.children.length > 0) return;
+      const txt = d.textContent.trim();
+      if (txt === "Danh sách cán bộ & tài khoản" || txt === "幹部與帳號名單") {
+        d.textContent = zh ? "幹部與帳號名單" : "Danh sách cán bộ & tài khoản";
+      }
+    });
+  }
+
+  if (teachersModal && !teachersModal.classList.contains("hidden")) {
+    const teachers = (typeof staffAccounts !== "undefined" ? staffAccounts : []).filter(a =>
+      ["HOMEROOM_TEACHER", "ASSISTANT_TEACHER", "DORM_TEACHER"].includes(a.role)
+    );
+    renderTeachersModalList(teachers);
+    renderSelectedTeacherClasses(teachers);
+  }
+  if (officersModal && !officersModal.classList.contains("hidden")) {
+    const officers = getOfficerAccountsList();
+    renderOfficersModalList(officers);
+    renderSelectedOfficerDetails(officers);
+  }
+}
+
 function renderTeachersModalList(teachers) {
   const box = document.getElementById("teacherListContainer");
   if (!box) return;
+  const zh = isZhLang();
   if (!teachers.length) {
-    box.innerHTML = `<div class="py-4 text-xs text-slate-400 text-center">Chưa có tài khoản giáo viên</div>`;
+    box.innerHTML = `<div class="py-4 text-xs text-slate-400 text-center">${zh ? "尚無教師帳號" : "Chưa có tài khoản giáo viên"}</div>`;
     return;
   }
   box.innerHTML = teachers.map(t => {
@@ -5155,7 +5388,7 @@ function renderTeachersModalList(teachers) {
           <div>${escapeHTML(t.displayName || t.username)} <span class="text-slate-400">(${escapeHTML(t.username)})</span></div>
           <div class="text-[11px] text-slate-500">${escapeHTML(t.role)}</div>
         </div>
-        <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">${clsCount} lớp</span>
+        <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">${clsCount} ${zh ? "班" : "lớp"}</span>
       </button>
     `;
   }).join("");
@@ -5165,33 +5398,37 @@ function renderSelectedTeacherClasses(teachers) {
   const titleEl = document.getElementById("selectedTeacherTitle");
   const listEl = document.getElementById("selectedTeacherClassesList");
   const teacher = teachers.find(t => t.username === selectedTeacherUsername);
+  const zh = isZhLang();
   if (!teacher) {
-    if (titleEl) titleEl.textContent = "Chọn một giáo viên để xem lớp";
+    if (titleEl) titleEl.textContent = zh ? "請選擇一位教師查看班級" : "Chọn một giáo viên để xem lớp";
     if (listEl) listEl.innerHTML = "";
     renderAvailableStudentClasses(null);
     return;
   }
-  if (titleEl) titleEl.textContent = `Lớp phụ trách của ${teacher.displayName || teacher.username}`;
+  if (titleEl) titleEl.textContent = zh
+    ? `${teacher.displayName || teacher.username} 負責的班級`
+    : `Lớp phụ trách của ${teacher.displayName || teacher.username}`;
   const classes = getTeacherClassList(teacher);
   if (!listEl) return;
   if (!classes.length) {
-    listEl.innerHTML = `<span class="text-xs text-slate-400">Chưa gán lớp nào</span>`;
-    return;
+    listEl.innerHTML = `<span class="text-xs text-slate-400">${zh ? "尚未指派任何班級" : "Chưa gán lớp nào"}</span>`;
+  } else {
+    listEl.innerHTML = classes.map(cls => `
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-medium">
+        ${escapeHTML(cls)}
+        <button type="button" onclick="window.removeClassFromSelectedTeacher('${escapeHTML(cls).replace(/'/g, "\\'")}')" class="text-rose-500 hover:text-rose-700">×</button>
+      </span>
+    `).join("");
   }
-  listEl.innerHTML = classes.map(cls => `
-    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-medium">
-      ${escapeHTML(cls)}
-      <button type="button" onclick="window.removeClassFromSelectedTeacher('${escapeHTML(cls).replace(/'/g, "\\'")}')" class="text-rose-500 hover:text-rose-700">×</button>
-    </span>
-  `).join("");
   renderAvailableStudentClasses(teacher);
 }
+
 function getAvailableStudentClasses() {
   let sourceList = [];
   try {
-    if (Array.isArray(residents)) {
+    if (Array.isArray(residents) && residents.length > 0) {
       sourceList = residents;
-    } else if (Array.isArray(window.residents)) {
+    } else if (Array.isArray(window.residents) && window.residents.length > 0) {
       sourceList = window.residents;
     }
   } catch (e) {
@@ -5200,7 +5437,16 @@ function getAvailableStudentClasses() {
   if (!sourceList.length && typeof getAllResidents === "function") {
     try {
       const all = getAllResidents();
-      if (Array.isArray(all)) sourceList = all;
+      if (Array.isArray(all) && all.length > 0) sourceList = all;
+    } catch (e) {}
+  }
+  if (!sourceList.length) {
+    try {
+      const rawLocal = localStorage.getItem("dorm_residents_v5");
+      if (rawLocal) {
+        const parsed = JSON.parse(rawLocal);
+        if (Array.isArray(parsed) && parsed.length > 0) sourceList = parsed;
+      }
     } catch (e) {}
   }
 
@@ -5220,22 +5466,21 @@ function getAvailableStudentClasses() {
 function renderAvailableStudentClasses(teacher) {
   const box = document.getElementById("availableStudentClassesList");
   if (!box) return;
+  const zh = isZhLang();
   const studentClasses = getAvailableStudentClasses();
-  if (!studentClasses.length) {
-    box.innerHTML = `<span class="text-xs text-slate-400">Chưa có dữ liệu lớp của sinh viên</span>`;
+  const allAssigned = getAllAssignedTeacherClasses();
+  const unassignedClasses = studentClasses.filter(({ cls }) => !allAssigned.has(String(cls).trim()));
+
+  if (!unassignedClasses.length) {
+    box.innerHTML = `<span class="text-xs text-slate-400">${zh ? "所有班級皆已分配或尚無學生班級資料" : "Tất cả lớp đã được phân công hoặc chưa có dữ liệu lớp"}</span>`;
     return;
   }
-  const assigned = teacher ? new Set(getTeacherClassList(teacher)) : new Set();
-  box.innerHTML = studentClasses.map(({ cls, count }) => {
-    const isAdded = assigned.has(cls);
-    const safeCls = escapeHTML(cls).replace(/'/g, "\\'");
+
+  box.innerHTML = unassignedClasses.map(({ cls, count }) => {
+    const safeCls = escapeHTML(cls).replace(/'/g, "\'");
     return `
       <button type="button" onclick="window.toggleStudentClassForSelectedTeacher('${safeCls}')"
-        class="px-2 py-1 rounded-lg text-[11px] font-medium border transition ${
-          isAdded
-            ? "bg-emerald-50 border-emerald-300 text-emerald-700"
-            : "bg-white border-slate-200 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300"
-        }">
+        class="px-2 py-1 rounded-lg text-[11px] font-medium border transition bg-white border-slate-200 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300">
         ${escapeHTML(cls)} <span class="text-slate-400">(${count})</span>
       </button>
     `;
@@ -5256,6 +5501,7 @@ window.toggleStudentClassForSelectedTeacher = function(className) {
   if (typeof renderAccountsTable === "function") renderAccountsTable();
   window.selectTeacherForClasses(selectedTeacherUsername);
 };
+
 window.addClassToSelectedTeacher = function() {
   const input = document.getElementById("newTeacherClassInput");
   const added = typeof parseAssignedClasses === "function"
@@ -5284,6 +5530,7 @@ window.removeClassFromSelectedTeacher = function(className) {
   if (typeof renderAccountsTable === "function") renderAccountsTable();
   window.selectTeacherForClasses(selectedTeacherUsername);
 };
+
 let selectedOfficerUsername = null;
 
 function getOfficerAccountsList() {
@@ -5293,6 +5540,7 @@ function getOfficerAccountsList() {
 
 window.openOfficersModal = function() {
   if (!currentUser || currentUser.role !== "ADMIN") return;
+  if (typeof applyTeachersAndOfficersModalLanguage === "function") applyTeachersAndOfficersModalLanguage();
   const officers = getOfficerAccountsList();
   selectedOfficerUsername = officers[0]?.username || null;
   renderOfficersModalList(officers);
@@ -5318,8 +5566,9 @@ window.selectOfficerForManage = function(username) {
 function renderOfficersModalList(officers) {
   const box = document.getElementById("officerListContainer");
   if (!box) return;
+  const zh = isZhLang();
   if (!officers.length) {
-    box.innerHTML = `<div class="py-4 text-xs text-slate-400 text-center">Chưa có tài khoản cán bộ</div>`;
+    box.innerHTML = `<div class="py-4 text-xs text-slate-400 text-center">${zh ? "尚無幹部帳號" : "Chưa có tài khoản cán bộ"}</div>`;
     return;
   }
   box.innerHTML = officers.map(o => {
@@ -5344,45 +5593,71 @@ function renderSelectedOfficerDetails(officers) {
   const titleEl = document.getElementById("selectedOfficerTitle");
   const box = document.getElementById("selectedOfficerDetails");
   const officer = officers.find(o => o.username === selectedOfficerUsername);
+  const zh = isZhLang();
   if (!officer || !box) {
-    if (titleEl) titleEl.textContent = "Chọn một cán bộ để quản lý";
+    if (titleEl) titleEl.textContent = zh ? "請選擇一位幹部進行管理" : "Chọn một cán bộ để quản lý";
     if (box) box.innerHTML = "";
     return;
   }
-  if (titleEl) titleEl.textContent = `Quản lý: ${officer.displayName || officer.username} (${officer.username})`;
+  if (titleEl) titleEl.textContent = zh
+    ? `管理：${officer.displayName || officer.username} (${officer.username})`
+    : `Quản lý: ${officer.displayName || officer.username} (${officer.username})`;
+
+  const isProtectedAdmin = officer.username === "admin" || officer.username === currentUser?.username;
 
   box.innerHTML = `
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
       <div>
-        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Vai trò</label>
+        <label class="block text-[11px] font-semibold text-slate-600 mb-1">${zh ? "角色權限" : "Vai trò"}</label>
         <select id="officerEditRole" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
-          <option value="OFFICER" ${officer.role === "OFFICER" ? "selected" : ""}>Cán bộ tầng (OFFICER)</option>
-          <option value="DORM_TEACHER" ${officer.role === "DORM_TEACHER" ? "selected" : ""}>GV quản lý KTX (DORM_TEACHER)</option>
-          <option value="ADMIN" ${officer.role === "ADMIN" ? "selected" : ""}>Quản trị viên (ADMIN)</option>
+          <option value="OFFICER" ${officer.role === "OFFICER" ? "selected" : ""}>${zh ? "樓層幹部 (OFFICER)" : "Cán bộ tầng (OFFICER)"}</option>
+          <option value="DORM_TEACHER" ${officer.role === "DORM_TEACHER" ? "selected" : ""}>${zh ? "宿舍管理教師 (DORM_TEACHER)" : "GV quản lý KTX (DORM_TEACHER)"}</option>
+          <option value="ADMIN" ${officer.role === "ADMIN" ? "selected" : ""}>${zh ? "管理員 (ADMIN)" : "Quản trị viên (ADMIN)"}</option>
         </select>
       </div>
       <div>
-        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tên hiển thị</label>
+        <label class="block text-[11px] font-semibold text-slate-600 mb-1">${zh ? "顯示名稱" : "Tên hiển thị"}</label>
         <input id="officerEditName" type="text" value="${escapeHTML(officer.displayName || "")}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
       </div>
       <div>
-        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tòa phụ trách</label>
-        <input id="officerEditBuilding" type="text" value="${escapeHTML(officer.assignedBuilding || "")}" placeholder="VD: 橫渠樓 / 志清樓 / 華苑樓 / ALL" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+        <label class="block text-[11px] font-semibold text-slate-600 mb-1">${zh ? "負責棟別" : "Tòa phụ trách"}</label>
+        <input id="officerEditBuilding" list="officerBuildingSuggestions" type="text" value="${escapeHTML(officer.assignedBuilding || "")}" placeholder="${zh ? "例：橫渠樓 / 志清樓 / 華苑樓 / ALL" : "VD: 橫渠樓 / 志清樓 / 華苑樓 / ALL"}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+        <datalist id="officerBuildingSuggestions">
+          <option value="ALL"></option>
+          <option value="華苑樓"></option>
+          <option value="志清樓"></option>
+          <option value="橫渠樓"></option>
+        </datalist>
       </div>
       <div>
-        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tầng phụ trách</label>
-        <input id="officerEditFloor" type="text" value="${escapeHTML(officer.assignedFloor || "")}" placeholder="VD: 1F, 2F, 9F+" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+        <label class="block text-[11px] font-semibold text-slate-600 mb-1">${zh ? "負責樓層" : "Tầng phụ trách"}</label>
+        <input id="officerEditFloor" list="officerFloorSuggestions" type="text" value="${escapeHTML(officer.assignedFloor || "")}" placeholder="${zh ? "例：1F, 2F, 9F+" : "VD: 1F, 2F, 9F+"}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+        <datalist id="officerFloorSuggestions">
+          <option value="ALL"></option>
+          <option value="1F"></option>
+          <option value="2F"></option>
+          <option value="3F"></option>
+          <option value="4F"></option>
+          <option value="5F"></option>
+          <option value="6F"></option>
+          <option value="7F"></option>
+          <option value="8F"></option>
+          <option value="9F"></option>
+        </datalist>
       </div>
       <div class="sm:col-span-2">
-        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mật khẩu tài khoản</label>
+        <label class="block text-[11px] font-semibold text-slate-600 mb-1">${zh ? "帳號密碼" : "Mật khẩu tài khoản"}</label>
         <input id="officerEditPassword" type="text" value="${escapeHTML(officer.password || "")}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
       </div>
     </div>
     <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-      <button type="button" onclick="window.deleteSelectedOfficer('${escapeHTML(officer.username).replace(/'/g, "\\'")}')"
-        class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 font-semibold">Xóa tài khoản</button>
+      ${isProtectedAdmin
+        ? `<span class="text-[11px] text-slate-400">${zh ? "系統管理員帳號無法刪除" : "Không thể xóa tài khoản quản trị"}</span>`
+        : `<button type="button" onclick="window.deleteSelectedOfficer('${escapeHTML(officer.username).replace(/'/g, "\'")}')"
+            class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 font-semibold">${zh ? "刪除帳號" : "Xóa tài khoản"}</button>`
+      }
       <button type="button" onclick="window.saveSelectedOfficerChanges()"
-        class="px-4 py-1.5 rounded-lg bg-cyan-600 text-white hover:bg-cyan-700 font-semibold">Lưu thay đổi cán bộ</button>
+        class="px-4 py-1.5 rounded-lg bg-cyan-600 text-white hover:bg-cyan-700 font-semibold">${zh ? "儲存幹部變更" : "Lưu thay đổi cán bộ"}</button>
     </div>
   `;
 }
@@ -5937,7 +6212,12 @@ function setLeaveApprovalStatus(leaveId, nextStatus) {
   if (typeof renderLeaveTable === "function") {
     try { renderLeaveTable(); } catch (e) {}
   }
-  syncOvernightLeaveApprovalUi();
+  if (typeof renderLeaveLookupResults === "function") {
+    try { renderLeaveLookupResults(); } catch (e) {}
+  }
+  if (typeof renderAll === "function") {
+    try { renderAll(); } catch (e) {}
+  }
 }
 
 window.approveOvernightLeave = function(leaveId) {
@@ -5949,64 +6229,9 @@ window.rejectOvernightLeave = function(leaveId) {
 };
 
 function syncOvernightLeaveApprovalUi() {
-  const canApprove = canApproveOvernightLeave();
-  const tbody = document.getElementById("leaveTableBody");
-  if (!tbody || typeof leaveRequests === "undefined" || !Array.isArray(leaveRequests)) return;
-
-  const rows = Array.from(tbody.querySelectorAll("tr"));
-  rows.forEach((tr, idx) => {
-    const item = leaveRequests[idx];
-    if (!item) return;
-
-    const st = String(item.status || item.approvalStatus || "PENDING").toUpperCase();
-    const statusLabel =
-      st === "APPROVED" || st === "SUCCESS"
-        ? "Xin nghỉ thành công (Đã duyệt)"
-        : st === "REJECTED"
-          ? "Từ chối"
-          : "Chờ duyệt (GV KTX / Admin)";
-
-    const statusBadgeClass =
-      st === "APPROVED" || st === "SUCCESS"
-        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-        : st === "REJECTED"
-          ? "bg-rose-50 text-rose-700 border border-rose-200"
-          : "bg-amber-50 text-amber-700 border border-amber-200";
-
-    const lastCell = tr.lastElementChild;
-    if (!lastCell) return;
-
-    let box = lastCell.querySelector(".leave-approval-control");
-    if (!box) {
-      box = document.createElement("div");
-      box.className = "leave-approval-control flex flex-wrap items-center gap-1.5 mt-1";
-      lastCell.appendChild(box);
-    }
-
-    const leaveId = item.id ?? item.leaveId ?? idx;
-    if (canApprove && st !== "APPROVED" && st !== "REJECTED") {
-      box.innerHTML = `
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusBadgeClass}">${statusLabel}</span>
-        <button type="button" onclick="window.approveOvernightLeave('${String(leaveId).replace(/'/g, "\\'")}')"
-          class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold">
-          Duyệt
-        </button>
-        <button type="button" onclick="window.rejectOvernightLeave('${String(leaveId).replace(/'/g, "\\'")}')"
-          class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">
-          Từ chối
-        </button>
-      `;
-    } else {
-      box.innerHTML = `
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusBadgeClass}">${statusLabel}</span>
-      `;
-    }
-  });
+  // Đã xử lý trực tiếp trong renderLeaveLookupResults(), chỉ dọn các box chèn lặp nếu có
+  document.querySelectorAll("#leaveTableBody .leave-approval-control").forEach(el => el.remove());
 }
-
-setInterval(() => {
-  try { syncOvernightLeaveApprovalUi(); } catch (e) {}
-}, 1500);
 
 document.addEventListener("click", e => {
   const btn = e.target instanceof Element ? e.target.closest("button") : null;
@@ -6015,7 +6240,7 @@ document.addEventListener("click", e => {
   if (/gửi yêu cầu/i.test(label)) {
     setTimeout(() => {
       if (typeof forcePendingStatusOnNewLeave === "function") forcePendingStatusOnNewLeave();
-      if (typeof syncOvernightLeaveApprovalUi === "function") syncOvernightLeaveApprovalUi();
+      if (typeof renderLeaveLookupResults === "function") renderLeaveLookupResults();
     }, 80);
   }
 }, true);
@@ -6150,6 +6375,407 @@ window.alert = function(msg) {
 
   return _origAlert(msg);
 };
+const DYNAMIC_QR_SECRET = "DORM_KTX_2026_SECRET";
+let teacherQrTimer = null, lastRenderedQrWindow = -1, html5QrScanner = null, isProcessingScan = false;
+
+function computeDynamicOtp(winIdx) {
+  const str = `${DYNAMIC_QR_SECRET}::${winIdx}`;
+  let h1 = 0xdeadbeef ^ winIdx, h2 = 0x41c6ce57 ^ winIdx;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return String(Math.abs((4294967296 * (2097151 & h2) + (h1 >>> 0)) % 1000000)).padStart(6, "0");
+}
+
+function verifyDynamicQrInput(raw) {
+  const txt = String(raw || "").trim().toUpperCase();
+  const nowSec = Math.floor(Date.now() / 1000);
+  const curWin = Math.floor(nowSec / 30);
+  const validWins = (nowSec % 30) <= 5 ? [curWin, curWin - 1] : [curWin];
+  if (txt.startsWith("DORM_LATE_QR|")) {
+    const [, w, c] = txt.split("|");
+    return validWins.includes(Number(w)) && computeDynamicOtp(Number(w)) === c;
+  }
+  return /^\d{6}$/.test(txt) && validWins.some(w => computeDynamicOtp(w) === txt);
+}
+
+window.openTeacherDynamicQrModal = () => {
+ if (!currentUser || !["ADMIN", "DORM_TEACHER", "OFFICER"].includes(currentUser.role)) return;
+  const m = document.getElementById("teacherDynamicQrModal");
+  m.classList.remove("hidden"); m.classList.add("flex");
+  lastRenderedQrWindow = -1;
+  const tick = () => {
+    const nowSec = Math.floor(Date.now() / 1000);
+    const win = Math.floor(nowSec / 30);
+    const rem = 30 - (nowSec % 30);
+    const code = computeDynamicOtp(win);
+    document.getElementById("qrCountdownSeconds").textContent = `${rem}s`;
+    document.getElementById("qrCountdownBar").style.width = `${Math.round((rem / 30) * 100)}%`;
+    document.getElementById("qrBackupCodeDisplay").textContent = code;
+    if (win !== lastRenderedQrWindow) {
+      lastRenderedQrWindow = win;
+      const box = document.getElementById("dynamicQrCanvasBox");
+      box.innerHTML = "";
+      new QRCode(box, { text: `DORM_LATE_QR|${win}|${code}`, width: 200, height: 200 });
+    }
+  };
+  tick();
+  clearInterval(teacherQrTimer);
+  teacherQrTimer = setInterval(tick, 500);
+};
+
+window.closeTeacherDynamicQrModal = () => {
+  clearInterval(teacherQrTimer);
+  const m = document.getElementById("teacherDynamicQrModal");
+  m.classList.add("hidden"); m.classList.remove("flex");
+};
+
+window.openStudentScanQrModal = () => {
+  const m = document.getElementById("studentScanQrModal");
+  m.classList.remove("hidden"); m.classList.add("flex");
+  document.getElementById("qrScanFeedback").classList.add("hidden");
+  isProcessingScan = false;
+  html5QrScanner = new Html5Qrcode("qrReaderViewport");
+  html5QrScanner.start(
+    { facingMode: "environment" },
+    { fps: 10, qrbox: { width: 220, height: 220 } },
+    (decoded) => {
+      if (isProcessingScan) return;
+      isProcessingScan = true;
+      processStudentQrVerification(decoded);
+    },
+    () => {}
+  ).catch(() => {});
+};
+
+window.closeStudentScanQrModal = () => {
+  if (html5QrScanner) html5QrScanner.stop().then(() => html5QrScanner.clear()).catch(() => {});
+  const m = document.getElementById("studentScanQrModal");
+  m.classList.add("hidden"); m.classList.remove("flex");
+};
+
+window.submitManualDynamicQrCode = (e) => {
+  e.preventDefault();
+  processStudentQrVerification(document.getElementById("manualDynamicCodeInput").value);
+};
+
+function processStudentQrVerification(rawPayload) {
+  const fb = document.getElementById("qrScanFeedback");
+  fb.classList.remove("hidden");
+  if (!verifyDynamicQrInput(rawPayload)) {
+    fb.className = "text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-700";
+    fb.textContent = "Mã QR không hợp lệ hoặc đã hết hạn 30 giây!";
+    setTimeout(() => { isProcessingScan = false; }, 1000);
+    return;
+  }
+  const studentRes = getAttendanceEligibleResidents()[0];
+  if (!studentRes) return;
+  markStudentReturnedById(studentRes.id, studentRes.studentId);
+  fb.className = "text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700";
+  fb.textContent = "Xác nhận về KTX thành công!";
+  setTimeout(() => window.closeStudentScanQrModal(), 900);
+}
+function getDormRoomsData() {
+  // Đọc trực tiếp biến residents trong module (hoặc window.residents)
+  const residentsList = (typeof residents !== "undefined" && Array.isArray(residents))
+    ? residents
+    : (Array.isArray(window.residents) ? window.residents : []);
+
+  const savedRooms = (typeof rooms !== "undefined" && Array.isArray(rooms))
+    ? rooms
+    : (Array.isArray(window.rooms) ? window.rooms : []);
+
+  const roomMap = new Map();
+
+  // 1. Nạp các phòng đã lưu cấu hình riêng (nếu có)
+  savedRooms.forEach(r => {
+    const b = String(r.building || "").trim();
+    const num = String(r.roomNumber || r.room || "").trim();
+    if (!num) return;
+    roomMap.set(`${b}__${num}`, {
+      id: r.id || `${b}__${num}`,
+      building: b,
+      floor: r.floor || inferFloorFromRoom(num),
+      roomNumber: num,
+      roomType: r.roomType || "Thường",
+      capacity: Number(r.capacity || 4),
+      monthlyFee: Number(r.monthlyFee || 0),
+      status: r.status || "AUTO"
+    });
+  });
+
+  // 2. Tự động gom toàn bộ phòng thật từ danh sách sinh viên đang ở
+  residentsList.forEach(s => {
+    if ((s.status || "ACTIVE") !== "ACTIVE") return;
+    const b = String(s.building || "").trim();
+    const num = String(s.room || s.roomNumber || "").trim();
+    if (!num) return;
+    const key = `${b}__${num}`;
+    if (!roomMap.has(key)) {
+      roomMap.set(key, {
+        id: key,
+        building: b,
+        floor: s.floor || inferFloorFromRoom(num),
+        roomNumber: num,
+        roomType: "Thường",
+        capacity: 4,
+        monthlyFee: 0,
+        status: "AUTO"
+      });
+    }
+  });
+
+  return Array.from(roomMap.values())
+    .sort((a, b) => a.building.localeCompare(b.building) || a.roomNumber.localeCompare(b.roomNumber, undefined, { numeric: true }))
+    .map(room => {
+      const occupants = residentsList.filter(s =>
+        (s.status || "ACTIVE") === "ACTIVE" &&
+        String(s.building || "").trim() === room.building &&
+        String(s.room || s.roomNumber || "").trim() === room.roomNumber
+      );
+
+      let computedStatus = "AVAILABLE";
+      if (room.status === "MAINTENANCE") {
+        computedStatus = "MAINTENANCE";
+      } else if (occupants.length >= room.capacity) {
+        computedStatus = "FULL";
+      }
+
+      return { ...room, occupants, computedStatus };
+    });
+}
+
+function inferFloorFromRoom(roomNum) {
+  const digits = String(roomNum || "").replace(/\D/g, "");
+  if (!digits) return "";
+  const floorNum = digits.length >= 4 ? digits.slice(0, 2) : digits.charAt(0);
+  const isZh = (typeof currentLang !== "undefined" && currentLang === "zh") || document.documentElement.lang === "zh";
+  return isZh ? `${floorNum}樓` : `Tầng ${floorNum}`;
+}
+
+function getRoomI18n() {
+  const isZh = (typeof currentLang !== "undefined" && currentLang === "zh") || document.documentElement.lang === "zh";
+  return isZh
+    ? {
+        title: "房間管理",
+        subtitle: "管理宿舍房間與學生床位分配",
+        listTitle: "房間列表",
+        addRoom: "+ 新增房間",
+        searchPlaceholder: "搜尋房號、棟別、樓層或學生姓名...",
+        allBuildings: "全部棟別",
+        allStatuses: "全部狀態",
+        optAvail: "尚有空位",
+        optFull: "已滿",
+        optMaint: "維修中",
+        colBuilding: "棟別",
+        colFloor: "樓層",
+        colRoom: "房號",
+        colType: "房型",
+        colOccupancy: "入住狀況",
+        colFee: "月費",
+        colStatus: "狀態",
+        colAction: "操作",
+        statTotal: "房間總數",
+        statAvail: "尚有空位",
+        statFull: "已滿房",
+        statMaint: "維修中",
+        statCap: "總床位數",
+        statStudents: "住宿學生",
+        badgeAvail: "尚有空位",
+        badgeFull: "已滿",
+        badgeMaint: "維修中",
+        typeNormal: "一般房",
+        empty: "無符合條件的房間"
+      }
+    : {
+        title: "Quản lý phòng",
+        subtitle: "Quản lý phòng ở và phân phòng cho sinh viên",
+        listTitle: "Danh sách phòng",
+        addRoom: "+ Thêm phòng",
+        searchPlaceholder: "Tìm kiếm số phòng, tòa, tầng hoặc tên sinh viên...",
+        allBuildings: "Tất cả tòa",
+        allStatuses: "Tất cả",
+        optAvail: "Còn chỗ",
+        optFull: "Đầy",
+        optMaint: "Bảo trì",
+        colBuilding: "Tòa",
+        colFloor: "Tầng",
+        colRoom: "Số phòng",
+        colType: "Loại phòng",
+        colOccupancy: "Tình trạng phòng",
+        colFee: "Phí hàng tháng",
+        colStatus: "Trạng thái",
+        colAction: "Thao tác",
+        statTotal: "Danh sách phòng",
+        statAvail: "Còn chỗ",
+        statFull: "Đầy",
+        statMaint: "Bảo trì",
+        statCap: "Sức chứa",
+        statStudents: "Sinh viên",
+        badgeAvail: "Còn chỗ",
+        badgeFull: "Đầy",
+        badgeMaint: "Bảo trì",
+        typeNormal: "Thường",
+        empty: "Không có phòng phù hợp"
+      };
+}
+
+function renderRoomManagement() {
+  const section = document.getElementById("roomManagementSection");
+  if (!section || section.classList.contains("hidden")) return;
+
+  const L = getRoomI18n();
+  const safeEsc = typeof escapeHTML === "function"
+    ? escapeHTML
+    : (str) => String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+  // Cập nhật chữ tĩnh & header theo ngôn ngữ
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+  setText("roomMgmtTitle", L.title);
+  setText("roomMgmtSubtitle", L.subtitle);
+  setText("roomMgmtListTitle", L.listTitle);
+  setText("roomMgmtAddBtn", L.addRoom);
+  setText("thRoomBuilding", L.colBuilding);
+  setText("thRoomFloor", L.colFloor);
+  setText("thRoomNumber", L.colRoom);
+  setText("thRoomType", L.colType);
+  setText("thRoomOccupancy", L.colOccupancy);
+  setText("thRoomFee", L.colFee);
+  setText("thRoomStatus", L.colStatus);
+  setText("thRoomAction", L.colAction);
+
+  const searchInput = document.getElementById("roomSearchInput");
+  if (searchInput) searchInput.placeholder = L.searchPlaceholder;
+
+  const statusSelect = document.getElementById("roomStatusFilter");
+  const prevStatus = statusSelect?.value || "ALL";
+  if (statusSelect) {
+    statusSelect.innerHTML = `
+      <option value="ALL">${safeEsc(L.allStatuses)}</option>
+      <option value="AVAILABLE">${safeEsc(L.optAvail)}</option>
+      <option value="FULL">${safeEsc(L.optFull)}</option>
+      <option value="MAINTENANCE">${safeEsc(L.optMaint)}</option>
+    `;
+    statusSelect.value = ["ALL", "AVAILABLE", "FULL", "MAINTENANCE"].includes(prevStatus) ? prevStatus : "ALL";
+  }
+
+  const allRooms = getDormRoomsData();
+  const residentsList = (typeof residents !== "undefined" && Array.isArray(residents))
+    ? residents
+    : (Array.isArray(window.residents) ? window.residents : []);
+
+  const buildingSelect = document.getElementById("roomBuildingFilter");
+  const prevBuilding = buildingSelect?.value || "ALL";
+  if (buildingSelect) {
+    const buildings = [...new Set(allRooms.map(r => r.building).filter(Boolean))];
+    buildingSelect.innerHTML = `<option value="ALL">${safeEsc(L.allBuildings)}</option>` +
+      buildings.map(b => `<option value="${safeEsc(b)}">${safeEsc(b)}</option>`).join("");
+    buildingSelect.value = buildings.includes(prevBuilding) ? prevBuilding : "ALL";
+  }
+
+  const stats = [
+    { label: L.statTotal, value: allRooms.length, color: "text-blue-600", bg: "bg-blue-50/70" },
+    { label: L.statAvail, value: allRooms.filter(r => r.computedStatus === "AVAILABLE").length, color: "text-emerald-600", bg: "bg-emerald-50/70" },
+    { label: L.statFull, value: allRooms.filter(r => r.computedStatus === "FULL").length, color: "text-rose-600", bg: "bg-rose-50/70" },
+    { label: L.statMaint, value: allRooms.filter(r => r.computedStatus === "MAINTENANCE").length, color: "text-amber-600", bg: "bg-amber-50/70" },
+    { label: L.statCap, value: allRooms.reduce((sum, r) => sum + Number(r.capacity || 0), 0), color: "text-violet-600", bg: "bg-violet-50/70" },
+    { label: L.statStudents, value: residentsList.filter(s => (s.status || "ACTIVE") === "ACTIVE").length, color: "text-fuchsia-600", bg: "bg-fuchsia-50/70" }
+  ];
+
+  document.getElementById("roomStatsGrid").innerHTML = stats.map(st => `
+    <div class="${st.bg} rounded-2xl px-4 py-4 text-center border border-slate-100">
+      <div class="text-2xl font-bold ${st.color}">${st.value}</div>
+      <div class="text-xs text-slate-500 mt-1">${safeEsc(st.label)}</div>
+    </div>
+  `).join("");
+
+  const q = (searchInput?.value || "").trim().toLowerCase();
+  const bFilter = buildingSelect?.value || "ALL";
+  const sFilter = statusSelect?.value || "ALL";
+
+  const filtered = allRooms.filter(r => {
+    if (bFilter !== "ALL" && r.building !== bFilter) return false;
+    if (sFilter !== "ALL" && r.computedStatus !== sFilter) return false;
+    if (q) {
+      const hay = `${r.building} ${r.floor} ${r.roomNumber} ${r.roomType} ${r.occupants.map(o => o.name || "").join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const statusBadge = {
+    AVAILABLE: `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">${safeEsc(L.badgeAvail)}</span>`,
+    FULL: `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-rose-100 text-rose-700">${safeEsc(L.badgeFull)}</span>`,
+    MAINTENANCE: `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700">${safeEsc(L.badgeMaint)}</span>`
+  };
+
+  document.getElementById("roomManagementTbody").innerHTML = filtered.map(r => {
+    const avatars = r.occupants.slice(0, 3).map(o => {
+      const initial = (o.name || "?").trim().charAt(0).toUpperCase();
+      return `<span title="${safeEsc(o.name || "")}" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-semibold">${safeEsc(initial)}</span>`;
+    }).join("");
+
+    const feeFormatted = Number(r.monthlyFee || 0).toLocaleString("vi-VN") + " đ";
+    const roomTypeLabel = (!r.roomType || r.roomType === "Thường") ? L.typeNormal : r.roomType;
+
+    return `
+      <tr class="hover:bg-slate-50/70">
+        <td class="py-3 px-3 text-slate-700">${safeEsc(r.building || "")}</td>
+        <td class="py-3 px-3 text-slate-600">${safeEsc(r.floor || "")}</td>
+        <td class="py-3 px-3 font-semibold text-slate-900">${safeEsc(String(r.roomNumber || ""))}</td>
+        <td class="py-3 px-3">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-600 border border-blue-100">
+            ${safeEsc(roomTypeLabel)}
+          </span>
+        </td>
+        <td class="py-3 px-3">
+          <div class="flex items-center gap-1.5">
+            ${avatars}
+            <span class="text-slate-600 text-xs">${r.occupants.length}/${r.capacity || 4}</span>
+          </div>
+        </td>
+        <td class="py-3 px-3 text-slate-700">${safeEsc(feeFormatted)}</td>
+        <td class="py-3 px-3">${statusBadge[r.computedStatus] || ""}</td>
+        <td class="py-3 px-3 text-right space-x-2">
+          <button type="button" title="${safeEsc(L.addRoom)}" onclick="assignStudentToRoom('${safeEsc(String(r.roomNumber))}')" class="text-slate-600 hover:text-slate-900">👤+</button>
+          <button type="button" title="${safeEsc(L.colAction)}" onclick="editDormRoom('${safeEsc(r.id || String(r.roomNumber))}')" class="text-slate-600 hover:text-slate-900">✏️</button>
+          <button type="button" onclick="deleteDormRoom('${safeEsc(r.id || String(r.roomNumber))}')" class="text-rose-500 hover:text-rose-700">🗑️</button>
+        </td>
+      </tr>
+    `;
+  }).join("") || `<tr><td colspan="8" class="py-6 text-center text-slate-400">${safeEsc(L.empty)}</td></tr>`;
+}
+
+window.renderRoomManagement = renderRoomManagement;
+
+function syncQrModalLanguage() {
+  const isZh = (typeof currentLang !== "undefined" && currentLang === "zh") || document.documentElement.lang === "zh";
+  const map = isZh
+    ? {
+        qrModalTitle: "晚歸確認動態 QR 碼",
+        qrModalSubtitle: "每 30 秒自動更新一次",
+        qrCountdownLabel: "重新產生倒數：",
+        qrBackupCodeLabel: "備用驗證碼（6 碼）："
+      }
+    : {
+        qrModalTitle: "Mã QR Động Xác Nhận Về Muộn",
+        qrModalSubtitle: "Tự động làm mới sau mỗi 30 giây",
+        qrCountdownLabel: "Làm mới mã sau:",
+        qrBackupCodeLabel: "Mã dự phòng (6 số):"
+      };
+
+  Object.entries(map).forEach(([id, text]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  });
+}
  </script>
 </body>
 </html>
