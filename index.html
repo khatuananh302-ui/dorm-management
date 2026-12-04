@@ -537,7 +537,10 @@
             <input id="studentMgmtSearchInput" type="text" oninput="renderStudentManagementSection()" data-i18n-placeholder="studentMgmtSearchPlaceholder" placeholder="Tìm tên, mã SV, phòng, nơi thực tập..." class="w-full pl-8 pr-3 py-1.5 border border-slate-300 bg-white rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
-
+        <div id="studentMgmtSearchingHint" class="hidden mt-1 flex items-center gap-1.5 text-xs font-medium text-indigo-600 pl-2">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <span id="studentMgmtSearchingText">Đang tìm kiếm...</span>
+        </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -6753,7 +6756,7 @@ function renderRoomManagement() {
   }).join("") || `<tr><td colspan="8" class="py-6 text-center text-slate-400">${safeEsc(L.empty)}</td></tr>`;
 }
 
-window.renderRoomManagement = renderRoomManagement;
+ window.renderRoomManagement = renderRoomManagement;
 
 function syncQrModalLanguage() {
   const isZh = (typeof currentLang !== "undefined" && currentLang === "zh") || document.documentElement.lang === "zh";
@@ -6776,6 +6779,35 @@ function syncQrModalLanguage() {
     if (el) el.textContent = text;
   });
 }
+(function bindStudentMgmtFastSearch() {
+  const input = document.getElementById("studentMgmtSearchInput");
+  if (!input || input.dataset.fastSearchBound === "1") return;
+  input.dataset.fastSearchBound = "1";
+  input.removeAttribute("oninput");
+
+  let timer = null;
+  const setStatus = (active) => {
+    const hint = document.getElementById("studentMgmtSearchingHint");
+    const textEl = document.getElementById("studentMgmtSearchingText");
+    if (!hint) return;
+    const isZh = (typeof currentLang !== "undefined" && currentLang === "zh") || document.documentElement.lang === "zh";
+    if (textEl) textEl.textContent = isZh ? "搜尋中..." : "Đang tìm kiếm...";
+    hint.classList.toggle("hidden", !active);
+  };
+
+  input.addEventListener("input", () => {
+    setStatus(true);
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (typeof window.renderStudentManagementSection === "function") {
+        window.renderStudentManagementSection();
+      } else if (typeof renderStudentManagementSection === "function") {
+        renderStudentManagementSection();
+      }
+      setStatus(false);
+    }, 220);
+  });
+})();
  </script>
 </body>
 </html>
