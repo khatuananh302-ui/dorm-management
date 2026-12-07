@@ -5203,40 +5203,41 @@ window.clearRequestPhoto = function() {
 
       isApplyingRemoteData = true;
       try {
-        if (Array.isArray(val.residents)) {
-          residents = val.residents.filter(Boolean).map(normalizeResidentRecord);
-          window.residents = residents;
-          ensureUniqueResidentIds();
+       if (Array.isArray(val.residents) && val.residents.length > 0) {
+         residents = val.residents.filter(Boolean).map(normalizeResidentRecord);
+         window.residents = residents;
+         ensureUniqueResidentIds();
         }
         if (Array.isArray(val.staffAccounts) && val.staffAccounts.length > 0) {
-          staffAccounts = val.staffAccounts.filter(Boolean);
+         staffAccounts = val.staffAccounts.filter(Boolean);
         }
-        if (val.studentPasswords && typeof val.studentPasswords === "object") {
-          studentPasswords = val.studentPasswords;
+        if (val.studentPasswords && typeof val.studentPasswords === "object" && Object.keys(val.studentPasswords).length > 0) {
+         studentPasswords = val.studentPasswords;
         }
-        if (val.attendanceRecords && typeof val.attendanceRecords === "object") {
-          attendanceRecords = val.attendanceRecords;
+        if (val.attendanceRecords && typeof val.attendanceRecords === "object" && Object.keys(val.attendanceRecords).length > 0) {
+         attendanceRecords = val.attendanceRecords;
         }
-        if (val.submittedFloors && typeof val.submittedFloors === "object") {
-          submittedFloors = val.submittedFloors;
+        if (val.submittedFloors && typeof val.submittedFloors === "object" && Object.keys(val.submittedFloors).length > 0) {
+         submittedFloors = val.submittedFloors;
         }
-        if (Array.isArray(val.entryExitLogs)) {
-          entryExitLogs = val.entryExitLogs.filter(Boolean);
+        if (Array.isArray(val.entryExitLogs) && val.entryExitLogs.length > 0) {
+         entryExitLogs = val.entryExitLogs.filter(Boolean);
         }
-        if (Array.isArray(val.leaveRequests)) {
-          leaveRequests = val.leaveRequests.filter(Boolean);
+        if (Array.isArray(val.leaveRequests) && val.leaveRequests.length > 0) {
+         leaveRequests = val.leaveRequests.filter(Boolean);
         }
-        if (Array.isArray(val.repairRequests)) {
-          repairRequests = val.repairRequests.filter(Boolean);
+        if (Array.isArray(val.repairRequests) && val.repairRequests.length > 0) {
+         repairRequests = val.repairRequests.filter(Boolean);
         }
         if (val.curfewSettings && typeof val.curfewSettings === "object") {
-          curfewSettings = {
-            start: val.curfewSettings.start || "22:00",
-            end: val.curfewSettings.end || "06:00"
-          };
+         curfewSettings = {
+           start: val.curfewSettings.start || curfewSettings?.start || "22:00",
+           end: val.curfewSettings.end || curfewSettings?.end || "06:00"
+         };
         }
+      
 
-        persistAllState(false);
+      persistAllState(false);
 
         if (currentUser) {
           const refreshedUser = getAllAccountsList().find(
@@ -5251,30 +5252,33 @@ window.clearRequestPhoto = function() {
         if (!document.getElementById("accountsModal").classList.contains("hidden")) {
           renderAccountsTable();
         }
-      } finally {
-        isApplyingRemoteData = false;
+      }
+      finally {
+         isApplyingRemoteData = false;
       }
     }
+    
 
     function initRealtimeSync() {
-      setSyncStatus("saving", "Connecting...");
-      onValue(dbRef, (snapshot) => {
-        const val = snapshot.val();
-        if (val) {
-          applyCloudSnapshot(val);
-          setSyncStatus("ok", "Firebase Live");
-        } else {
-          setSyncStatus("ok", "Firebase Live");
-          //pushCloudState();
-        }
-      }, () => {
-        setSyncStatus("err", "Offline / Local");
-      });
+  setSyncStatus("saving", "Connecting...");
+  onValue(dbRef, (snapshot) => {
+    const val = snapshot.val();
+    if (val && typeof val === "object") {
+      applyCloudSnapshot(val);
+      setSyncStatus("ok", "Firebase Live");
+    } else {
+      setSyncStatus("ok", "Firebase Live");
     }
+  }, () => {
+    setSyncStatus("err", "Offline / Local");
+  });
+}
 
     lastTrackedSessionDate = getActiveAttendanceSessionDate();
     document.getElementById("attendanceDate").value = lastTrackedSessionDate;
     const initialEntryDateInput = document.getElementById("entryExitDateInput");
+    const initialAttDateInput = document.getElementById("attendanceDate");
+if (initialAttDateInput) initialAttDateInput.value = lastTrackedSessionDate;
     if (initialEntryDateInput) initialEntryDateInput.value = lastTrackedSessionDate;
     refreshFloorDropdowns();
     applyLanguageUI();
