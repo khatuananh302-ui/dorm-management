@@ -1194,7 +1194,7 @@
           <label data-i18n="accRoleLabel" class="block text-[11px] font-semibold text-slate-600 mb-1">Vai trò</label>
           <select id="newAccRole" onchange="toggleStaffAssignFields()" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white">
             <option value="OFFICER" data-i18n="optOfficer">Cán bộ tầng</option>
-            <option value="ASSISTANT_TEACHER" data-i18n="optAssistantTeacher">Trợ lý / Phó chủ nhiệm</option>
+            <option value="ASSISTANT_TEACHER" data-i18n="optAssistantTeacher">Phó chủ nhiệm</option>
             <option value="DORM_TEACHER" data-i18n="optDormTeacher">GV quản lý KTX</option>
             <option value="HOMEROOM_TEACHER" data-i18n="optHomeroomTeacher">GV chủ nhiệm</option>
           </select>
@@ -4985,25 +4985,68 @@ window.clearRequestPhoto = function() {
 };
 
     window.deleteLeaveRequest = function(id) {
-      leaveRequests = leaveRequests.filter(item => String(item.id) !== String(id));
-      persistAllState(true);
-      renderTable();
-    };
+      const req = (Array.isArray(leaveRequests) ? leaveRequests : []).find(
+        (item) => String(item.id) === String(id)
+      );
+      if (!req) return;
 
-    window.toggleRepairDone = function(id) {
-      const target = repairRequests.find(item => String(item.id) === String(id));
-      if (target) {
-        target.done = true;
-        persistAllState(true);
-        renderTable();
+      const role = typeof currentUser !== "undefined" && currentUser ? currentUser.role : null;
+      const isStaff = ["ADMIN", "DORM_TEACHER", "ASSISTANT_TEACHER"].includes(role);
+      const isOwnPendingOrRejected =
+       role === "STUDENT" &&
+        currentUser.studentId &&
+        String(req.studentId) === String(currentUser.studentId) &&
+        req.status !== "APPROVED";
+
+      if (!isStaff && !isOwnPendingOrRejected) {
+      alert(
+        (typeof currentLang !== "undefined" && currentLang === "zh")
+         ? "權限不足：您無法刪除此請假紀錄。"
+         : "Không đủ quyền: bạn không thể xóa bản ghi xin nghỉ này."
+      );
+      return;
       }
-    };
 
-    window.deleteRepairRequest = function(id) {
-      repairRequests = repairRequests.filter(item => String(item.id) !== String(id));
+      leaveRequests = leaveRequests.filter((item) => String(item.id) !== String(id));
       persistAllState(true);
       renderTable();
     };
+
+    function canManageRepairs() {
+  const role = typeof currentUser !== "undefined" && currentUser ? currentUser.role : null;
+  return ["ADMIN", "DORM_TEACHER", "ASSISTANT_TEACHER", "OFFICER"].includes(role);
+}
+
+window.toggleRepairDone = function(id) {
+  if (!canManageRepairs()) {
+    alert(
+      (typeof currentLang !== "undefined" && currentLang === "zh")
+        ? "權限不足：僅限管理人員或幹部更新報修狀態。"
+        : "Không đủ quyền: chỉ quản lý hoặc cán bộ mới được cập nhật trạng thái sửa chữa."
+    );
+    return;
+  }
+  const target = repairRequests.find(item => String(item.id) === String(id));
+  if (target) {
+    target.done = true;
+    persistAllState(true);
+    renderTable();
+  }
+};
+
+window.deleteRepairRequest = function(id) {
+  if (!canManageRepairs()) {
+    alert(
+      (typeof currentLang !== "undefined" && currentLang === "zh")
+        ? "權限不足：僅限管理人員或幹部刪除報修紀錄。"
+        : "Không đủ quyền: chỉ quản lý hoặc cán bộ mới được xóa phiếu sửa chữa."
+    );
+    return;
+  }
+  repairRequests = repairRequests.filter(item => String(item.id) !== String(id));
+  persistAllState(true);
+  renderTable();
+};
 
     function escapeCSVField(val) {
       const str = String(val ?? "").replace(/"/g, '""');
@@ -6983,6 +7026,218 @@ function syncQrModalLanguage() {
   renderMiniCalendar();
   setInterval(updateClock, 1000);
 })();
+function canManageDormRooms() {
+  const role = typeof currentUser !== "undefined" && currentUser ? currentUser.role : null;
+  return ["ADMIN", "DORM_TEACHER", "ASSISTANT_TEACHER"].includes(role);
+}
+
+function refreshRoomViews() {
+  if (typeof persistAllState === "function") persistAllState(true);
+  if (typeof renderRoomManagement === "function") renderRoomManagement();
+  if (typeof renderTable === "function") renderTable();
+}
+
+function getRoomCollection() {
+  if (Array.isArray(window.dormRooms)) return window.dormRooms;
+  if (typeof dormRooms !== "undefined" && Array.isArray(dormRooms)) return dormRooms;
+  if (typeof rooms !== "undefined" && Array.isArray(rooms)) return rooms;
+  window.dormRooms = [];
+  return window.dormRooms;
+}
+
+window.openAddRoomModal = function() {
+  if (!canManageDormRooms()) {
+    alert(
+      (typeof currentLang !== "undefined" && currentLang === "zh")
+        ? "權限不足：僅限管理人員或宿舍老師新增房間。"
+        : "Không đủ quyền: chỉ quản lý hoặc GV KTX mới được thêm phòng."
+    );
+    return;
+  }
+
+  const building = prompt(
+    (typeof currentLang !== "undefined" && currentLang === "zh")
+      ? "請輸入棟別（例如：華苑樓、橫渠樓、志清樓）："
+      : "Nhập tòa nhà (VD: 華苑樓, 橫渠樓, 志清樓):",
+    "華苑樓"
+  );
+  if (!building || !building.trim()) return;
+
+  const floor = prompt(
+    (typeof currentLang !== "undefined" && currentLang === "zh")
+      ? "請輸入樓層（例如：1、2、11、12）："
+      : "Nhập tầng (VD: 1, 2, 11, 12):",
+    "1"
+  );
+  if (!floor || !floor.trim()) return;
+
+  const roomNo = prompt(
+    (typeof currentLang !== "undefined" && currentLang === "zh")
+      ? "請輸入房號（例如：1102）："
+      : "Nhập số phòng (VD: 1102):",
+    ""
+  );
+  if (!roomNo || !roomNo.trim()) return;
+
+  const capacityRaw = prompt(
+    (typeof currentLang !== "undefined" && currentLang === "zh")
+      ? "請輸入床位上限（數字）："
+      : "Nhập sức chứa tối đa (số giường):",
+    "4"
+  );
+  const capacity = Math.max(1, parseInt(capacityRaw, 10) || 4);
+
+  const list = getRoomCollection();
+  const cleanBuilding = building.trim();
+  const cleanFloor = floor.trim();
+  const cleanRoom = roomNo.trim();
+
+  const exists = list.some(
+    (r) =>
+      String(r.building || "").trim() === cleanBuilding &&
+      String(r.room || r.roomNumber || "").trim() === cleanRoom
+  );
+  if (exists) {
+    alert(
+      (typeof currentLang !== "undefined" && currentLang === "zh")
+        ? "此棟別已存在相同房號！"
+        : "Phòng này đã tồn tại trong tòa nhà!"
+    );
+    return;
+  }
+
+  list.push({
+    id: "RM_" + Date.now(),
+    building: cleanBuilding,
+    floor: cleanFloor,
+    room: cleanRoom,
+    capacity,
+    status: "ACTIVE"
+  });
+
+  refreshRoomViews();
+};
+
+window.editDormRoom = function(roomId) {
+  if (!canManageDormRooms()) {
+    alert(
+      (typeof currentLang !== "undefined" && currentLang === "zh")
+        ? "權限不足：僅限管理人員或宿舍老師編輯房間。"
+        : "Không đủ quyền: chỉ quản lý hoặc GV KTX mới được sửa phòng."
+    );
+    return;
+  }
+
+  const list = getRoomCollection();
+  const target = list.find((r) => String(r.id) === String(roomId) || String(r.room) === String(roomId));
+  if (!target) return;
+
+  const nextBuilding = prompt(
+    (typeof currentLang !== "undefined" && currentLang === "zh") ? "修改棟別：" : "Sửa tòa nhà:",
+    target.building || ""
+  );
+  if (nextBuilding === null) return;
+
+  const nextFloor = prompt(
+    (typeof currentLang !== "undefined" && currentLang === "zh") ? "修改樓層：" : "Sửa tầng:",
+    target.floor || ""
+  );
+  if (nextFloor === null) return;
+
+  const nextRoom = prompt(
+    (typeof currentLang !== "undefined" && currentLang === "zh") ? "修改房號：" : "Sửa số phòng:",
+    target.room || target.roomNumber || ""
+  );
+  if (nextRoom === null || !nextRoom.trim()) return;
+
+  const nextCapacityRaw = prompt(
+    (typeof currentLang !== "undefined" && currentLang === "zh") ? "修改床位上限：" : "Sửa sức chứa:",
+    String(target.capacity || 4)
+  );
+  if (nextCapacityRaw === null) return;
+
+  target.building = nextBuilding.trim() || target.building;
+  target.floor = nextFloor.trim() || target.floor;
+  target.room = nextRoom.trim();
+  target.capacity = Math.max(1, parseInt(nextCapacityRaw, 10) || target.capacity || 4);
+
+  refreshRoomViews();
+};
+
+window.deleteDormRoom = function(roomId) {
+  if (!canManageDormRooms()) {
+    alert(
+      (typeof currentLang !== "undefined" && currentLang === "zh")
+        ? "權限不足：僅限管理人員或宿舍老師刪除房間。"
+        : "Không đủ quyền: chỉ quản lý hoặc GV KTX mới được xóa phòng."
+    );
+    return;
+  }
+
+  const ok = confirm(
+    (typeof currentLang !== "undefined" && currentLang === "zh")
+      ? "確定要刪除此房間資料嗎？"
+      : "Bạn có chắc muốn xóa phòng này không?"
+  );
+  if (!ok) return;
+
+  const list = getRoomCollection();
+  const idx = list.findIndex((r) => String(r.id) === String(roomId) || String(r.room) === String(roomId));
+  if (idx !== -1) {
+    list.splice(idx, 1);
+    refreshRoomViews();
+  }
+};
+
+window.assignStudentToRoom = function(roomId) {
+  if (!canManageDormRooms()) {
+    alert(
+      (typeof currentLang !== "undefined" && currentLang === "zh")
+        ? "權限不足：僅限管理人員或宿舍老師指派住宿生。"
+        : "Không đủ quyền: chỉ quản lý hoặc GV KTX mới được xếp phòng cho sinh viên."
+    );
+    return;
+  }
+
+  const list = getRoomCollection();
+  const targetRoom = list.find((r) => String(r.id) === String(roomId) || String(r.room) === String(roomId));
+  const studentList = typeof residents !== "undefined" && Array.isArray(residents) ? residents : [];
+
+  const keyword = prompt(
+    (typeof currentLang !== "undefined" && currentLang === "zh")
+      ? "請輸入要安排至此房的學生學號或姓名："
+      : "Nhập mã SV hoặc họ tên sinh viên cần xếp vào phòng:",
+    ""
+  );
+  if (!keyword || !keyword.trim()) return;
+
+  const q = keyword.trim().toLowerCase();
+  const matched = studentList.find(
+    (s) =>
+      String(s.studentId || s.sid || "").toLowerCase() === q ||
+      String(s.name || "").toLowerCase().includes(q)
+  );
+
+  if (!matched) {
+    alert(
+      (typeof currentLang !== "undefined" && currentLang === "zh")
+        ? "找不到符合的學生資料！"
+        : "Không tìm thấy sinh viên khớp thông tin!"
+    );
+    return;
+  }
+
+  if (targetRoom) {
+    if (targetRoom.building) matched.building = targetRoom.building;
+    if (targetRoom.floor) matched.floor = targetRoom.floor;
+    matched.room = targetRoom.room || targetRoom.roomNumber || matched.room;
+  } else {
+    matched.room = String(roomId);
+  }
+  if (!matched.status) matched.status = "ACTIVE";
+
+  refreshRoomViews();
+};
  </script>
 </body>
 </html>
