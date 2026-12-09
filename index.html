@@ -9,54 +9,1285 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 </head>
+<style id="attendance-modern-style">
+  :root {
+    --app-primary: #4f46e5;
+    --app-primary-soft: #eef2ff;
+    --app-surface: #ffffff;
+    --app-border: #e2e8f0;
+    --app-text: #0f172a;
+    --app-muted: #64748b;
+  }
+
+  #attendanceSection {
+    color: var(--app-text);
+  }
+
+  #attendanceSection > div {
+    border-radius: 20px;
+    border-color: var(--app-border);
+    box-shadow: 0 4px 18px rgba(15,23,42,.04);
+  }
+
+  #workspaceSubBar {
+    border-radius: 20px;
+    border-color: var(--app-border);
+  }
+
+  #attendanceSection input,
+  #attendanceSection select {
+    min-height: 44px;
+    border-radius: 12px;
+    border-color: var(--app-border);
+    background-color: var(--app-surface);
+    color: var(--app-text);
+  }
+
+  #attendanceSection input:focus,
+  #attendanceSection select:focus {
+    outline: none;
+    border-color: var(--app-primary);
+  }
+
+  #buildingTabsList button,
+  #floorTabsList button {
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-weight: 600;
+    transition: all .2s ease;
+  }
+
+  #buildingTabsList button:hover,
+  #floorTabsList button:hover {
+    transform: translateY(-2px);
+    border-color: var(--app-primary);
+  }
+
+  #attendanceSection .bg-slate-900,
+  #workspaceSubBar .bg-slate-900 {
+    background-color: var(--app-primary);
+  }
+
+  #attendanceSection .text-indigo-600 {
+    color: var(--app-primary);
+  }
+
+  #attendanceSection .bg-indigo-50 {
+    background-color: var(--app-primary-soft);
+  }
+
+  #attendanceSection table th {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  #attendanceSection table td {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  #attendanceSection button {
+    transition: all .2s ease;
+  }
+  /* Giao diện chọn tòa nhà */
+#buildingTabsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+#buildingTabsList button {
+  min-height: 78px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  border-radius: 16px;
+}
+
+#buildingTabsList button span:last-child {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Giao diện chọn tầng */
+#floorTabsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+#floorTabsList button {
+  min-width: 65px;
+  min-height: 45px;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+/* Màu tòa nhà và tầng đang chọn */
+#buildingTabsList button.bg-slate-900,
+#floorTabsList button.bg-slate-900 {
+  background-color: var(--app-primary);
+  border-color: var(--app-primary);
+  color: white;
+}
+
+#buildingTabsBar,
+#floorStepBar {
+  padding: 16px;
+}
+/* Dong bo mau chu dao */
+#appContainer .bg-indigo-600,
+#appContainer .bg-slate-900 {
+  background-color: var(--app-primary);
+}
+
+#appContainer .text-indigo-600 {
+  color: var(--app-primary);
+}
+
+#appContainer .border-indigo-600 {
+  border-color: var(--app-primary);
+}
+
+#appContainer .bg-indigo-50 {
+  background-color: var(--app-primary-soft);
+}
+
+/* Che do toi */
+html[data-app-theme="dark"] {
+  --app-surface: #1e293b;
+  --app-border: #334155;
+  --app-text: #e2e8f0;
+  --app-muted: #94a3b8;
+  color-scheme: dark;
+}
+
+html[data-app-theme="dark"] body {
+  background-color: #0f172a;
+  color: var(--app-text);
+}
+
+html[data-app-theme="dark"] #appContainer .bg-white {
+  background-color: var(--app-surface);
+}
+
+html[data-app-theme="dark"] #appContainer .bg-slate-50,
+html[data-app-theme="dark"] #appContainer .bg-slate-100 {
+  background-color: #253449;
+}
+
+html[data-app-theme="dark"] #appContainer .text-slate-900,
+html[data-app-theme="dark"] #appContainer .text-slate-800,
+html[data-app-theme="dark"] #appContainer .text-slate-700 {
+  color: var(--app-text);
+}
+
+html[data-app-theme="dark"] #appContainer .text-slate-500,
+html[data-app-theme="dark"] #appContainer .text-slate-600 {
+  color: var(--app-muted);
+}
+
+html[data-app-theme="dark"] #appContainer .border-slate-200,
+html[data-app-theme="dark"] #appContainer .border-slate-300 {
+  border-color: var(--app-border);
+}
+
+html[data-app-theme="dark"] #appContainer input,
+html[data-app-theme="dark"] #appContainer select,
+html[data-app-theme="dark"] #appContainer textarea {
+  background-color: var(--app-surface);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+.theme-mode-btn.active {
+  background-color: var(--app-primary);
+  border-color: var(--app-primary);
+  color: white;
+}
+
+#appThemePanel > div {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+#appThemePanel.hidden {
+  display: none;
+}
+/* An cac thanh phan trung lap */
+#attendanceSection #attendanceRateBadge,
+#attendanceSection #filterBuilding,
+#attendanceSection #filterFloor {
+  display: none !important;
+}
+
+/* Sap xep lai bo loc */
+#attendanceSection #filterBar {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+#attendanceSection #filterBar > div:first-child {
+  grid-column: auto;
+}
+
+#attendanceSection #filterBar input,
+#attendanceSection #filterBar select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border-radius: 12px;
+}
+
+/* Tu dong co gian tren dien thoai */
+@media (max-width: 640px) {
+  #attendanceSection #filterBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #attendanceSection #filterBar > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+/* Hieu ung the thong ke xem nhanh */
+.attendance-quick-card {
+  cursor: pointer;
+  transition: transform 0.18s ease,
+              border-color 0.18s ease,
+              box-shadow 0.18s ease;
+}
+
+.attendance-quick-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--app-primary) !important;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.attendance-quick-card:active {
+  transform: scale(0.98);
+}
+
+.attendance-quick-card:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 3px;
+}
+.attendance-quick-card.quick-selected {
+  border-color: var(--app-primary) !important;
+  background: var(--app-primary-soft) !important;
+  box-shadow: 0 0 0 1px var(--app-primary);
+}
+/* Thanh cong cu diem danh */
+#attendanceToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#attendanceToolbar > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+#attendanceToolbar > div:nth-child(2) {
+  padding-top: 12px;
+  border-top: 1px solid var(--app-border);
+}
+
+#attendanceToolbar button {
+  min-height: 40px;
+  border-radius: 10px;
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+
+#attendanceToolbar #attendanceDate {
+  min-height: 40px;
+  border-radius: 10px;
+}
+
+#attendanceToolbar #btnExportAttendance {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  #attendanceToolbar #btnExportAttendance {
+    margin-left: 0;
+  }
+}
+/* Hoan thien giao dien diem danh */
+#attendanceSection {
+  color: var(--app-text);
+}
+
+#attendanceSection > div {
+  border-radius: 16px;
+}
+
+#attendanceSummaryCards > div {
+  min-width: 0;
+}
+
+#attendanceQuickPanel {
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+#attendanceQuickList > div {
+  border-color: var(--app-border);
+}
+
+#attendanceQuickList > div:hover {
+  background: var(--app-primary-soft);
+  border-radius: 8px;
+}
+
+#attendanceQuickList {
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-muted) transparent;
+}
+
+#attendanceSection input,
+#attendanceSection select {
+  background-color: var(--app-surface);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+#attendanceSection input:focus,
+#attendanceSection select:focus {
+  outline: none;
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 2px var(--app-primary-soft);
+}
+
+/* Che do toi */
+[data-app-theme="dark"] #attendanceQuickPanel,
+[data-app-theme="dark"] #attendanceSummaryCards > div {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+[data-app-theme="dark"] #attendanceSection input,
+[data-app-theme="dark"] #attendanceSection select {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+[data-app-theme="dark"] #attendanceToolbar {
+  border-color: #334155;
+}
+
+[data-app-theme="dark"] .attendance-quick-card.quick-selected {
+  background: #334155 !important;
+  border-color: var(--app-primary) !important;
+}
+/* Dong bo hien thi cac nut diem danh */
+#attendanceToolbar button,
+#attendanceToolbar span,
+#attendanceSection input,
+#attendanceSection select {
+  animation: none !important;
+  transition: none !important;
+  transition-delay: 0s !important;
+  animation-delay: 0s !important;
+}
+
+/* Bao dam cac nut an dung trang thai */
+#attendanceToolbar .hidden {
+  display: none !important;
+}
+/* ===== STUDENT PROFILE DESIGN ===== */
+
+#studentProfileOverlay.hidden {
+  display: none !important;
+}
+
+#studentProfileOverlay {
+  backdrop-filter: blur(3px);
+}
+
+#studentProfileDrawer {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 24px 0 0 24px;
+  overflow: hidden;
+  animation: studentProfileSlideIn 0.25s ease-out;
+}
+
+@keyframes studentProfileSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+#studentProfileAvatar {
+  width: 88px;
+  height: 88px;
+  font-size: 32px;
+  border: 4px solid var(--app-surface);
+  box-shadow: 0 0 0 2px var(--app-primary);
+}
+
+#studentProfileContent {
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-muted) transparent;
+}
+
+.student-profile-card {
+  padding: 16px;
+  border: 1px solid var(--app-border);
+  border-radius: 16px;
+  background: var(--app-surface);
+}
+
+.student-profile-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--app-primary);
+  margin-bottom: 12px;
+}
+
+.student-profile-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.student-profile-field:last-child {
+  border-bottom: none;
+}
+
+.student-profile-field-label {
+  font-size: 13px;
+  color: var(--app-muted);
+  flex-shrink: 0;
+}
+
+.student-profile-field-value {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+#studentProfileDrawer button {
+  transition: background 0.15s, opacity 0.15s;
+}
+
+#studentProfileDrawer button:hover {
+  opacity: 0.85;
+}
+
+/* DARK MODE */
+
+[data-app-theme="dark"] #studentProfileDrawer {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+[data-app-theme="dark"] .student-profile-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+[data-app-theme="dark"] .student-profile-field {
+  border-color: #334155;
+}
+
+[data-app-theme="dark"] .student-profile-field-label {
+  color: #94a3b8;
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+  #studentProfileDrawer {
+    max-width: 100%;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #studentProfileDrawer {
+    animation: none;
+  }
+}
+/* ===== STUDENT PROFILE TRIGGER ===== */
+
+.student-profile-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--app-text);
+  border-radius: 10px;
+  padding: 4px 8px 4px 0;
+  transition: color 0.15s;
+}
+
+.student-list-avatar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.student-profile-arrow {
+  font-size: 10px;
+  color: var(--app-muted);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.student-profile-trigger:hover {
+  color: var(--app-primary);
+}
+
+.student-profile-trigger:hover .student-profile-arrow,
+.student-profile-trigger:focus-visible .student-profile-arrow {
+  opacity: 1;
+}
+
+.student-profile-trigger:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 3px;
+}
+
+[data-app-theme="dark"] .student-profile-trigger {
+  color: #f1f5f9;
+}
+
+[data-app-theme="dark"] .student-list-avatar {
+  background: #334155;
+  color: var(--app-primary);
+}
+/* ===== STUDENT MANAGEMENT DESIGN ===== */
+
+#studentManagementSection {
+  border-radius: 20px;
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+#studentManagementSection > div:first-child {
+  padding: 22px;
+}
+
+#studentManagementSection h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+#studentManagementSection table {
+  width: 100%;
+  min-width: 800px;
+  border-collapse: collapse;
+}
+
+#studentManagementSection thead tr {
+  background: var(--app-surface);
+  border-bottom: 2px solid var(--app-border);
+}
+
+#studentManagementSection th {
+  padding: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-muted);
+  text-transform: none;
+}
+
+#studentManagementSection td {
+  padding: 14px 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--app-border);
+}
+
+#studentManagementSection tbody tr {
+  transition: background-color 0.15s;
+}
+
+#studentManagementSection tbody tr:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--app-primary) 5%,
+    var(--app-surface)
+  );
+}
+
+#studentManagementSection tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#studentManagementSection .student-list-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 14px;
+}
+
+#studentManagementSection input {
+  min-height: 42px;
+  border-radius: 12px;
+  background: var(--app-surface);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+#studentManagementSection input:focus {
+  outline: none;
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 2px var(--app-primary-soft);
+}
+
+#studentManagementSection td:last-child button {
+  border-radius: 10px;
+  min-height: 32px;
+}
+
+/* DARK MODE */
+
+[data-app-theme="dark"] #studentManagementSection {
+  background: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+[data-app-theme="dark"] #studentManagementSection thead tr {
+  background: #1e293b;
+}
+
+[data-app-theme="dark"] #studentManagementSection td {
+  border-color: #334155;
+}
+
+[data-app-theme="dark"] #studentManagementSection tbody tr:hover {
+  background: #1e293b;
+}
+
+[data-app-theme="dark"] #studentManagementSection input {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+  #studentManagementSection > div:first-child {
+    padding: 16px;
+  }
+
+  #studentManagementSection h2 {
+    font-size: 16px;
+  }
+
+  #studentManagementSection td {
+    padding: 12px;
+  }
+}
+/* ===== STUDENT ACTION MENU DESIGN ===== */
+
+.student-action-trigger {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  color: var(--app-muted);
+  background: var(--app-surface);
+  cursor: pointer;
+}
+
+.student-action-trigger:hover,
+.student-action-trigger[aria-expanded="true"] {
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  border-color: var(--app-primary);
+}
+
+.student-action-menu.hidden {
+  display: none !important;
+}
+
+.student-action-menu {
+  position: fixed;
+  z-index: 45;
+  width: 220px;
+  max-width: calc(100vw - 16px);
+  padding: 6px;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  background: var(--app-surface);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  text-align: left;
+}
+
+.student-action-menu button {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 12px !important;
+  border: none !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  text-align: left;
+  font-size: 13px;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.student-action-menu button:hover {
+  background: var(--app-primary-soft) !important;
+}
+
+[data-app-theme="dark"] .student-action-menu {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+[data-app-theme="dark"] .student-action-trigger {
+  background: #1e293b;
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+[data-app-theme="dark"] .student-action-menu button:hover {
+  background: #334155 !important;
+}
+/* ===== STUDENT STATUS CARDS ===== */
+
+#studentStatusTabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+#studentStatusTabs > button {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 115px;
+  padding: 18px !important;
+  border: 1px solid var(--app-border) !important;
+  border-radius: 16px !important;
+  background: var(--app-surface) !important;
+  color: var(--status-color) !important;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* Mau tung trang thai */
+
+#tabStatus_ACTIVE {
+  --status-color: var(--app-primary);
+}
+
+#tabStatus_MOVED_OUT {
+  --status-color: #e11d48;
+}
+
+#tabStatus_INTERNSHIP {
+  --status-color: #0284c7;
+}
+
+/* Bieu tuong */
+
+#studentStatusTabs > button > i {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 20px;
+  color: var(--status-color) !important;
+  background: color-mix(
+    in srgb,
+    var(--status-color) 12%,
+    transparent
+  );
+}
+
+/* So luong sinh vien */
+
+#studentStatusTabs [id^="badgeCount_"] {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--status-color) !important;
+  font-size: 28px !important;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Ten trang thai */
+
+#studentStatusTabs [data-i18n] {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+/* The dang duoc chon */
+
+#studentStatusTabs > button.text-white {
+  border-color: var(--status-color) !important;
+  background: color-mix(
+    in srgb,
+    var(--status-color) 7%,
+    var(--app-surface)
+  ) !important;
+  box-shadow: 0 0 0 1px var(--status-color);
+}
+
+#studentStatusTabs > button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* Sap xep thanh tim kiem */
+
+#studentManagementSection > div:has(#studentStatusTabs) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 16px;
+  padding: 20px;
+  background: var(--app-surface);
+}
+
+#studentStatusTabs + div {
+  width: 100% !important;
+}
+
+/* DARK MODE */
+
+[data-app-theme="dark"] #studentStatusTabs > button {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+[data-app-theme="dark"] #studentStatusTabs [data-i18n] {
+  color: #f1f5f9;
+}
+
+[data-app-theme="dark"] #studentStatusTabs > button.text-white {
+  border-color: var(--status-color) !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+  #studentStatusTabs {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #studentStatusTabs > button {
+    min-height: 85px;
+    padding: 14px !important;
+  }
+}
+/* ===== STUDENT FILTERS & PAGINATION ===== */
+
+#studentMgmtFilters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 10px;
+  padding: 16px 20px;
+  background: var(--app-surface);
+}
+
+#studentMgmtFilters select,
+#studentMgmtFilters button,
+#studentMgmtPagination select,
+#studentMgmtPagination button {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-size: 13px;
+}
+
+#studentMgmtFilters select {
+  width: 100%;
+  min-width: 0;
+}
+
+#studentMgmtFilters button:hover,
+#studentMgmtPagination button:hover {
+  border-color: var(--app-primary);
+  color: var(--app-primary);
+}
+
+#studentMgmtPagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--app-border);
+  font-size: 13px;
+  color: var(--app-muted);
+}
+
+#studentMgmtPagination button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+[data-app-theme="dark"] #studentMgmtFilters,
+[data-app-theme="dark"] #studentMgmtFilters select,
+[data-app-theme="dark"] #studentMgmtFilters button,
+[data-app-theme="dark"] #studentMgmtPagination select,
+[data-app-theme="dark"] #studentMgmtPagination button {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+@media (max-width: 768px) {
+  #studentMgmtFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #studentMgmtFilters > button {
+    grid-column: 1 / -1;
+  }
+}
+/* ===== STUDENT PROFILE HISTORY DESIGN ===== */
+
+.student-history-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--app-primary-soft);
+  margin: 14px 0;
+}
+
+.student-history-tabs button {
+  padding: 10px 4px;
+  border-radius: 8px;
+  color: var(--app-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.student-history-tabs button.active {
+  background: var(--app-surface);
+  color: var(--app-primary);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.student-history-panel {
+  max-height: 350px;
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+.student-history-panel.hidden {
+  display: none !important;
+}
+
+.student-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.student-history-date {
+  color: var(--app-muted);
+  font-size: 12px;
+}
+
+.student-history-record {
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+}
+
+.student-history-detail {
+  color: var(--app-muted);
+  font-size: 12px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.student-history-empty {
+  padding: 25px 10px;
+  text-align: center;
+  color: var(--app-muted);
+}
+
+[data-app-theme="dark"] .student-history-tabs {
+  background: #0f172a;
+}
+
+[data-app-theme="dark"] .student-history-tabs button.active {
+  background: #334155;
+}
+
+[data-app-theme="dark"] .student-history-record {
+  border-color: #334155;
+}
+/* ===== STUDENT MANAGEMENT FINAL POLISH ===== */
+
+#studentManagementSection button:focus-visible,
+#studentManagementSection select:focus-visible,
+#studentProfileDrawer button:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 3px;
+}
+
+#studentProfileDrawer {
+  overscroll-behavior: contain;
+}
+
+#studentProfileContent {
+  overscroll-behavior: contain;
+}
+
+body:has(#studentProfileOverlay:not(.hidden)) {
+  overflow: hidden;
+}
+
+.student-profile-field-value {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+#studentManagementSection select {
+  cursor: pointer;
+}
+
+[data-app-theme="dark"] #studentManagementSection .text-slate-800,
+[data-app-theme="dark"] #studentManagementSection .text-slate-700,
+[data-app-theme="dark"] #studentManagementSection .text-slate-900 {
+  color: #e2e8f0;
+}
+
+[data-app-theme="dark"] #studentManagementSection .text-slate-500 {
+  color: #94a3b8;
+}
+
+[data-app-theme="dark"] #studentManagementSection .text-indigo-600,
+[data-app-theme="dark"] #studentManagementSection .text-indigo-700 {
+  color: #a5b4fc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #studentManagementSection *,
+  #studentProfileDrawer {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
 
   <!-- Input file ẩn để chọn file CSV -->
   <input type="file" id="csvFileInput" accept=".csv,text/csv" class="hidden" onchange="handleImportCSV(event)" />
 
   <!-- ================= MÀN HÌNH ĐĂNG NHẬP ================= -->
-  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 space-y-6 border border-slate-200">
-      <div class="flex justify-between items-start">
-        <div>
-          <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center text-xl mb-3">
-            <i class="fa-solid fa-building-shield"></i>
-          </div>
-          <h1 data-i18n="loginTitle" class="text-2xl font-bold text-slate-900">Đăng Nhập Hệ Thống KTX</h1>
-          <p data-i18n="loginSubtitle" class="text-xs text-slate-500 mt-1">Đăng nhập bằng tài khoản, giáo viên hoặc Mã SV (Mật khẩu đầu: 123456)</p>
-        </div>
-        <div class="bg-slate-100 p-1 rounded-lg flex items-center text-xs font-semibold">
-          <button type="button" onclick="setLanguage('vi')" class="lang-btn-vi px-2 py-1 rounded-md bg-white text-slate-900 shadow-sm transition">VN</button>
-          <button type="button" onclick="setLanguage('zh')" class="lang-btn-zh px-2 py-1 rounded-md text-slate-500 hover:text-slate-900 transition">繁中</button>
-        </div>
+  
+<div id="loginScreen"
+  class="min-h-screen flex items-center justify-center p-5 relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">
+
+  <div class="absolute top-0 left-0 w-80 h-80 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-0 right-0 w-96 h-96 bg-violet-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="relative z-10 w-full max-w-md">
+
+    <div class="flex justify-end mb-5">
+      <div class="flex items-center gap-1 bg-white/10 p-1 rounded-xl text-xs font-semibold">
+        <button type="button"
+          onclick="setLanguage('vi')"
+          class="lang-btn-vi px-3 py-2 rounded-lg bg-white text-slate-900">
+          VN
+        </button>
+
+        <button type="button"
+          onclick="setLanguage('zh')"
+          class="lang-btn-zh px-3 py-2 rounded-lg text-slate-400">
+          繁中
+        </button>
+      </div>
+    </div>
+
+    <div class="text-center mb-7">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center text-3xl shadow-xl">
+        <i class="fa-solid fa-building-shield"></i>
       </div>
 
-      <form onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label data-i18n="usernameLabel" class="block text-xs font-semibold text-slate-600 mb-1">Tên đăng nhập / Mã SV</label>
-          <div class="relative">
-            <i class="fa-solid fa-user absolute left-3 top-3 text-slate-400 text-sm"></i>
-            <input id="loginUsername" type="text" required data-i18n-placeholder="usernamePlaceholder" placeholder="VD: admin, canbo_1f, qktx01, gvcn01, B112001" class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-        </div>
+      <h1 data-i18n="loginTitle"
+        class="text-2xl sm:text-3xl font-bold text-white">
+        Hệ thống quản lý KTX
+      </h1>
 
-        <div>
-          <label data-i18n="passwordLabel" class="block text-xs font-semibold text-slate-600 mb-1">Mật khẩu</label>
-          <div class="relative">
-            <i class="fa-solid fa-lock absolute left-3 top-3 text-slate-400 text-sm"></i>
-            <input id="loginPassword" type="password" required placeholder="••••••" class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-        </div>
-
-        <p id="loginError" class="hidden text-xs text-rose-600 font-medium bg-rose-50 px-3 py-2 rounded-lg"></p>
-
-        <button type="submit" class="w-full bg-slate-900 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
-          <i class="fa-solid fa-right-to-bracket"></i>
-          <span data-i18n="loginBtn">Đăng Nhập</span>
-        </button>
-      </form>
+      <p class="text-indigo-200 text-xs tracking-widest mt-3">
+        DORMITORY MANAGEMENT SYSTEM
+      </p>
     </div>
+
+    <div class="bg-white rounded-3xl shadow-2xl p-7 sm:p-9">
+
+      <h2 data-i18n="loginWelcome"
+        class="text-2xl font-bold text-slate-900">
+        Chào mừng trở lại!
+      </h2>
+
+      <p data-i18n="loginWelcomeDesc"
+        class="text-sm text-slate-500 mt-2 mb-7">
+        Đăng nhập để truy cập hệ thống của bạn.
+      </p>
+
+      <form onsubmit="handleLogin(event)" class="space-y-5">
+
+        <div>
+          <label for="loginUsername"
+            data-i18n="usernameLabel"
+            class="block text-sm font-semibold text-slate-700 mb-2">
+            Tên đăng nhập / Mã SV
+          </label>
+
+          <div class="relative">
+            <i class="fa-solid fa-user absolute left-4 top-4 text-slate-400"></i>
+
+            <input id="loginUsername"
+              type="text"
+              required
+              autocomplete="username"
+              data-i18n-placeholder="usernamePlaceholder"
+              placeholder="Nhập tài khoản"
+              class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500 transition">
+          </div>
+        </div>
+
+        <div>
+          <label for="loginPassword"
+            data-i18n="passwordLabel"
+            class="block text-sm font-semibold text-slate-700 mb-2">
+            Mật khẩu
+          </label>
+
+          <div class="relative">
+            <i class="fa-solid fa-lock absolute left-4 top-4 text-slate-400"></i>
+
+            <input id="loginPassword"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full pl-11 pr-12 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500 transition">
+
+            <button type="button"
+              onclick="toggleLoginPassword()"
+              aria-label="Show or hide password"
+              class="absolute right-4 top-4 text-slate-400 hover:text-indigo-600">
+              <i id="loginEyeIcon" class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button"
+            onclick="openForgotPassword()"
+            data-i18n="forgotPassword"
+            class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+            Quên mật khẩu?
+          </button>
+        </div>
+
+        <p id="loginError"
+          class="hidden text-xs text-rose-600 bg-rose-50 px-3 py-3 rounded-xl">
+        </p>
+
+        <button type="submit"
+          class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-3">
+
+          <span data-i18n="loginBtn">Đăng nhập</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+      </form>
+
+      <div class="border-t border-slate-100 mt-7 pt-5 text-center">
+        <p class="text-xs text-slate-400">
+          <i class="fa-solid fa-shield-halved mr-1"></i>
+          <span data-i18n="loginFooter">
+            Cổng thông tin quản lý ký túc xá
+          </span>
+        </p>
+      </div>
+
+    </div>
+
+    <p class="text-center text-slate-400 text-xs mt-7">
+      © 2026 Dormitory Management System
+    </p>
+
   </div>
+</div>
+
 
   <!-- ================= GIAO DIỆN CHÍNH SAU KHI ĐĂNG NHẬP ================= -->
   <div id="appContainer" class="hidden">
@@ -339,8 +1570,121 @@
 
       <!-- ================= ĐIỂM DANH HÀNG NGÀY ================= -->
       <section id="attendanceSection" class="space-y-4">
+        <div id="attendanceSummaryCards"
+     class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3"
+         style="background:var(--app-primary-soft);color:var(--app-primary)">
+      <i class="fa-solid fa-users"></i>
+    </div>
+    <p id="attSummaryTotal" class="text-2xl font-bold"
+       style="color:var(--app-primary)">0</p>
+    <p data-i18n="statTotal" class="text-xs text-slate-500 mt-1">Cần điểm danh</p>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center mb-3">
+      <i class="fa-solid fa-clock"></i>
+    </div>
+    <p id="attSummaryUnmarked" class="text-2xl font-bold text-slate-600">0</p>
+    <p data-i18n="statAttUnmarked" class="text-xs text-slate-500 mt-1">Chưa điểm danh</p>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+      <i class="fa-solid fa-user-check"></i>
+    </div>
+    <p id="attSummaryPresent" class="text-2xl font-bold text-emerald-600">0</p>
+    <p data-i18n="statAttPresent" class="text-xs text-slate-500 mt-1">Có mặt</p>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-3">
+      <i class="fa-solid fa-user-xmark"></i>
+    </div>
+    <p id="attSummaryAbsent" class="text-2xl font-bold text-rose-600">0</p>
+    <p data-i18n="statAttAbsent" class="text-xs text-slate-500 mt-1">Vắng mặt</p>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center mb-3">
+      <i class="fa-solid fa-moon"></i>
+    </div>
+    <p id="attSummaryLate" class="text-2xl font-bold text-orange-600">0</p>
+    <p data-i18n="statAttLate" class="text-xs text-slate-500 mt-1">Về muộn</p>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+      <i class="fa-solid fa-calendar-days"></i>
+    </div>
+    <p id="attSummaryLeave" class="text-2xl font-bold text-blue-600">0</p>
+    <p data-i18n="statAttOnLeave" class="text-xs text-slate-500 mt-1">Nghỉ qua đêm</p>
+  </div>
+
+</div>
+<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+
+  <div class="flex items-center justify-between mb-3">
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-chart-line"
+         style="color:var(--app-primary)"></i>
+
+      <span class="font-semibold text-sm"
+            id="attProgressLabel">
+        Tiến độ điểm danh / 點名進度
+      </span>
+    </div>
+
+    <span id="attProgressText"
+          class="text-lg font-bold"
+          style="color:var(--app-primary)">
+      0%
+    </span>
+  </div>
+
+  <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+    <div id="attProgressBar"
+         class="h-full rounded-full transition-all duration-500"
+         style="width:0%;background:var(--app-primary)">
+    </div>
+  </div>
+
+</div>
+<div id="attendanceQuickPanel"
+     class="hidden rounded-2xl border p-4 shadow-sm"
+     style="background:var(--app-surface);
+            border-color:var(--app-border)">
+
+  <div class="flex items-center justify-between gap-3 mb-3">
+
+    <h3 class="font-bold flex items-center gap-2"
+        style="color:var(--app-primary)">
+
+      <i class="fa-solid fa-users"></i>
+      <span id="attendanceQuickTitle"></span>
+
+    </h3>
+
+    <button type="button"
+            onclick="closeAttendanceQuick()"
+            class="w-9 h-9 rounded-xl border hover:opacity-70">
+
+      <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+  </div>
+
+  <div id="attendanceQuickList"
+       class="max-h-80 overflow-y-auto pr-2">
+  </div>
+
+</div>
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 space-y-3">
-          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b border-slate-100">
+          <div id="attendanceToolbar"
+               class="flex flex-col gap-3 pb-3 border-b border-slate-100">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-bold uppercase tracking-wide text-slate-800 bg-slate-100 px-2.5 py-1.5 rounded-lg flex items-center gap-1.5">
                 <i class="fa-solid fa-calendar-check text-indigo-600"></i>
@@ -566,6 +1910,66 @@
             <input id="studentMgmtSearchInput" type="text" oninput="renderStudentManagementSection()" data-i18n-placeholder="studentMgmtSearchPlaceholder" placeholder="Tìm tên, mã SV, phòng, nơi thực tập..." class="w-full pl-8 pr-3 py-1.5 border border-slate-300 bg-white rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
+        <!-- STUDENT MANAGEMENT FILTERS -->
+<div id="studentMgmtFilters">
+
+  <select id="smFilterBuilding"
+          onchange="changeStudentMgmtFilter()">
+  </select>
+
+  <select id="smFilterFloor"
+          onchange="changeStudentMgmtFilter()">
+  </select>
+
+  <select id="smFilterRoom"
+          onchange="changeStudentMgmtFilter()">
+  </select>
+
+  <select id="smFilterClass"
+          onchange="changeStudentMgmtFilter()">
+  </select>
+
+  <button type="button"
+          onclick="resetStudentMgmtFilters()">
+    <i class="fa-solid fa-filter-circle-xmark"></i>
+    <span id="smResetLabel">Xóa bộ lọc</span>
+  </button>
+
+</div>
+
+<!-- STUDENT MANAGEMENT PAGINATION -->
+<div id="studentMgmtPagination">
+
+  <span id="smPageInfo"></span>
+
+  <div class="flex items-center gap-2 flex-wrap">
+
+    <select id="smPageSize"
+            onchange="changeStudentMgmtFilter()">
+      <option value="20">20</option>
+      <option value="50" selected>50</option>
+      <option value="100">100</option>
+    </select>
+
+    <button id="smPrevPage"
+            type="button"
+            onclick="changeStudentMgmtPage(-1)"
+            aria-label="Trang trước / 上一頁">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <span id="smPageNumber">1 / 1</span>
+
+    <button id="smNextPage"
+            type="button"
+            onclick="changeStudentMgmtPage(1)"
+            aria-label="Trang sau / 下一頁">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+  </div>
+
+</div>
         <div id="studentMgmtSearchingHint" class="hidden mt-1 flex items-center gap-1.5 text-xs font-medium text-indigo-600 pl-2">
           <i class="fa-solid fa-spinner fa-spin"></i>
           <span id="studentMgmtSearchingText">Đang tìm kiếm...</span>
@@ -1500,7 +2904,11 @@
 
     const translations = {
       vi: {
-        loginTitle: "Đăng Nhập Hệ Thống KTX",
+        loginTitle: "Hệ thống quản lý KTX",
+        loginWelcome: "Chào mừng trở lại!",
+        loginWelcomeDesc: "Đăng nhập để truy cập hệ thống của bạn.",
+        forgotPassword: "Quên mật khẩu?",
+        loginFooter: "Cổng thông tin quản lý ký túc xá",
         loginSubtitle: "Đăng nhập bằng tài khoản, giáo viên hoặc Mã SV (Mật khẩu đầu: 123456)",
         usernameLabel: "Tên đăng nhập / Mã SV",
         usernamePlaceholder: "VD: admin, canbo_1f, qktx01, gvcn01, B112001",
@@ -1797,7 +3205,11 @@
         notice_ASSISTANT_TEACHER: "Đang đăng nhập quyền Trợ lý KTX: hỗ trợ theo dõi cư trú, lịch trực, báo sửa chữa và kiểm tra điểm danh.",
      },
       zh: {
-        loginTitle: "宿舍管理系統登入",
+        loginTitle: "智慧宿舍管理系統",
+        loginWelcome: "歡迎回來！",
+        loginWelcomeDesc: "請登入您的帳號以使用管理系統。",
+        forgotPassword: "忘記密碼？",
+        loginFooter: "宿舍管理平台",
         loginSubtitle: "可使用帳號、老師帳號或學號登入（初始密碼皆為 123456）",
         usernameLabel: "帳號 / 學號",
         usernamePlaceholder: "例：admin, canbo_1f, qktx01, gvcn01, B112001",
@@ -2276,6 +3688,20 @@
     };
 
     function syncWorkspaceVisibility() {
+      if (activeQuickModule !== "studentManagementSection") {
+        window.closeStudentProfile?.();
+        window.closeStudentActionMenus?.();
+      }
+      const clockCalendar = document.getElementById("clockCalendarWidget");
+
+     if (clockCalendar) {
+       clockCalendar.classList.toggle("hidden", !!activeQuickModule);
+     }
+      if (activeQuickModule !== "statsSection") {
+       if (typeof window.closeStatDrilldown === "function") {
+         window.closeStatDrilldown();
+        }
+      }
       const quickHomeCard = document.getElementById("quickActionsHomeCard");
       const subBar = document.getElementById("workspaceSubBar");
       const statsEl = document.getElementById("statsSection");
@@ -2672,6 +4098,12 @@ function pushCloudState() {
       if (!currentUser || (currentUser.role !== "ADMIN" && currentUser.role !== "OFFICER")) return;
       const scope = getTargetFloorScope();
       if (!scope) return;
+      if (!isFloorAttendanceComplete(scope)) {
+  alert(currentLang === "zh"
+    ? "尚未完成本樓層點名，無法提交。"
+    : "Chưa hoàn thành điểm danh tầng, không thể gửi.");
+  return;
+}
 
       if (!submittedFloors[scope.dateStr]) {
         submittedFloors[scope.dateStr] = {};
@@ -2753,7 +4185,21 @@ function pushCloudState() {
       renderTable();
       syncWorkspaceVisibility();
     };
+  function isFloorAttendanceComplete(scope) {
+   if (!scope) return false;
 
+   const floorResidents = getAttendanceEligibleResidents()
+    .filter(r =>
+      r.building === scope.building &&
+      String(r.floor || "1F").trim().toUpperCase() ===
+      String(scope.floor).trim().toUpperCase()
+    );
+
+   return floorResidents.length > 0 &&
+    floorResidents.every(r =>
+      getAttendanceStatus(r) !== "UNMARKED"
+    );
+  }
     function updateAttendanceWindowBadge() {
       const badge = document.getElementById("attendanceWindowBadge");
       const overrideBtn = document.getElementById("btnAdminOverrideWindow");
@@ -2776,14 +4222,18 @@ function pushCloudState() {
         overrideBtn.classList.add("hidden");
       }
 
-      if (canMarkRole && scope) {
-        submitFloorBtn.classList.toggle("hidden", isLockedFloor);
-        submitFloorBtn.disabled = !effectiveOpen || isLockedFloor;
-        submitFloorBtn.classList.toggle("opacity-50", !effectiveOpen || isLockedFloor);
-        submitFloorBtn.classList.toggle("cursor-not-allowed", !effectiveOpen || isLockedFloor);
-      } else {
-        submitFloorBtn.classList.add("hidden");
-      }
+      const canSubmitFloor = Boolean(
+       canMarkRole &&
+       scope &&
+       effectiveOpen &&
+       !isLockedFloor &&
+        isFloorAttendanceComplete(scope)
+     );
+
+       submitFloorBtn.classList.toggle("hidden", !canSubmitFloor);
+       submitFloorBtn.disabled = !canSubmitFloor;
+       submitFloorBtn.style.display = canSubmitFloor ? "flex" : "none";
+       submitFloorBtn.classList.remove("opacity-50", "cursor-not-allowed");
 
       if (currentUser && currentUser.role === "ADMIN" && scope && isLockedFloor) {
         unlockFloorBtn.classList.remove("hidden");
@@ -2997,7 +4447,13 @@ function pushCloudState() {
         floorStepBar.classList.remove("hidden");
         const inBuilding = scopedAttendanceResidents.filter(r => r.building === activeBuilding);
         const activeFloor = document.getElementById("filterFloor").value;
-        const allFloors = getAllFloorsList();
+        const allFloors = [...new Set(
+         inBuilding.map(r =>
+           String(r.floor || "1F").trim().toUpperCase()
+          )
+        )].sort((a, b) =>
+         a.localeCompare(b, undefined, { numeric: true })
+        );
 
         const allFloorBtnCls = (activeFloor === "ALL" && hasSelectedFloorStep)
           ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
@@ -3261,7 +4717,607 @@ function pushCloudState() {
       persistAllState(true);
       renderTable();
     };
+    // ===== STUDENT PROFILE =====
+// ===== STUDENT PROFILE HISTORY =====
 
+function buildStudentProfileHistory(r) {
+  const isZh = currentLang === "zh";
+  const tr = (vi, zh) => isZh ? zh : vi;
+  const rid = String(r.id);
+
+  const esc = value =>
+    escapeHTML(String(value ?? "—"));
+
+  const empty = `
+    <div class="student-history-empty">
+      ${tr("Chưa có dữ liệu", "暫無紀錄")}
+    </div>
+  `;
+
+  const row = (title, detail, color = "var(--app-text)") => `
+    <div class="student-history-row">
+      <div class="student-history-date">
+        ${esc(title)}
+      </div>
+      <div style="color:${color}">
+        ${esc(detail)}
+      </div>
+    </div>
+  `;
+
+  const statusMap = {
+    PRESENT: [tr("Có mặt", "已點名"), "#059669"],
+    ABSENT: [tr("Vắng mặt", "缺席"), "#e11d48"],
+    LATE: [tr("Về muộn", "晚歸"), "#d97706"],
+    ON_LEAVE: [tr("Xin phép", "請假"), "#0284c7"],
+    UNMARKED: [tr("Chưa điểm danh", "未點名"), "#94a3b8"]
+  };
+
+  // Lich su diem danh
+
+  const attendance = Object.entries(
+    attendanceRecords || {}
+  )
+    .filter(([date, records]) => records?.[rid])
+    .sort((a, b) => b[0].localeCompare(a[0]))
+    .map(([date, records]) => {
+      const raw = records[rid];
+
+      const status = typeof raw === "string"
+        ? raw
+        : raw.status || raw.state || "";
+
+      const info = statusMap[status] ||
+        [status, "var(--app-text)"];
+
+      return row(date, info[0], info[1]);
+    });
+
+  // Lich su xin phep
+
+  const leaves = (leaveRequests || [])
+    .filter(item => String(item.residentId) === rid)
+    .sort((a, b) =>
+      String(b.startDate || "")
+        .localeCompare(String(a.startDate || ""))
+    )
+    .map(item => `
+      <div class="student-history-record">
+        <strong>
+          ${esc(item.startDate || "—")}
+          ~
+          ${esc(item.endDate || "—")}
+        </strong>
+        <div class="student-history-detail">
+          ${esc(item.reason || "—")}
+        </div>
+      </div>
+    `);
+
+  // Lich su ve muon va ra vao
+
+  const lateLogs = (entryExitLogs || [])
+    .filter(item =>
+      String(item.residentId) === rid &&
+      (
+        item.entryType === "LATE_RETURN" ||
+        item.entryType === "CURFEW_OUT"
+      )
+    )
+    .sort((a, b) =>
+      String(b.sessionDate || "")
+        .localeCompare(String(a.sessionDate || ""))
+    )
+    .map(item => `
+      <div class="student-history-record">
+
+        <strong>${esc(item.sessionDate)}</strong>
+
+        <div class="student-history-detail">
+          ${item.entryType === "CURFEW_OUT"
+            ? tr("Ra ngoài giờ giới nghiêm", "門禁外出")
+            : tr("Đăng ký về muộn", "晚歸登記")}
+        </div>
+
+        <div class="student-history-detail">
+          ${tr("Dự kiến về", "預計返回")}:
+          ${esc(item.expectedTime)}
+        </div>
+
+        <div class="student-history-detail">
+          ${tr("Thực tế về", "實際返回")}:
+          ${esc(item.returnedAt)}
+        </div>
+
+        <div class="student-history-detail">
+          ${tr("Lý do", "原因")}:
+          ${esc(item.reason)}
+        </div>
+
+        <div style="color:${item.returnedAt
+          ? "#059669"
+          : "#d97706"};margin-top:6px">
+
+          ${item.returnedAt
+            ? tr("Đã xác nhận về", "已確認返回")
+            : tr("Chưa xác nhận về", "尚未確認返回")}
+
+        </div>
+      </div>
+    `);
+
+  // Thong tin cu tru hien tai
+
+  const residenceStatus = getResidentStatus(r);
+
+  const residenceLabels = {
+    ACTIVE: tr("Đang ở nội trú", "住宿中"),
+    MOVED_OUT: tr("Đã dọn ra ngoài", "已搬出"),
+    INTERNSHIP: tr("Đi thực tập", "校外實習")
+  };
+
+  let residence = row(
+    tr("Trạng thái hiện tại", "目前住宿狀態"),
+    residenceLabels[residenceStatus] || "—"
+  );
+
+  if (residenceStatus === "MOVED_OUT") {
+    residence += row(
+      tr("Ngày chuyển ra", "搬出日期"),
+      r.moveOutDate || "—"
+    );
+
+    residence += row(
+      tr("Lý do", "原因"),
+      r.moveOutReason || "—"
+    );
+  }
+
+  if (residenceStatus === "INTERNSHIP") {
+    residence += row(
+      tr("Nơi thực tập", "實習單位"),
+      r.internshipCompany || "—"
+    );
+
+    residence += row(
+      tr("Thời gian", "實習期間"),
+      r.internshipPeriod || "—"
+    );
+  }
+
+  const tabs = [
+    ["attendance", tr("Điểm danh", "點名"), attendance.join("")],
+    ["leave", tr("Xin phép", "請假"), leaves.join("")],
+    ["late", tr("Về muộn", "晚歸"), lateLogs.join("")],
+    ["residence", tr("Cư trú", "住宿"), residence]
+  ];
+
+  return `
+    <div class="student-profile-card">
+
+      <div class="student-profile-card-title">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        ${tr("Lịch sử hoạt động", "歷史紀錄")}
+      </div>
+
+      <div class="student-history-tabs">
+        ${tabs.map(([key, label], index) => `
+          <button type="button"
+                  class="${index === 0 ? "active" : ""}"
+                  data-history-tab="${key}"
+                  onclick="switchStudentHistoryTab(this)">
+            ${label}
+          </button>
+        `).join("")}
+      </div>
+
+      ${tabs.map(([key, label, content], index) => `
+        <div data-history-panel="${key}"
+             class="student-history-panel ${index === 0 ? "" : "hidden"}">
+          ${content || empty}
+        </div>
+      `).join("")}
+
+    </div>
+  `;
+}
+
+window.switchStudentHistoryTab = function(button) {
+  const card = button.closest(".student-profile-card");
+  if (!card) return;
+
+  const key = button.dataset.historyTab;
+
+  card.querySelectorAll("[data-history-tab]")
+    .forEach(btn => {
+      btn.classList.toggle("active", btn === button);
+    });
+
+  card.querySelectorAll("[data-history-panel]")
+    .forEach(panel => {
+      panel.classList.toggle(
+        "hidden",
+        panel.dataset.historyPanel !== key
+      );
+    });
+};
+window.openStudentProfile = function(residentId) {
+  if (!currentUser) return;
+
+  if (
+    currentUser.role !== "ADMIN" &&
+    !isDormTeacherRole(currentUser.role)
+  ) return;
+
+  const r = getScopedResidents().find(
+    item => String(item.id) === String(residentId)
+  );
+
+  if (!r) return;
+
+  const isZh = currentLang === "zh";
+  const tr = (vi, zh) => isZh ? zh : vi;
+
+  const status = getResidentStatus(r);
+
+  const statusMap = {
+    ACTIVE: {
+      label: tr("Đang ở nội trú", "住宿中"),
+      color: "#059669"
+    },
+    MOVED_OUT: {
+      label: tr("Đã dọn ra ngoài", "已搬出"),
+      color: "#e11d48"
+    },
+    INTERNSHIP: {
+      label: tr("Đi thực tập", "校外實習"),
+      color: "#0284c7"
+    }
+  };
+
+  const info = statusMap[status] || statusMap.ACTIVE;
+
+  document.getElementById("studentProfileTitle")
+    .textContent = tr("Hồ sơ sinh viên", "學生資料");
+
+  document.getElementById("studentProfileCloseBtn")
+    .textContent = tr("Đóng hồ sơ", "關閉資料");
+
+  document.getElementById("studentProfileName")
+    .textContent = r.name || "—";
+
+  document.getElementById("studentProfileCode")
+    .textContent = r.studentId || "—";
+
+  document.getElementById("studentProfileAvatar")
+    .textContent = Array.from(
+      String(r.name || "?").trim()
+    )[0] || "?";
+
+  document.getElementById("studentProfileStatus")
+    .innerHTML = `
+      <span class="inline-flex items-center gap-2
+                   px-4 py-2 rounded-full text-sm font-semibold"
+            style="color:${info.color};
+                   background:${info.color}18">
+        <i class="fa-solid fa-circle text-[8px]"></i>
+        ${info.label}
+      </span>
+    `;
+
+  const field = (label, value) => `
+    <div class="student-profile-field">
+      <span class="student-profile-field-label">
+        ${escapeHTML(String(label))}
+      </span>
+      <span class="student-profile-field-value">
+        ${escapeHTML(String(value || "—"))}
+      </span>
+    </div>
+  `;
+
+  const card = (icon, title, content) => `
+    <div class="student-profile-card">
+      <div class="student-profile-card-title">
+        <i class="fa-solid ${icon}"></i>
+        ${title}
+      </div>
+      ${content}
+    </div>
+  `;
+
+  let html = "";
+
+  html += card(
+    "fa-user",
+    tr("Thông tin cá nhân", "個人資料"),
+    field(tr("Họ và tên", "姓名"), r.name) +
+    field(tr("Mã sinh viên", "學號"), r.studentId) +
+    field(tr("Lớp", "班級"), r.className)
+  );
+
+  html += card(
+    "fa-building",
+    tr("Thông tin cư trú", "住宿資料"),
+    field(tr("Tòa nhà", "宿舍棟別"), r.building) +
+    field(tr("Tầng", "樓層"), r.floor) +
+    field(tr("Phòng", "房號"), r.room) +
+    field(tr("Trạng thái", "住宿狀態"), info.label)
+  );
+
+  if (status === "MOVED_OUT") {
+    html += card(
+      "fa-right-from-bracket",
+      tr("Thông tin chuyển ra ngoài", "搬出資料"),
+      field(tr("Ngày chuyển ra", "搬出日期"), r.moveOutDate) +
+      field(tr("Lý do", "原因"), r.moveOutReason)
+    );
+  }
+
+  if (status === "INTERNSHIP") {
+    html += card(
+      "fa-briefcase",
+      tr("Thông tin thực tập", "實習資料"),
+      field(tr("Nơi thực tập", "實習單位"), r.internshipCompany) +
+      field(tr("Thời gian", "實習期間"), r.internshipPeriod)
+    );
+  }
+
+  html += card(
+    "fa-note-sticky",
+    tr("Ghi chú", "備註"),
+    field(tr("Nội dung", "內容"), r.note)
+  );
+  html += buildStudentProfileHistory(r);
+  document.getElementById("studentProfileContent")
+    .innerHTML = html;
+
+  document.getElementById("studentProfileOverlay")
+    .classList.remove("hidden");
+
+  document.getElementById("studentProfileContent")
+    .scrollTop = 0;
+};
+
+window.closeStudentProfile = function() {
+  document.getElementById("studentProfileOverlay")
+    .classList.add("hidden");
+
+  document.getElementById("studentProfileContent")
+    .innerHTML = "";
+
+  document.getElementById("studentProfileName")
+    .textContent = "";
+
+  document.getElementById("studentProfileCode")
+    .textContent = "";
+
+  document.getElementById("studentProfileStatus")
+    .innerHTML = "";
+
+  document.getElementById("studentProfileAvatar")
+    .textContent = "";
+};
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    window.closeStudentProfile();
+  }
+});
+// ===== STUDENT ACTION MENU =====
+
+window.closeStudentActionMenus = function() {
+  document.querySelectorAll(".student-action-menu")
+    .forEach(menu => menu.classList.add("hidden"));
+
+  document.querySelectorAll(".student-action-trigger")
+    .forEach(btn => btn.setAttribute("aria-expanded", "false"));
+};
+
+window.toggleStudentActionMenu = function(button) {
+  const menu = button.nextElementSibling;
+  if (!menu) return;
+
+  const wasOpen = !menu.classList.contains("hidden");
+
+  closeStudentActionMenus();
+
+  if (wasOpen) return;
+
+  menu.querySelectorAll("button").forEach(btn => {
+    if (!btn.textContent.trim() && btn.title) {
+      const label = document.createElement("span");
+      label.textContent = btn.title;
+      btn.appendChild(label);
+    }
+  });
+
+  menu.classList.remove("hidden");
+  button.setAttribute("aria-expanded", "true");
+
+  const rect = button.getBoundingClientRect();
+
+  menu.style.left = Math.max(
+    8,
+    Math.min(
+      rect.right - menu.offsetWidth,
+      window.innerWidth - menu.offsetWidth - 8
+    )
+  ) + "px";
+
+  menu.style.top = (
+    rect.bottom + menu.offsetHeight + 8 > window.innerHeight
+      ? Math.max(8, rect.top - menu.offsetHeight - 6)
+      : rect.bottom + 6
+  ) + "px";
+};
+
+document.addEventListener("click", function(e) {
+  if (e.target.closest(".student-action-trigger")) return;
+  closeStudentActionMenus();
+});
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeStudentActionMenus();
+});
+
+window.addEventListener("resize", closeStudentActionMenus);
+
+window.addEventListener(
+  "scroll",
+  closeStudentActionMenus,
+  true
+);
+// ===== STUDENT FILTERS & PAGINATION =====
+
+let studentMgmtPage = 1;
+let studentMgmtLastFilterKey = "";
+
+const studentMgmtFilterFields = [
+  ["smFilterBuilding", "building", "Tất cả tòa nhà", "所有宿舍"],
+  ["smFilterFloor", "floor", "Tất cả tầng", "所有樓層"],
+  ["smFilterRoom", "room", "Tất cả phòng", "所有房間"],
+  ["smFilterClass", "className", "Tất cả lớp", "所有班級"]
+];
+
+window.changeStudentMgmtFilter = function() {
+  studentMgmtPage = 1;
+  renderStudentManagementSection();
+};
+
+window.changeStudentMgmtPage = function(direction) {
+  studentMgmtPage = Math.max(
+    1,
+    studentMgmtPage + direction
+  );
+
+  renderStudentManagementSection();
+};
+
+window.resetStudentMgmtFilters = function() {
+  studentMgmtFilterFields.forEach(([id]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+
+  studentMgmtPage = 1;
+  renderStudentManagementSection();
+};
+
+function syncStudentMgmtFilters(scopedResidents) {
+  const isZh = currentLang === "zh";
+
+  let available = scopedResidents.filter(
+    r => getResidentStatus(r) === activeStudentMgmtTab
+  );
+
+  studentMgmtFilterFields.forEach(
+    ([id, field, vi, zh]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const oldValue = el.value;
+
+      const values = [...new Set(
+        available.map(r =>
+          String(r[field] || "").trim()
+        ).filter(Boolean)
+      )].sort((a, b) =>
+        a.localeCompare(b, undefined, {
+          numeric: true
+        })
+      );
+
+      el.replaceChildren(
+        new Option(isZh ? zh : vi, "")
+      );
+
+      values.forEach(value => {
+        el.add(new Option(value, value));
+      });
+
+      el.value = values.includes(oldValue)
+        ? oldValue
+        : "";
+
+      if (el.value) {
+        available = available.filter(
+          r => String(r[field] || "").trim() === el.value
+        );
+      }
+    }
+  );
+
+  const resetLabel = document.getElementById("smResetLabel");
+
+  if (resetLabel) {
+    resetLabel.textContent = isZh
+      ? "清除篩選"
+      : "Xóa bộ lọc";
+  }
+}
+
+function matchesStudentMgmtFilters(resident) {
+  return studentMgmtFilterFields.every(([id, field]) => {
+    const value = document.getElementById(id)?.value || "";
+
+    return !value ||
+      String(resident[field] || "").trim() === value;
+  });
+}
+
+function paginateStudentMgmtList(list) {
+  const isZh = currentLang === "zh";
+
+  const pageSize = Number(
+    document.getElementById("smPageSize")?.value || 50
+  );
+
+  const filterKey = JSON.stringify([
+    activeStudentMgmtTab,
+    document.getElementById("studentMgmtSearchInput")?.value || "",
+    pageSize,
+    ...studentMgmtFilterFields.map(([id]) =>
+      document.getElementById(id)?.value || ""
+    )
+  ]);
+
+  if (filterKey !== studentMgmtLastFilterKey) {
+    studentMgmtPage = 1;
+    studentMgmtLastFilterKey = filterKey;
+  }
+
+  const total = list.length;
+  const totalPages = Math.max(
+    1,
+    Math.ceil(total / pageSize)
+  );
+
+  studentMgmtPage = Math.min(
+    Math.max(1, studentMgmtPage),
+    totalPages
+  );
+
+  const start = (studentMgmtPage - 1) * pageSize;
+  const end = Math.min(start + pageSize, total);
+  const first = total ? start + 1 : 0;
+
+  document.getElementById("smPageInfo").textContent =
+    isZh
+      ? `顯示 ${first}–${end} / ${total} 位學生`
+      : `Hiển thị ${first}–${end} / ${total} sinh viên`;
+
+  document.getElementById("smPageNumber").textContent =
+    `${studentMgmtPage} / ${totalPages}`;
+
+  document.getElementById("smPrevPage").disabled =
+    studentMgmtPage <= 1;
+
+  document.getElementById("smNextPage").disabled =
+    studentMgmtPage >= totalPages;
+
+  return list.slice(start, end);
+}
     function renderStudentManagementSection(scopedAllResidents = getScopedResidents()) {
       const countActive = scopedAllResidents.filter(r => getResidentStatus(r) === "ACTIVE").length;
       const countMovedOut = scopedAllResidents.filter(r => getResidentStatus(r) === "MOVED_OUT").length;
@@ -3292,11 +5348,13 @@ function pushCloudState() {
           badge.className = "px-1.5 py-0.2 rounded-full text-[11px] bg-slate-100 text-slate-700";
         }
       });
+      syncStudentMgmtFilters(scopedAllResidents);
 
       const query = (document.getElementById("studentMgmtSearchInput")?.value || "").trim().toLowerCase();
       const listInTab = scopedAllResidents
   .filter(r => {
     if (getResidentStatus(r) !== activeStudentMgmtTab) return false;
+    if (!matchesStudentMgmtFilters(r)) return false;
     if (!query) return true;
     const building = String(r.building || "").toLowerCase();
     const floor = String(r.floor || "").toLowerCase();
@@ -3323,7 +5381,7 @@ function pushCloudState() {
       String(a.room || "").localeCompare(String(b.room || ""), undefined, { numeric: true })
     );
   });
-
+      const pagedStudentList = paginateStudentMgmtList(listInTab);
       const tbody = document.getElementById("studentMgmtTableBody");
       const emptyEl = document.getElementById("studentMgmtEmptyState");
       const canManage = currentUser && (currentUser.role === "ADMIN" || isDormTeacherRole(currentUser.role));
@@ -3337,7 +5395,7 @@ function pushCloudState() {
 
       emptyEl.classList.add("hidden");
 
-      tbody.innerHTML = listInTab.map(res => {
+      tbody.innerHTML = pagedStudentList.map(res => {
         const st = getResidentStatus(res);
         const safeId = String(res.id).replace(/'/g, "\\'");
 
@@ -3398,14 +5456,44 @@ function pushCloudState() {
               <div class="text-xs text-slate-500">${t("floorPrefix")} ${escapeHTML(res.floor || "1F")} · ${t("roomPrefix")} ${escapeHTML(res.room || "-")}</div>
             </td>
             <td class="py-3 px-4">
-              <div class="font-semibold text-slate-800">${escapeHTML(res.name || "-")}</div>
+              <button type="button"
+        data-resident-id="${escapeHTML(String(res.id))}"
+        onclick="openStudentProfile(this.dataset.residentId)"
+        class="student-profile-trigger"
+        title="${currentLang === "zh" ? "查看學生資料" : "Xem hồ sơ sinh viên"}">
+
+  <span class="student-list-avatar">
+    ${escapeHTML(Array.from(String(res.name || "?").trim())[0] || "?")}
+  </span>
+
+  <span class="font-semibold">
+    ${escapeHTML(res.name || "-")}
+  </span>
+
+  <i class="fa-solid fa-chevron-right student-profile-arrow"></i>
+
+</button>
               <div class="text-xs font-mono text-indigo-600">${escapeHTML(res.studentId || "-")} · ${t("classPrefix")}: ${escapeHTML(res.className || "-")}</div>
             </td>
             <td class="py-3 px-4">${statusBadgeHTML}</td>
             <td class="py-3 px-4">${detailHTML}</td>
-            ${canManage ? `<td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">${actionButtonsHTML}</td>` : ""}
-          </tr>
-        `;
+            ${canManage ? `
+             <td class="py-3 px-4 text-right">
+              <button type="button"
+                class="student-action-trigger"
+                onclick="toggleStudentActionMenu(this)"
+                aria-expanded="false"
+                aria-label="${t("colAction")}">
+               <i class="fa-solid fa-ellipsis-vertical"></i>
+              </button>
+
+              <div class="student-action-menu hidden">
+                ${actionButtonsHTML}
+              </div>
+            </td>
+         ` : ""}
+           </tr>
+         `;
       }).join("");
     }
 
@@ -4224,12 +6312,53 @@ if (classInputEl) classInputEl.value = "";
         updateAuthUI();
       }
     }
+ 
+window.toggleLoginPassword = function() {
+  const input = document.getElementById("loginPassword");
+  const icon = document.getElementById("loginEyeIcon");
+
+  if (!input || !icon) return;
+
+  const isHidden = input.type === "password";
+
+  input.type = isHidden ? "text" : "password";
+
+  icon.classList.toggle("fa-eye", !isHidden);
+  icon.classList.toggle("fa-eye-slash", isHidden);
+};
+
+window.openForgotPassword = function() {
+  const isZh = currentLang === "zh";
+
+  alert(
+    isZh
+      ? "忘記密碼？\n\n請聯絡宿舍管理員，確認身分後重設密碼。"
+      : "Quên mật khẩu?\n\nVui lòng liên hệ quản trị viên ký túc xá để xác minh danh tính và đặt lại mật khẩu."
+  );
+};
+
 
     window.setLanguage = function(lang) {
       if (lang !== "vi" && lang !== "zh") return;
+
+      window.closeStudentProfile?.();
+      window.closeStudentActionMenus?.();
+
       currentLang = lang;
       localStorage.setItem("dorm_lang_v1", lang);
       applyLanguageUI();
+      document.documentElement.lang =
+       lang === "zh" ? "zh-Hant" : "vi";
+
+      if (typeof window.syncAppThemeLanguage === "function") {
+      window.syncAppThemeLanguage();
+    }
+      if (
+       activeQuickModule === "statsSection" &&
+       activeStatFilterKey
+      ) {
+       window.openStatDrilldown(activeStatFilterKey);
+     }
       if (currentUser) renderTable();
       if (typeof window.renderRoomManagement === "function") {
         window.renderRoomManagement();
@@ -4681,16 +6810,177 @@ function refreshRoomFilterOptions(eligibleResidents) {
       }
     }
 
+    let attendanceQuickKey = null;
+    document.addEventListener("DOMContentLoaded", function() {
+  const cardIds = {
+    attSummaryTotal: "ALL",
+    attSummaryUnmarked: "UNMARKED",
+    attSummaryPresent: "PRESENT",
+    attSummaryAbsent: "ABSENT",
+    attSummaryLate: "LATE",
+    attSummaryLeave: "ON_LEAVE"
+  };
+
+  const container = document.getElementById(
+    "attendanceSummaryCards"
+  );
+
+  if (!container) return;
+
+  Array.from(container.children).forEach(card => {
+    const number = card.querySelector("p[id]");
+    if (!number || !cardIds[number.id]) return;
+
+    const key = cardIds[number.id];
+
+    card.classList.add("attendance-quick-card");
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+
+    card.addEventListener("click", function() {
+      openAttendanceQuick(key);
+    });
+
+    card.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openAttendanceQuick(key);
+      }
+    });
+  });
+});
+
+window.openAttendanceQuick = function(key) {
+  attendanceQuickKey =
+    attendanceQuickKey === key ? null : key;
+
+  renderAttendanceQuick();
+};
+
+window.closeAttendanceQuick = function() {
+  attendanceQuickKey = null;
+  renderAttendanceQuick();
+};
+
+function renderAttendanceQuick() {
+  document.querySelectorAll(".attendance-quick-card")
+  .forEach(card => {
+    const number = card.querySelector("p[id]");
+
+    const keys = {
+      attSummaryTotal: "ALL",
+      attSummaryUnmarked: "UNMARKED",
+      attSummaryPresent: "PRESENT",
+      attSummaryAbsent: "ABSENT",
+      attSummaryLate: "LATE",
+      attSummaryLeave: "ON_LEAVE"
+    };
+
+    const selected = !!number &&
+      !!attendanceQuickKey &&
+      keys[number.id] === attendanceQuickKey;
+
+    card.classList.toggle("quick-selected", selected);
+    card.setAttribute("aria-pressed", String(selected));
+  });
+  const panel = document.getElementById("attendanceQuickPanel");
+
+  if (!panel) return;
+
+  if (!currentUser ||
+      !["ADMIN", "OFFICER"].includes(currentUser.role) ||
+      activeQuickModule !== "attendanceSection") {
+    attendanceQuickKey = null;
+    panel.classList.add("hidden");
+    return;
+  }
+
+  panel.classList.toggle("hidden", !attendanceQuickKey);
+
+  if (!attendanceQuickKey) return;
+
+  const isZh = currentLang === "zh";
+
+  const labels = {
+    ALL: ["Cần điểm danh", "應點名"],
+    UNMARKED: ["Chưa điểm danh", "尚未點名"],
+    PRESENT: ["Có mặt", "出席"],
+    ABSENT: ["Vắng mặt", "缺席"],
+    LATE: ["Về muộn", "晚歸"],
+    ON_LEAVE: ["Nghỉ qua đêm", "外宿"]
+  };
+
+  const getLabel = key =>
+    (labels[key] || [key, key])[isZh ? 1 : 0];
+
+  const matched = getAttendanceEligibleResidents()
+    .filter(r =>
+      attendanceQuickKey === "ALL" ||
+      getAttendanceStatus(r) === attendanceQuickKey
+    );
+
+  document.getElementById("attendanceQuickTitle")
+    .textContent =
+      `${getLabel(attendanceQuickKey)} (${matched.length})`;
+
+  document.getElementById("attendanceQuickList")
+    .innerHTML = matched.length
+      ? matched.map((r, i) => `
+        <div class="flex items-center justify-between
+                    gap-3 py-3 border-b border-slate-200">
+
+          <div class="min-w-0">
+            <div class="font-semibold text-sm">
+              ${i + 1}. ${escapeHTML(String(r.name || ""))}
+            </div>
+
+            <div class="text-xs text-slate-500 mt-1">
+              ${escapeHTML(String(r.studentId || ""))}
+              · ${escapeHTML(String(r.building || ""))}
+              · ${escapeHTML(String(r.floor || ""))}
+              · ${escapeHTML(String(r.room || ""))}
+            </div>
+          </div>
+
+          <span class="text-xs font-semibold shrink-0"
+                style="color:var(--app-primary)">
+            ${escapeHTML(getLabel(getAttendanceStatus(r)))}
+          </span>
+
+        </div>
+      `).join("")
+      : `<div class="py-6 text-center text-slate-400">
+          ${isZh ? "沒有符合的學生" : "Không có sinh viên"}
+         </div>`;
+}
     function renderTable() {
       if (!currentUser) return;
+      if (typeof window.syncClockCalendarLanguage === "function") {
+        window.syncClockCalendarLanguage();
+      }
       refreshFloorDropdowns();
       getSelectedDate();
-      updateAttendanceWindowBadge();
-
+      
       const scopedAll = getScopedResidents();
       const eligible = getAttendanceEligibleResidents();
       renderBuildingAndFloorSteps(eligible);
+    function isFloorAttendanceComplete(scope) {
+     if (!scope) return false;
 
+     const floorResidents = getAttendanceEligibleResidents()
+       .filter(r =>
+        r.building === scope.building &&
+        (r.floor || "1F").toUpperCase() === scope.floor
+     );
+
+     return floorResidents.length > 0 &&
+      floorResidents.every(r =>
+         getAttendanceStatus(r) !== "UNMARKED"
+      );
+   }
+
+      updateAttendanceWindowBadge();
+      
       const total = eligible.length;
       const unmarkedCount = eligible.filter(r => getAttendanceStatus(r) === "UNMARKED").length;
       const presentCount = eligible.filter(r => getAttendanceStatus(r) === "PRESENT").length;
@@ -4698,7 +6988,32 @@ function refreshRoomFilterOptions(eligibleResidents) {
       const lateCount = eligible.filter(r => getAttendanceStatus(r) === "LATE").length;
       const onLeaveCount = eligible.filter(r => getAttendanceStatus(r) === "ON_LEAVE").length;
       const rate = total > 0 ? Math.round((presentCount / total) * 100) : 0;
+      const summaryValues = {
+  attSummaryTotal: total,
+  attSummaryUnmarked: unmarkedCount,
+  attSummaryPresent: presentCount,
+  attSummaryAbsent: absentCount,
+  attSummaryLate: lateCount,
+  attSummaryLeave: onLeaveCount
+};
 
+Object.entries(summaryValues).forEach(([id, value]) => {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+});
+
+const progress = total > 0
+  ? Math.round(((total - unmarkedCount) / total) * 100)
+  : 0;
+
+const progressBar = document.getElementById("attProgressBar");
+const progressText = document.getElementById("attProgressText");
+
+if (progressBar) progressBar.style.width = progress + "%";
+if (progressText) 
+  progressText.textContent = progress + "%";
+
+   renderAttendanceQuick();
       document.getElementById("statTotal").textContent = total;
       document.getElementById("statAttUnmarked").textContent = unmarkedCount;
       document.getElementById("statAttPresent").textContent = presentCount;
@@ -5929,47 +8244,105 @@ const STAT_CARD_META = {
   ON_LEAVE: { label: "Đang xin nghỉ ngoài", badge: "bg-sky-50 text-sky-700" }
 };
 
+
 window.openStatDrilldown = function(statKey) {
+  if (activeQuickModule !== "statsSection") return;
+
   activeStatFilterKey = statKey;
+
   const panel = document.getElementById("statDrilldownPanel");
   const titleEl = document.getElementById("statDrilldownTitle");
   const subEl = document.getElementById("statDrilldownSub");
   const listEl = document.getElementById("statDrilldownList");
+
   if (!panel || !listEl) return;
 
-  const meta = STAT_CARD_META[statKey] || { label: statKey, badge: "bg-slate-100 text-slate-700" };
+  const isZh = currentLang === "zh";
+
+  const labelMap = {
+    NEED_ATTENDANCE: "statTotal",
+    UNMARKED: "statAttUnmarked",
+    PRESENT: "statAttPresent",
+    ABSENT: "statAttAbsent",
+    LATE: "statAttLate",
+    ON_LEAVE: "statAttOnLeave"
+  };
+
+  const label = t(labelMap[statKey]);
+  const meta = STAT_CARD_META[statKey] || {
+    badge: "bg-slate-100 text-slate-700"
+  };
+
   const sessionKey = getSelectedAttendanceSessionKey();
   const matched = filterResidentsByStatKey(statKey);
 
-  if (titleEl) titleEl.textContent = `${meta.label} (${matched.length} sinh viên)`;
-  if (subEl) subEl.textContent = `Ngày thống kê: ${sessionKey}`;
+  if (titleEl) {
+    titleEl.textContent = isZh
+      ? `${label}（${matched.length} 位學生）`
+      : `${label} (${matched.length} sinh viên)`;
+  }
+
+  if (subEl) {
+    subEl.textContent = isZh
+      ? `統計日期：${sessionKey}`
+      : `Ngày thống kê: ${sessionKey}`;
+  }
+
+  const closeBtn = panel.querySelector("button");
+
+  if (closeBtn) {
+    closeBtn.textContent = isZh
+      ? "關閉名單 ×"
+      : "Đóng danh sách ×";
+  }
 
   if (!matched.length) {
-    listEl.innerHTML = `<div class="py-6 text-center text-slate-400">Không có sinh viên nào thuộc trạng thái này trong ngày ${escapeHTML(sessionKey)}.</div>`;
+    listEl.innerHTML = `
+      <div class="py-6 text-center text-slate-400">
+        ${isZh
+          ? `此日期 ${escapeHTML(sessionKey)} 無符合此狀態的學生。`
+          : `Không có sinh viên nào thuộc trạng thái này trong ngày ${escapeHTML(sessionKey)}.`}
+      </div>
+    `;
   } else {
     listEl.innerHTML = matched.map((r, idx) => {
       const name = r.name || r.fullName || "—";
       const sid = r.studentId || r.sid || r.id || "—";
       const cls = r.className || r.dept || "—";
-      const loc = [r.building, r.floor, r.room].filter(Boolean).join(" • ") || "—";
+      const loc = [r.building, r.floor, r.room]
+        .filter(Boolean).join(" • ") || "—";
+
       return `
         <div class="py-2.5 px-2 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50 rounded-lg">
           <div class="flex items-center gap-2.5">
-            <span class="w-6 text-slate-400 font-semibold">${idx + 1}.</span>
+            <span class="w-6 text-slate-400 font-semibold">
+              ${idx + 1}.
+            </span>
             <div>
-              <div class="font-semibold text-slate-800">${escapeHTML(name)} <span class="text-slate-400 font-normal">(${escapeHTML(sid)})</span></div>
-              <div class="text-[11px] text-slate-500">Lớp: ${escapeHTML(cls)} • Phòng: ${escapeHTML(loc)}</div>
+              <div class="font-semibold text-slate-800">
+                ${escapeHTML(name)}
+                <span class="text-slate-400 font-normal">
+                  (${escapeHTML(sid)})
+                </span>
+              </div>
+              <div class="text-[11px] text-slate-500">
+                ${isZh ? "班級" : "Lớp"}: ${escapeHTML(cls)}
+                •
+                ${isZh ? "房間" : "Phòng"}: ${escapeHTML(loc)}
+              </div>
             </div>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${meta.badge}">${escapeHTML(meta.label)}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${meta.badge}">
+            ${escapeHTML(label)}
+          </span>
         </div>
       `;
     }).join("");
   }
 
   panel.classList.remove("hidden");
-  panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 };
+
 
 window.closeStatDrilldown = function() {
   activeStatFilterKey = null;
@@ -5984,31 +8357,33 @@ function getSafeCurrentUser() {
 }
 
 function bindStatCardsClick() {
-  const statsSection = document.getElementById("statsSection");
-  if (!statsSection) return;
-  const cards = statsSection.querySelectorAll("div, button");
-  const keywordMap = [
-    { key: "NEED_ATTENDANCE", text: "Cần điểm danh" },
-    { key: "UNMARKED", text: "Chưa điểm danh" },
-    { key: "PRESENT", text: "Có mặt ngày chọn" },
-    { key: "ABSENT", text: "Vắng mặt ngày chọn" },
-    { key: "LATE", text: "Về muộn" },
-    { key: "ON_LEAVE", text: "Đang xin nghỉ ngoài" }
-  ];
+  const cardMap = {
+    statTotal: "NEED_ATTENDANCE",
+    statAttUnmarked: "UNMARKED",
+    statAttPresent: "PRESENT",
+    statAttAbsent: "ABSENT",
+    statAttLate: "LATE",
+    statAttOnLeave: "ON_LEAVE"
+  };
 
-  cards.forEach(el => {
-    if (el.dataset.statBound === "1") return;
-    const raw = (el.textContent || "").trim();
-    const matchedRule = keywordMap.find(item => raw.includes(item.text) && raw.length < 120);
-    if (matchedRule && el.childElementCount >= 1 && el.childElementCount <= 4) {
-      el.dataset.statBound = "1";
-      el.style.cursor = "pointer";
-      el.addEventListener("click", () => {
-        if (typeof window.openStatDrilldown === "function") {
-          window.openStatDrilldown(matchedRule.key);
-        }
-      });
-    }
+  Object.entries(cardMap).forEach(([id, key]) => {
+    const numberEl = document.getElementById(id);
+    const card = numberEl?.parentElement;
+
+    if (!card || card.dataset.statBound === "1") return;
+
+    card.dataset.statBound = "1";
+    card.style.cursor = "pointer";
+
+    card.classList.add(
+      "hover:shadow-md",
+      "hover:border-indigo-300",
+      "transition"
+    );
+
+    card.addEventListener("click", () => {
+      window.openStatDrilldown(key);
+    });
   });
 }
 
@@ -7036,6 +9411,25 @@ function syncQrModalLanguage() {
     const prevMonthDays = new Date(year, month, 0).getDate();
 
     let cells = [];
+    const student = currentUser?.role === "STUDENT"
+     ? residents.find(r =>
+      String(r.studentId || "").trim().toLowerCase() ===
+      String(currentUser.studentId || "").trim().toLowerCase()
+     )
+     : null;
+
+    const myLeaves = student
+     ? leaveRequests.filter(lv =>
+      String(lv.residentId) === String(student.id)
+     )
+     : [];
+
+    const myLateLogs = student
+     ? entryExitLogs.filter(log =>
+      String(log.residentId) === String(student.id) &&
+      log.entryType === "LATE_RETURN"
+    )
+    : [];
 
     // Ngày cuối tháng trước (màu nhạt)
     for (let i = firstDayIndex - 1; i >= 0; i--) {
@@ -7049,15 +9443,52 @@ function syncQrModalLanguage() {
         month === today.getMonth() &&
         year === today.getFullYear();
 
-      if (isToday) {
-        cells.push(
-          `<div class="flex items-center justify-center"><span class="w-7 h-7 rounded-lg bg-slate-900 text-white font-semibold flex items-center justify-center">${d}</span></div>`
-        );
-      } else {
-        cells.push(
-          `<div class="py-1.5 text-slate-700 hover:bg-slate-100 rounded-lg cursor-default">${d}</div>`
-        );
-      }
+      const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+const leave = myLeaves.find(lv =>
+  dateStr >= lv.startDate &&
+  dateStr <= (lv.endDate || lv.startDate)
+);
+
+const late = myLateLogs.find(log =>
+  log.sessionDate === dateStr
+);
+
+let color = "text-slate-700 hover:bg-slate-100";
+let tip = "";
+
+if (leave) {
+  const status = String(
+    leave.status || leave.approvalStatus || "PENDING"
+  ).toUpperCase();
+
+  if (status === "APPROVED" || status === "SUCCESS") {
+    color = "bg-green-100 text-green-700";
+    tip = isZh ? "外宿已核准" : "Nghỉ qua đêm đã duyệt";
+  } else if (status === "REJECTED") {
+    color = "bg-red-100 text-red-700";
+    tip = isZh ? "外宿未核准" : "Nghỉ qua đêm bị từ chối";
+  } else {
+    color = "bg-yellow-100 text-yellow-700";
+    tip = isZh ? "外宿待審核" : "Nghỉ qua đêm chờ duyệt";
+  }
+} else if (late) {
+  color = "bg-blue-100 text-blue-700";
+  tip = isZh ? "晚歸登記" : "Đăng ký về muộn";
+} else if (isToday) {
+  color = "bg-slate-900 text-white";
+}
+
+cells.push(`
+  <div class="flex items-center justify-center">
+    <span title="${tip}"
+      class="w-7 h-7 rounded-lg ${color}
+      ${isToday ? "ring-2 ring-slate-400" : ""}
+      font-semibold flex items-center justify-center">
+      ${d}
+    </span>
+  </div>
+`);
     }
 
     // Ngày đầu tháng sau cho đủ lưới 7 cột
@@ -7069,6 +9500,31 @@ function syncQrModalLanguage() {
     }
 
     daysGridEl.innerHTML = cells.join("");
+    let legend = document.getElementById("miniCalLegend");
+
+if (!legend) {
+  legend = document.createElement("div");
+  legend.id = "miniCalLegend";
+  legend.className = "mt-3 grid grid-cols-2 gap-2 text-xs";
+  daysGridEl.after(legend);
+}
+
+legend.classList.toggle("hidden", !student);
+
+legend.innerHTML = `
+  <div class="text-green-600">
+    ● ${isZh ? "外宿已核准" : "Đã duyệt"}
+  </div>
+  <div class="text-yellow-600">
+    ● ${isZh ? "待審核" : "Chờ duyệt"}
+  </div>
+  <div class="text-red-600">
+    ● ${isZh ? "未核准" : "Từ chối"}
+  </div>
+  <div class="text-blue-600">
+    ● ${isZh ? "晚歸登記" : "Về muộn"}
+  </div>
+`;
   }
 
   prevBtn?.addEventListener("click", () => {
@@ -7303,5 +9759,362 @@ window.assignStudentToRoom = function(roomId) {
   refreshRoomViews();
 };
  </script>
+<!-- BẢNG TÙY CHỈNH GIAO DIỆN -->
+<!-- NÚT TÙY CHỈNH GIAO DIỆN -->
+<button id="appThemeToggle"
+        type="button"
+        onclick="openAppThemePanel()"
+        title="Tùy chỉnh giao diện / 介面設定"
+        aria-label="Tùy chỉnh giao diện / 介面設定"
+        class="fixed bottom-6 right-6 z-[9990]
+               w-12 h-12 rounded-full shadow-xl
+               flex items-center justify-center
+               text-white hover:scale-110
+               transition-all duration-200"
+        style="background:var(--app-primary)">
+
+  <i class="fa-solid fa-palette text-xl"></i>
+
+</button>
+<div id="appThemePanel"
+     class="hidden fixed inset-0 z-[9999] bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+
+  <div class="w-full max-w-md rounded-3xl p-6 shadow-2xl"
+       style="background:var(--app-surface);color:var(--app-text)">
+
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-lg font-bold">
+        <i class="fa-solid fa-palette mr-2"
+           style="color:var(--app-primary)"></i>
+        <span id="themePanelTitle">
+          Tùy chỉnh giao diện
+        </span>
+      </h2>
+
+      <button type="button"
+              onclick="closeAppThemePanel()"
+              class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <p id="themeColorLabel" class="text-sm font-semibold mb-3">
+      Màu chủ đạo
+    </p>
+
+    <div id="appThemeColors"
+         class="grid grid-cols-4 gap-3 mb-5">
+    </div>
+
+    <div class="flex items-center justify-between mb-5">
+      <span id="themeCustomLabel" class="text-sm">
+        Màu tùy chỉnh
+      </span>
+
+      <input type="color"
+             id="appCustomColor"
+             value="#4f46e5"
+             onchange="setAppThemeColor(this.value)"
+             class="w-12 h-9 cursor-pointer rounded-lg">
+    </div>
+
+    <div class="border-t border-slate-200 pt-4">
+
+      <p id="themeModeLabel" class="text-sm font-semibold mb-3">
+        Chế độ giao diện
+      </p>
+
+      <div class="grid grid-cols-3 gap-2">
+
+        <button type="button"
+                onclick="setAppThemeMode('light')"
+                class="theme-mode-btn border rounded-xl p-3"
+                data-mode="light">
+          <i class="fa-solid fa-sun block mb-2"></i>
+          <span id="themeLightLabel">Sáng</span>
+        </button>
+
+        <button type="button"
+                onclick="setAppThemeMode('dark')"
+                class="theme-mode-btn border rounded-xl p-3"
+                data-mode="dark">
+          <i class="fa-solid fa-moon block mb-2"></i>
+          <span id="themeDarkLabel">Tối</span>
+        </button>
+
+        <button type="button"
+                onclick="setAppThemeMode('system')"
+                class="theme-mode-btn border rounded-xl p-3"
+                data-mode="system">
+          <i class="fa-solid fa-desktop block mb-2"></i>
+          <span id="themeSystemLabel">Thiết bị</span>
+        </button>
+
+      </div>
+    </div>
+
+    <button type="button"
+            onclick="resetAppTheme()"
+            class="w-full mt-5 border rounded-xl py-3 text-sm font-semibold">
+      <i class="fa-solid fa-rotate-left mr-2"></i>
+      <span id="themeResetLabel">
+        Khôi phục mặc định
+      </span>
+    </button>
+
+  </div>
+</div>
+<script>
+(function () {
+  const defaultColor = "#4f46e5";
+
+  const colors = [
+    "#4f46e5",
+    "#2563eb",
+    "#059669",
+    "#7c3aed",
+    "#db2777",
+    "#ea580c",
+    "#334155",
+    "#dc2626"
+  ];
+
+  const media = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+  );
+
+  let themeColor =
+    localStorage.getItem("appThemeColor") || defaultColor;
+
+  let themeMode =
+    localStorage.getItem("appThemeMode") || "light";
+
+  function applyAppTheme() {
+    const root = document.documentElement;
+
+    const isDark =
+      themeMode === "dark" ||
+      (themeMode === "system" && media.matches);
+
+    root.style.setProperty(
+      "--app-primary", themeColor
+    );
+
+    root.style.setProperty(
+      "--app-primary-soft",
+      themeColor + (isDark ? "30" : "15")
+    );
+
+    root.setAttribute(
+      "data-app-theme",
+      isDark ? "dark" : "light"
+    );
+
+    const picker =
+      document.getElementById("appCustomColor");
+
+    if (picker) picker.value = themeColor;
+
+    document.querySelectorAll(".theme-mode-btn")
+      .forEach(btn => {
+        btn.classList.toggle(
+          "active",
+          btn.dataset.mode === themeMode
+        );
+      });
+
+    renderThemeColors();
+  }
+
+  function renderThemeColors() {
+    const box =
+      document.getElementById("appThemeColors");
+
+    if (!box) return;
+
+    box.innerHTML = colors.map(color => `
+      <button type="button"
+              onclick="setAppThemeColor('${color}')"
+              aria-label="${color}"
+              title="${color}"
+              class="w-11 h-11 rounded-full mx-auto
+                     flex items-center justify-center
+                     text-white shadow-md
+                     hover:scale-110 transition-all"
+              style="background:${color}">
+        ${themeColor === color
+          ? '<i class="fa-solid fa-check"></i>'
+          : ''}
+      </button>
+    `).join("");
+  }
+
+  window.setAppThemeColor = function(color) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(color)) return;
+
+    themeColor = color;
+
+    localStorage.setItem(
+      "appThemeColor", themeColor
+    );
+
+    applyAppTheme();
+  };
+
+  window.setAppThemeMode = function(mode) {
+    if (!["light", "dark", "system"].includes(mode)) return;
+
+    themeMode = mode;
+
+    localStorage.setItem(
+      "appThemeMode", themeMode
+    );
+
+    applyAppTheme();
+  };
+
+  window.syncAppThemeLanguage = function() {
+  const isZh =
+    document.documentElement.lang.toLowerCase().startsWith("zh");
+
+  const labels = {
+    themePanelTitle: ["Tùy chỉnh giao diện", "介面設定"],
+    themeColorLabel: ["Màu chủ đạo", "主題顏色"],
+    themeCustomLabel: ["Màu tùy chỉnh", "自訂顏色"],
+    themeModeLabel: ["Chế độ giao diện", "顯示模式"],
+    themeLightLabel: ["Sáng", "淺色"],
+    themeDarkLabel: ["Tối", "深色"],
+    themeSystemLabel: ["Thiết bị", "跟隨系統"],
+    themeResetLabel: ["Khôi phục mặc định", "恢復預設"],
+    attProgressLabel: ["Tiến độ điểm danh", "點名進度"]
+  };
+
+  Object.entries(labels).forEach(([id, names]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = names[isZh ? 1 : 0];
+  });
+};
+  window.openAppThemePanel = function() {
+    window.syncAppThemeLanguage();
+    document.getElementById("appThemePanel")
+      ?.classList.remove("hidden");
+
+    applyAppTheme();
+  };
+
+  window.closeAppThemePanel = function() {
+    document.getElementById("appThemePanel")
+      ?.classList.add("hidden");
+  };
+
+  window.resetAppTheme = function() {
+    themeColor = defaultColor;
+    themeMode = "light";
+
+    localStorage.removeItem("appThemeColor");
+    localStorage.removeItem("appThemeMode");
+
+    applyAppTheme();
+  };
+
+  media.addEventListener("change", () => {
+    if (themeMode === "system") {
+      applyAppTheme();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      window.closeAppThemePanel();
+    }
+  });
+
+  applyAppTheme();
+})();
+</script>
+<!-- HO SO SINH VIEN -->
+<div id="studentProfileOverlay"
+     class="hidden fixed inset-0 z-[10000] bg-black/40"
+     onclick="closeStudentProfile()">
+
+  <aside id="studentProfileDrawer"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="studentProfileTitle"
+         class="absolute right-0 top-0 h-full w-full max-w-lg shadow-2xl flex flex-col"
+         style="background:var(--app-surface);
+                color:var(--app-text)"
+         onclick="event.stopPropagation()">
+
+    <!-- Tieu de -->
+    <div class="flex items-center justify-between p-5 border-b"
+         style="border-color:var(--app-border)">
+
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-id-card text-xl"
+           style="color:var(--app-primary)"></i>
+
+        <h2 id="studentProfileTitle"
+            class="text-lg font-bold">
+          Hồ sơ sinh viên
+        </h2>
+      </div>
+
+      <button type="button"
+              onclick="closeStudentProfile()"
+              aria-label="Đóng / 關閉"
+              class="w-10 h-10 rounded-xl border">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+    </div>
+
+    <!-- Thong tin dai dien -->
+    <div class="p-6 text-center border-b"
+         style="border-color:var(--app-border)">
+
+      <div id="studentProfileAvatar"
+           class="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-3xl font-bold"
+           style="background:var(--app-primary-soft);
+                  color:var(--app-primary)">
+        <i class="fa-solid fa-user"></i>
+      </div>
+
+      <h3 id="studentProfileName"
+          class="text-xl font-bold mt-4">
+      </h3>
+
+      <p id="studentProfileCode"
+         class="text-sm mt-1"
+         style="color:var(--app-muted)">
+      </p>
+
+      <div id="studentProfileStatus"
+           class="mt-3">
+      </div>
+
+    </div>
+
+    <!-- Noi dung ho so -->
+    <div id="studentProfileContent"
+         class="flex-1 min-h-0 overflow-y-auto p-5 space-y-4">
+    </div>
+
+    <!-- Chan ho so -->
+    <div class="p-4 border-t"
+         style="border-color:var(--app-border)">
+
+      <button id="studentProfileCloseBtn"
+              type="button"
+              onclick="closeStudentProfile()"
+              class="w-full py-3 rounded-xl text-white font-semibold"
+              style="background:var(--app-primary)">
+        Đóng hồ sơ
+      </button>
+
+    </div>
+
+  </aside>
+</div>
 </body>
 </html>
