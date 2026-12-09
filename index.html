@@ -2137,19 +2137,23 @@
       end: "06:00"
     };
 
-    let residents = JSON.parse(localStorage.getItem("dorm_residents_v5")) || defaultData;
+    let residents = JSON.parse(localStorage.getItem("dorm_residents_v5")) || [];
     window.residents = residents;
-    let staffAccounts = JSON.parse(localStorage.getItem("dorm_staff_accounts_v1")) || defaultStaffAccounts;
+    let staffAccounts = JSON.parse(localStorage.getItem("dorm_staff_accounts_v1")) || [];
     let studentPasswords = JSON.parse(localStorage.getItem("dorm_student_passwords_v1")) || {};
     let attendanceRecords = JSON.parse(localStorage.getItem("dorm_attendance_v4")) || {};
     let submittedFloors = JSON.parse(localStorage.getItem("dorm_submitted_floors_v1")) || {};
     let entryExitLogs = JSON.parse(localStorage.getItem("dorm_entry_exit_v1")) || [];
-    let leaveRequests = JSON.parse(localStorage.getItem("dorm_leave_requests_v1")) || defaultLeaveRequests;
-    let repairRequests = JSON.parse(localStorage.getItem("dorm_repair_requests_v1")) || defaultRepairRequests;
+    let leaveRequests = JSON.parse(localStorage.getItem("dorm_leave_requests_v1")) || [];
+    let repairRequests = JSON.parse(localStorage.getItem("dorm_repair_requests_v1")) || [];
     let curfewSettings = JSON.parse(localStorage.getItem("dorm_curfew_settings_v1")) || defaultCurfewSettings;
 
     let isApplyingRemoteData = false;
     let lastLocalMutationAt = 0;
+
+    let isFirebaseReady = false;
+    let lastSyncedState = null;
+    let pendingWrites = 0;
     let lastTrackedSessionDate = null;
     let uidCounter = 1;
 
@@ -2431,28 +2435,72 @@
       }
     }
 
-    function pushCloudState() {
-      if (isApplyingRemoteData) return;
-      const nowTs = Date.now();
-      lastLocalMutationAt = nowTs;
-      setSyncStatus("saving", "Saving...");
-      set(dbRef, {
-        residents,
-        staffAccounts,
-        studentPasswords,
-        attendanceRecords,
-        submittedFloors,
-        entryExitLogs,
-        leaveRequests,
-        repairRequests,
-        curfewSettings,
-        updatedAt: nowTs
-      }).then(() => {
-        setSyncStatus("ok", "Firebase Live");
-      }).catch(() => {
-        setSyncStatus("err", "Local Saved (Cloud Err)");
-      });
+    
+function getCurrentCloudState() {
+  return JSON.parse(JSON.stringify({
+    residents,
+    staffAccounts,
+    studentPasswords,
+    attendanceRecords,
+    submittedFloors,
+    entryExitLogs,
+    leaveRequests,
+    repairRequests,
+    curfewSettings
+  }));
+}
+
+function pushCloudState() {
+  if (isApplyingRemoteData) return;
+
+  if (!isFirebaseReady || !lastSyncedState) {
+    setSyncStatus("err", "Firebase Not Ready");
+    alert("Firebase chưa tải xong. Vui lòng tải lại trang.");
+    return;
+  }
+
+  const currentState = getCurrentCloudState();
+  const changes = {};
+
+  for (const key of Object.keys(currentState)) {
+    if (
+      JSON.stringify(currentState[key]) !==
+      JSON.stringify(lastSyncedState[key])
+    ) {
+      changes[key] = currentState[key];
     }
+  }
+
+  if (Object.keys(changes).length === 0) return;
+
+  const previousState = lastSyncedState;
+  lastSyncedState = currentState;
+  pendingWrites++;
+
+  setSyncStatus("saving", "Saving...");
+
+  update(dbRef, {
+    ...changes,
+    updatedAt: Date.now()
+  }).then(() => {
+    pendingWrites--;
+
+    if (pendingWrites === 0) {
+      setSyncStatus("ok", "Firebase Live");
+    }
+  }).catch((error) => {
+    pendingWrites--;
+    isFirebaseReady = false;
+    lastSyncedState = previousState;
+
+    console.error("Firebase save error:", error);
+
+    setSyncStatus("err", "Cloud Save Failed");
+
+    alert("Lưu Firebase thất bại. Vui lòng kiểm tra kết nối.");
+  });
+}
+
 
     function persistAllState(pushToCloud = true) {
       localStorage.setItem("dorm_residents_v5", JSON.stringify(residents));
@@ -2469,19 +2517,8 @@
       }
     }
    function persistPartialState(partialObj) {
-      if (partialObj.attendanceRecords) localStorage.setItem("dorm_attendance_v4", JSON.stringify(attendanceRecords));
-      if (partialObj.entryExitLogs) localStorage.setItem("dorm_entry_exit_v1", JSON.stringify(entryExitLogs));
-      if (isApplyingRemoteData) return;
-     const nowTs = Date.now();
-        lastLocalMutationAt = nowTs;
-       update(dbRef, { ...partialObj, updatedAt: nowTs })
-      .then(() => {
-       setSyncStatus("ok", "Firebase Live");
-      })
-      .catch(() => {
-      setSyncStatus("err", "Local Saved (Cloud Err)");
-      });
-    } 
+  persistAllState(true);
+}
     function t(key) {
       return translations[currentLang][key] || translations.vi[key] || key;
     }
@@ -5243,85 +5280,112 @@ window.deleteRepairRequest = function(id) {
       reader.readAsText(file, "UTF-8");
     };
 
-    function applyCloudSnapshot(val) {
-      if (!val || typeof val !== "object") return;
-      const remoteUpdatedAt = Number(val.updatedAt || 0);
-      if (remoteUpdatedAt > 0 && remoteUpdatedAt < lastLocalMutationAt) {
-        return;
-      }
-
-      isApplyingRemoteData = true;
-      try {
-       if (Array.isArray(val.residents) && val.residents.length > 0) {
-         residents = val.residents.filter(Boolean).map(normalizeResidentRecord);
-         window.residents = residents;
-         ensureUniqueResidentIds();
-        }
-        if (Array.isArray(val.staffAccounts) && val.staffAccounts.length > 0) {
-         staffAccounts = val.staffAccounts.filter(Boolean);
-        }
-        if (val.studentPasswords && typeof val.studentPasswords === "object" && Object.keys(val.studentPasswords).length > 0) {
-         studentPasswords = val.studentPasswords;
-        }
-        if (val.attendanceRecords && typeof val.attendanceRecords === "object" && Object.keys(val.attendanceRecords).length > 0) {
-         attendanceRecords = val.attendanceRecords;
-        }
-        if (val.submittedFloors && typeof val.submittedFloors === "object" && Object.keys(val.submittedFloors).length > 0) {
-         submittedFloors = val.submittedFloors;
-        }
-        if (Array.isArray(val.entryExitLogs) && val.entryExitLogs.length > 0) {
-         entryExitLogs = val.entryExitLogs.filter(Boolean);
-        }
-        if (Array.isArray(val.leaveRequests) && val.leaveRequests.length > 0) {
-         leaveRequests = val.leaveRequests.filter(Boolean);
-        }
-        if (Array.isArray(val.repairRequests) && val.repairRequests.length > 0) {
-         repairRequests = val.repairRequests.filter(Boolean);
-        }
-        if (val.curfewSettings && typeof val.curfewSettings === "object") {
-         curfewSettings = {
-           start: val.curfewSettings.start || curfewSettings?.start || "22:00",
-           end: val.curfewSettings.end || curfewSettings?.end || "06:00"
-         };
-        }
-      
-
-      persistAllState(false);
-
-        if (currentUser) {
-          const refreshedUser = getAllAccountsList().find(
-            a => a.username.trim().toLowerCase() === currentUser.username.trim().toLowerCase()
-          );
-          if (refreshedUser) {
-            currentUser = refreshedUser;
-            sessionStorage.setItem("dorm_session_user_v1", JSON.stringify(currentUser));
-          }
-          updateAuthUI();
-        }
-        if (!document.getElementById("accountsModal").classList.contains("hidden")) {
-          renderAccountsTable();
-        }
-      }
-      finally {
-         isApplyingRemoteData = false;
-      }
-    }
     
+function applyCloudSnapshot(val) {
+  if (!val || typeof val !== "object") return;
 
-    function initRealtimeSync() {
+  isApplyingRemoteData = true;
+
+  try {
+    residents = Array.isArray(val.residents)
+      ? val.residents.filter(Boolean).map(normalizeResidentRecord)
+      : [];
+
+    window.residents = residents;
+    ensureUniqueResidentIds();
+
+    staffAccounts = Array.isArray(val.staffAccounts)
+      ? val.staffAccounts.filter(Boolean)
+      : [];
+
+    studentPasswords = val.studentPasswords || {};
+    attendanceRecords = val.attendanceRecords || {};
+    submittedFloors = val.submittedFloors || {};
+
+    entryExitLogs = Array.isArray(val.entryExitLogs)
+      ? val.entryExitLogs.filter(Boolean)
+      : [];
+
+    leaveRequests = Array.isArray(val.leaveRequests)
+      ? val.leaveRequests.filter(Boolean)
+      : [];
+
+    repairRequests = Array.isArray(val.repairRequests)
+      ? val.repairRequests.filter(Boolean)
+      : [];
+
+    curfewSettings = {
+      start: val.curfewSettings?.start || "22:00",
+      end: val.curfewSettings?.end || "06:00"
+    };
+
+    lastSyncedState = getCurrentCloudState();
+
+    persistAllState(false);
+
+    if (currentUser) {
+      const refreshedUser = getAllAccountsList().find(
+        a => a.username.trim().toLowerCase() ===
+             currentUser.username.trim().toLowerCase()
+      );
+
+      if (refreshedUser) {
+        currentUser = refreshedUser;
+
+        sessionStorage.setItem(
+          "dorm_session_user_v1",
+          JSON.stringify(currentUser)
+        );
+      }
+
+      updateAuthUI();
+    }
+
+    if (!document.getElementById("accountsModal")
+      .classList.contains("hidden")) {
+      renderAccountsTable();
+    }
+
+  } finally {
+    isApplyingRemoteData = false;
+  }
+}
+
+  
+function initRealtimeSync() {
+  isFirebaseReady = false;
+
   setSyncStatus("saving", "Connecting...");
+
   onValue(dbRef, (snapshot) => {
     const val = snapshot.val();
-    if (val && typeof val === "object") {
-      applyCloudSnapshot(val);
-      setSyncStatus("ok", "Firebase Live");
-    } else {
+
+    if (!val || typeof val !== "object") {
+      isFirebaseReady = false;
+
+      setSyncStatus("err", "Firebase Data Empty");
+
+      console.error("Firebase database is empty.");
+      return;
+    }
+
+    applyCloudSnapshot(val);
+
+    isFirebaseReady = true;
+
+    if (pendingWrites === 0) {
       setSyncStatus("ok", "Firebase Live");
     }
-  }, () => {
-    setSyncStatus("err", "Offline / Local");
+
+  }, (error) => {
+    isFirebaseReady = false;
+
+    console.error("Firebase connection error:", error);
+
+    setSyncStatus("err", "Firebase Connection Error");
   });
 }
+
 
     lastTrackedSessionDate = getActiveAttendanceSessionDate();
     document.getElementById("attendanceDate").value = lastTrackedSessionDate;
