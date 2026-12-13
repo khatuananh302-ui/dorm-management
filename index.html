@@ -8,6 +8,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+body #studentDutyLaunch,body #inventoryLaunch,body #enrollmentAction,body #studentSelfProfileBtn,body #appThemeToggle {display:none!important}
+body #settingsActionGrid button:not([hidden]):not(.hidden) {display:flex!important;align-items:center;gap:8px}
+#settingsActionGrid button[hidden],#settingsActionGrid button.hidden {display:none!important}
+</style>
 </head>
 <style id="attendance-modern-style">
   :root {
@@ -1455,8 +1460,8 @@ body:has(#studentProfileOverlay:not(.hidden)) {
                 <i class="fa-solid fa-shield-halved"></i>
               </div>
               <div>
-                <div data-i18n="qaAdmins" class="font-semibold text-slate-900 text-sm">Quản lý & Cán bộ</div>
-                <div data-i18n="qaAdminsDesc" class="text-xs text-slate-400 mt-0.5">Phân tầng cán bộ & tài khoản</div>
+                <div data-i18n="qaAdmins" class="font-semibold text-slate-900 text-sm">Quản lý cán bộ sinh viên</div>
+                <div data-i18n="qaAdminsDesc" class="text-xs text-slate-400 mt-0.5">Phân công chức vụ và nhật ký điểm danh</div>
               </div>
             </div>
             <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-cyan-600 transition"></i>
@@ -2239,7 +2244,7 @@ body:has(#studentProfileOverlay:not(.hidden)) {
 
   <!-- Modal Xác Nhận Gửi Đi & Khóa Điểm Danh Tầng -->
   <div id="submitFloorModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-3">
         <h2 data-i18n="submitFloorModalTitle" class="text-lg font-bold text-slate-800">Xác Nhận Gửi Điểm Danh</h2>
         <button onclick="closeSubmitFloorModal()" class="text-slate-400 hover:text-slate-600">
@@ -2683,35 +2688,11 @@ body:has(#studentProfileOverlay:not(.hidden)) {
     </div>
   </div>
   <div id="teachersModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
-  <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
-    <div class="flex justify-between items-center border-b pb-3">
-      <h2 class="text-lg font-bold text-slate-800">Quản Lý Giáo Viên &amp; Danh Sách Lớp Phụ Trách</h2>
-      <button type="button" onclick="window.closeTeachersModal()" class="text-slate-400 hover:text-slate-600">
-        <i class="fa-solid fa-xmark text-lg"></i>
-      </button>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="border border-slate-200 rounded-xl p-3 space-y-2">
-        <div class="text-xs font-semibold text-slate-500 uppercase">Danh sách giáo viên</div>
-        <div id="teacherListContainer" class="divide-y divide-slate-100 max-h-80 overflow-y-auto"></div>
-      </div>
-      <div class="border border-slate-200 rounded-xl p-3 space-y-3">
-        <div class="flex items-center justify-between">
-          <div id="selectedTeacherTitle" class="text-sm font-bold text-slate-800">Chọn một giáo viên để xem lớp</div>
-        </div>
-        <div id="selectedTeacherClassesList" class="flex flex-wrap gap-2 min-h-[60px]"></div>
-        <div class="flex gap-2 pt-2 border-t border-slate-100">
-          <input id="newTeacherClassInput" type="text" placeholder="Thêm mã lớp (VD: 國專餐飲秋二乙)" class="flex-1 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
-          <button type="button" onclick="window.addClassToSelectedTeacher()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold">Thêm lớp</button>
-        </div>
-        <div class="pt-3 border-t border-slate-100 space-y-2">
-         <div class="text-[11px] font-semibold text-slate-500 uppercase">Các lớp đang có sinh viên (bấm để gán nhanh)</div>
-         <div id="availableStudentClassesList" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="bg-white rounded-2xl max-w-5xl w-full shadow-xl max-h-[92vh] overflow-y-auto">
+<div class="bg-slate-900 text-white p-6 rounded-t-2xl flex justify-between items-center"><div><div class="text-xs text-teal-300 font-semibold">STAFF MANAGEMENT</div><h2 class="text-xl font-bold">Quản lý giáo viên</h2></div><button onclick="window.closeTeachersModal()" class="p-3 rounded-xl bg-white/10" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="p-5 space-y-4"><div id="teacherRoleTabs" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="bg-slate-50 rounded-2xl p-4 border border-slate-200"><input id="teacherSearch" type="search" class="w-full rounded-xl border border-slate-200 p-3 text-sm mb-3" oninput="window.refreshTeacherPanel()" placeholder="Tìm giáo viên"><div id="teacherListContainer" class="space-y-2 max-h-96 overflow-y-auto"></div></div>
+<div class="border border-slate-200 rounded-2xl p-5 space-y-4"><div id="selectedTeacherTitle" class="text-lg font-bold text-slate-800"></div><div id="selectedTeacherClassesList" class="flex flex-wrap gap-2"></div><div id="teacherClassControls" class="space-y-4"><div class="flex gap-2"><input id="newTeacherClassInput" class="min-w-0 flex-1 border rounded-xl px-3 py-2 text-sm" type="text"><button onclick="window.addClassToSelectedTeacher()" class="bg-indigo-600 text-white rounded-xl px-4 py-2 text-sm font-semibold">Thêm lớp</button></div><div class="border-t pt-4"><div class="text-xs font-semibold text-slate-500 mb-3">Các lớp đang có sinh viên (bấm để gán nhanh)</div><div id="availableStudentClassesList" class="flex flex-wrap gap-2 max-h-48 overflow-y-auto"></div></div></div></div></div></div></div></div>
 <div id="officersModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
   <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center border-b pb-3">
@@ -2734,7 +2715,7 @@ body:has(#studentProfileOverlay:not(.hidden)) {
 </div>
 <!-- Modal Cài Đặt Hệ Thống -->
 <div id="systemSettingsModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
-  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center border-b pb-3">
       <div class="flex items-center gap-2">
         <i class="fa-solid fa-gear text-indigo-600"></i>
@@ -2745,7 +2726,7 @@ body:has(#studentProfileOverlay:not(.hidden)) {
       </button>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="settingsActionGrid">
       <button id="sysSetAddStudentBtn" type="button" onclick="closeSystemSettingsModal(); openModal();" class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition">
         <i class="fa-solid fa-user-plus text-indigo-600"></i>
         <span>Thêm Sinh Viên / 新增住宿生</span>
@@ -2941,8 +2922,8 @@ body:has(#studentProfileOverlay:not(.hidden)) {
         qaHistoryDesc: "Xem theo từng ngày & xác nhận về",
         qaRepair: "Báo sửa chữa",
         qaRepairDesc: "Sự cố phòng ở & thiết bị",
-        qaAdmins: "Quản lý & Cán bộ",
-        qaAdminsDesc: "Phân tầng cán bộ & tài khoản",
+        qaAdmins: "Quản lý cán bộ sinh viên",
+        qaAdminsDesc: "Phân công chức vụ và nhật ký điểm danh",
         qaTeachers: "Giáo viên",
         qaTeachersDesc: "GV quản lý KTX & GV chủ nhiệm",
         qaStats: "Thống kê",
@@ -3242,8 +3223,8 @@ body:has(#studentProfileOverlay:not(.hidden)) {
         qaHistoryDesc: "依每日檢視晚歸與門禁外出",
         qaRepair: "報修管理",
         qaRepairDesc: "房間與設備故障報修",
-        qaAdmins: "管理員",
-        qaAdminsDesc: "樓層幹部與帳號權限",
+        qaAdmins: "學生幹部管理",
+        qaAdminsDesc: "職務分工與點名紀錄",
         qaTeachers: "教師",
         qaTeachersDesc: "宿舍管理老師與導師",
         qaStats: "統計",
@@ -3787,6 +3768,7 @@ const baseFloorsList = [
     };
 
     window.quickNav = function(sectionId, focusSearch = false) {
+      if(classTeacherView()&&! ["studentManagementSection","leaveSection","entryExitSection","statsSection"].includes(sectionId)) return;
       activeQuickModule = sectionId;
       syncWorkspaceVisibility();
       if (typeof renderTable === "function" && currentUser) {
@@ -3827,6 +3809,26 @@ const baseFloorsList = [
     window.openSystemSettingsModal = function() {
      const isAdmin = currentUser && currentUser.role === "ADMIN";
      const isStudent = currentUser && currentUser.role === "STUDENT";
+     invButton(); dutyButton();
+     const grid = document.getElementById('settingsActionGrid');
+     const role = currentUser?.role;
+     const items = [
+       ['studentDutyLaunch', dutyManager() || (role==='STUDENT' && !!studentDuty[dutyKey()]?.scopes?.length), openStudentDuty],
+       ['inventoryLaunch', !!currentUser && (invManager() || ['OFFICER','STUDENT'].includes(role)), window.openInventory],
+       ['enrollmentAction', isFirebaseReady && ['ADMIN','STUDENT'].includes(role), role==='ADMIN'?window.openEnrollmentAdmin:window.openEnrollment],
+       ['studentSelfProfileBtn', isStudent, window.openSelfProfileEdit],
+       ['appThemeToggle', !!currentUser, window.openAppThemePanel]
+     ];
+     for(const [id,allowed,action] of items){
+       const b=document.getElementById(id); if(!b)continue;
+       grid.append(b);
+       b.className='p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left text-xs font-semibold text-slate-700';
+       b.style.background=''; b.hidden=!allowed;
+       if(id==='enrollmentAction') b.textContent=role==='ADMIN'?enT('Nhập học / Lên lớp','入學／升級'):enT('Ngày nhập học','入學日期');
+       if(id==='appThemeToggle') b.textContent=currentLang==='zh'?'介面設定':'Tùy chỉnh giao diện';
+       b.onclick=()=>{window.closeSystemSettingsModal();action?.();};
+     }
+
 
      document.getElementById("sysSetAddStudentBtn")?.classList.toggle("hidden", !isAdmin);
      document.getElementById("sysSetAccountsBtn")?.classList.toggle("hidden", !isAdmin);
@@ -4745,6 +4747,7 @@ function refreshBuildingDropdowns() {
     };
 
 function updateAuthUI() {
+ setTimeout(enTick,0);
       refreshProfileReviewButton();
 
 if (!currentUser) {
@@ -5417,7 +5420,7 @@ function refreshProfileReviewButton() {
   const btn = document.getElementById("profileReviewBtn");
   if (!btn) return;
 
-  btn.classList.toggle("hidden", !canReviewProfiles());
+  btn.classList.toggle("hidden", !canReviewProfiles() || !getReviewableProfileRequests().some(r => r.status === "PENDING"));
 
   document.getElementById("profileReviewBtnLabel")
     .textContent = currentLang === "zh"
@@ -6488,14 +6491,14 @@ window.pickSelfAvatar = async function(input) {
   finally { if(url) URL.revokeObjectURL(url); if(selfProfileOriginal === original) {btn.disabled=false;input.disabled=false;input.value="";} }
 };
 let inventoryCatalog={}, inventoryChecks={};
-let studentDuty={};
+let studentDuty={}, dutyLogs={}, dutyAssistants={};
 const dutyManager=()=>currentUser&&(currentUser.role==='ADMIN'||isDormTeacherRole(currentUser.role));
 const dutyAllowedBuilding=b=>dutyManager()&&(currentUser.role==='ADMIN'||!currentUser.assignedBuilding||currentUser.assignedBuilding==='ALL'||currentUser.assignedBuilding===b);
 const dutyKey=()=>String(currentUser?.studentId||'').trim().toUpperCase();
 const dutyMatch=(r,p)=>!!p&&Array.isArray(p.scopes)&&p.scopes.some(s=>s.building===r.building&&(s.floor==='ALL'||s.floor===r.floor));
 function dutyButton(){let b=document.getElementById('studentDutyLaunch');if(!b){b=document.createElement('button');b.id='studentDutyLaunch';b.className='fixed bottom-52 right-4 z-40 bg-emerald-700 text-white rounded-xl px-4 py-3 shadow';b.onclick=openStudentDuty;document.body.append(b)}b.hidden=!(dutyManager()||(currentUser?.role==='STUDENT'&&studentDuty[dutyKey()]?.scopes?.length));b.textContent=dutyManager()?invT('Phân quyền điểm danh','點名權限管理'):invT('Điểm danh sinh viên','學生點名')}
-function openStudentDuty(){const actor=currentUser?.username;if(!actor)return;const manager=dutyManager();if(!manager&&!(currentUser.role==='STUDENT'&&studentDuty[dutyKey()]?.scopes?.length))return;const d=document.createElement('dialog');d.className='rounded-2xl p-5 w-[94vw] max-w-3xl max-h-[85vh] overflow-auto bg-white text-slate-900';document.body.append(d);const t=invT;const el=(tag,txt,parent=d)=>{const x=document.createElement(tag);x.textContent=txt;parent.append(x);return x};const btn=(txt,fn,parent=d)=>{const x=el('button',txt,parent);x.className='border rounded-lg p-2 m-1';x.onclick=fn;return x};const close=()=>{d.close();d.remove()};d.oncancel=e=>{e.preventDefault();close()};el('h2',manager?t('Phân quyền cán bộ điểm danh','點名幹部權限'):t('Điểm danh sinh viên','學生點名')).className='font-bold text-xl text-emerald-700';btn(t('Đóng','關閉'),close);const body=el('div','');const same=()=>currentUser?.username===actor;const save=async fn=>{try{if(!same()||!isFirebaseReady)throw Error();const r=await runTransaction(dbRef,data=>{if(!same()||!data)return;return fn(data)},{applyLocally:false});if(!r.committed)throw Error();return true}catch(e){alert(t('Không thể lưu, kiểm tra quyền và kết nối.','儲存失敗，請檢查權限及連線'));return false}};
-if(manager){const input=el('input','');input.placeholder=t('Nhập mã sinh viên','輸入學號');input.className='border rounded-lg p-3 w-full';function draw(){body.replaceChildren();const key=input.value.trim().toUpperCase();const r=residents.find(r=>String(r.studentId||'').trim().toUpperCase()===key&&isResidentEligibleForAttendance(r));if(!r){el('p',t('Nhập mã sinh viên đang nội trú','請輸入住宿生學號'),body);return}el('p',`${r.name} | ${r.studentId} | ${r.building} ${r.room}`,body);const old=studentDuty[key]?.scopes||[];const choices=[];const rooms=getDormRoomsData();for(const b of [...new Set(rooms.map(r=>r.building))].filter(dutyAllowedBuilding)){el('h3',b,body).className='font-bold mt-3';for(const f of ['ALL',...new Set(rooms.filter(r=>r.building===b).map(r=>r.floor).filter(Boolean))]){const l=el('label','',body);l.className='inline-flex gap-2 p-2';const c=el('input','',l);c.type='checkbox';c.checked=old.some(s=>s.building===b&&s.floor===f);el('span',f==='ALL'?t('Tất cả tầng','全部樓層'):f,l);choices.push({b,f,c})}}btn(t('Lưu quyền (bỏ chọn để thu hồi)','儲存權限（取消勾選以撤銷）'),async()=>{const scopes=choices.filter(x=>x.c.checked).map(x=>({building:x.b,floor:x.f}));if(await save(data=>{if(!dutyManager()||!scopes.every(s=>dutyAllowedBuilding(s.building)))return;const target=Object.values(data.residents||{}).find(z=>z&&String(z.studentId||'').trim().toUpperCase()===key&&(z.status||'ACTIVE')==='ACTIVE');if(!target)return;data.studentDuty=data.studentDuty||{};const prior=data.studentDuty[key]?.scopes||[];data.studentDuty[key]={scopes:[...prior.filter(s=>!dutyAllowedBuilding(s.building)),...scopes],updatedBy:actor,updatedAt:Date.now()};return data}))close()},body)}input.oninput=draw;draw();}else{function draw(){body.replaceChildren();const key=dutyKey(),p=studentDuty[key];const date=getActiveAttendanceSessionDate();el('p',date,body);for(const r of residents.filter(r=>isResidentEligibleForAttendance(r)&&dutyMatch(r,p))){const row=el('div','',body);row.className='border-b py-2';el('p',`${r.room} | ${r.name} | ${r.studentId} | ${attendanceRecords[date]?.[String(r.id)]||'-'}`,row);for(const [status,label] of [['PRESENT',t('Có mặt','到')],['ABSENT',t('Vắng','缺席')]]){const b=btn(label,async()=>{if(!isWithinAttendanceWindow()||getActiveOvernightLeave(r,date)||isResidentLateLocked(r,date))return alert(t('Không thể điểm danh lúc này','目前無法點名'));b.disabled=true;const ok=await save(data=>{const target=Object.values(data.residents||{}).find(z=>z&&String(z.id)===String(r.id));if(!target||!isResidentEligibleForAttendance(target)||!dutyMatch(target,data.studentDuty?.[key])||!isWithinAttendanceWindow()||data.submittedFloors?.[date]?.[`${target.building}__${String(target.floor).toUpperCase()}`]||getActiveOvernightLeave(target,date)||isResidentLateLocked(target,date))return;data.attendanceRecords=data.attendanceRecords||{};data.attendanceRecords[date]=data.attendanceRecords[date]||{};data.attendanceRecords[date][String(r.id)]=status;data.studentDutyAudit=data.studentDutyAudit||{};data.studentDutyAudit[crypto.randomUUID()]={date,residentId:String(r.id),studentId:key,name:currentUser.displayName||'',status,at:Date.now()};return data});if(ok)draw();else b.disabled=false},row);b.disabled=!isWithinAttendanceWindow()||!!getActiveOvernightLeave(r,date)||isResidentLateLocked(r,date)}}}draw()}d.showModal()}
+function openStudentDuty(){const actor=currentUser?.username;if(!actor)return;const manager=dutyManager();if(!manager&&!(currentUser.role==='STUDENT'&&studentDuty[dutyKey()]?.scopes?.length))return;const d=document.createElement('dialog');d.className='rounded-2xl p-5 w-[94vw] max-w-3xl max-h-[85vh] overflow-auto bg-white text-slate-900';document.body.append(d);const t=invT;const el=(tag,txt,parent=d)=>{const x=document.createElement(tag);x.textContent=txt;parent.append(x);return x};const btn=(txt,fn,parent=d)=>{const x=el('button',txt,parent);x.className='border rounded-lg p-2 m-1';x.onclick=fn;return x};const close=()=>{d.close();d.remove()};d.oncancel=e=>{e.preventDefault();close()};el('h2',manager?t('Phân quyền cán bộ điểm danh','點名幹部權限'):t('Điểm danh sinh viên','學生點名')).className='font-bold text-xl text-emerald-700';btn(t('Đóng','關閉'),close);if(!manager){const roles=dutyAssistants[dutyKey()]?.roles||[];if(roles.length)el('p',t('Chức vụ và nhiệm vụ: ','職務與任務：')+roles.join(' · ')).className='bg-indigo-50 text-indigo-800 rounded-xl p-3 my-2'}const body=el('div','');const same=()=>currentUser?.username===actor;const save=async fn=>{try{if(!same()||!isFirebaseReady)throw Error();const r=await runTransaction(dbRef,data=>{if(!same()||!data)return;return fn(data)},{applyLocally:false});if(!r.committed)throw Error();return true}catch(e){alert(t('Không thể lưu, kiểm tra quyền và kết nối.','儲存失敗，請檢查權限及連線'));return false}};
+if(manager){const input=el('input','');input.placeholder=t('Nhập mã sinh viên','輸入學號');input.className='border rounded-lg p-3 w-full';function draw(){body.replaceChildren();const key=input.value.trim().toUpperCase();const r=residents.find(r=>String(r.studentId||'').trim().toUpperCase()===key&&isResidentEligibleForAttendance(r));if(!r){el('p',t('Nhập mã sinh viên đang nội trú','請輸入住宿生學號'),body);return}el('p',`${r.name} | ${r.studentId} | ${r.building} ${r.room}`,body);const old=studentDuty[key]?.scopes||[];const choices=[];const rooms=getDormRoomsData();for(const b of [...new Set(rooms.map(r=>r.building))].filter(dutyAllowedBuilding)){el('h3',b,body).className='font-bold mt-3';for(const f of ['ALL',...new Set(rooms.filter(r=>r.building===b).map(r=>r.floor).filter(Boolean))]){const l=el('label','',body);l.className='inline-flex gap-2 p-2';const c=el('input','',l);c.type='checkbox';c.checked=old.some(s=>s.building===b&&s.floor===f);el('span',f==='ALL'?t('Tất cả tầng','全部樓層'):f,l);choices.push({b,f,c})}}btn(t('Lưu quyền (bỏ chọn để thu hồi)','儲存權限（取消勾選以撤銷）'),async()=>{const scopes=choices.filter(x=>x.c.checked).map(x=>({building:x.b,floor:x.f}));if(await save(data=>{if(!dutyManager()||!scopes.every(s=>dutyAllowedBuilding(s.building)))return;const target=Object.values(data.residents||{}).find(z=>z&&String(z.studentId||'').trim().toUpperCase()===key&&(z.status||'ACTIVE')==='ACTIVE');if(!target)return;data.studentDuty=data.studentDuty||{};const prior=data.studentDuty[key]?.scopes||[];data.studentDuty[key]={scopes:[...prior.filter(s=>!dutyAllowedBuilding(s.building)),...scopes],updatedBy:actor,updatedAt:Date.now()};return data}))close()},body)}input.oninput=draw;draw();}else{function draw(){body.replaceChildren();const key=dutyKey(),p=studentDuty[key];const date=getActiveAttendanceSessionDate();el('p',date,body);const logId=date+'_'+key;const log=dutyLogs[logId];const clock=async(end)=>{if(await save(data=>{if(!data.studentDuty?.[key]?.scopes?.length)return;data.dutyLogs=data.dutyLogs||{};const old=data.dutyLogs[logId];if(end){if(!old||old.endedAt)return;old.endedAt=Date.now()}else{if(old||!isWithinAttendanceWindow())return;data.dutyLogs[logId]={date,studentId:key,name:currentUser.displayName||key,scopes:data.studentDuty[key].scopes,startedAt:Date.now()}}return data}))close()};el('p',log?new Date(log.startedAt).toLocaleString():'',body);if(!log)btn(t('Bắt đầu điểm danh','開始點名'),()=>clock(false),body);else if(!log.endedAt)btn(t('Kết thúc điểm danh','結束點名'),()=>clock(true),body);for(const r of residents.filter(r=>isResidentEligibleForAttendance(r)&&dutyMatch(r,p))){const row=el('div','',body);row.className='border-b py-2';el('p',`${r.room} | ${r.name} | ${r.studentId} | ${attendanceRecords[date]?.[String(r.id)]||'-'}`,row);for(const [status,label] of [['PRESENT',t('Có mặt','到')],['ABSENT',t('Vắng','缺席')]]){const b=btn(label,async()=>{if(!isWithinAttendanceWindow()||getActiveOvernightLeave(r,date)||isResidentLateLocked(r,date))return alert(t('Không thể điểm danh lúc này','目前無法點名'));b.disabled=true;const ok=await save(data=>{const target=Object.values(data.residents||{}).find(z=>z&&String(z.id)===String(r.id));if(!data.dutyLogs?.[logId]||data.dutyLogs[logId].endedAt||!target||!isResidentEligibleForAttendance(target)||!dutyMatch(target,data.studentDuty?.[key])||!isWithinAttendanceWindow()||data.submittedFloors?.[date]?.[`${target.building}__${String(target.floor).toUpperCase()}`]||getActiveOvernightLeave(target,date)||isResidentLateLocked(target,date))return;data.attendanceRecords=data.attendanceRecords||{};data.attendanceRecords[date]=data.attendanceRecords[date]||{};data.attendanceRecords[date][String(r.id)]=status;data.studentDutyAudit=data.studentDutyAudit||{};data.studentDutyAudit[crypto.randomUUID()]={date,residentId:String(r.id),studentId:key,name:currentUser.displayName||'',status,at:Date.now()};return data});if(ok)draw();else b.disabled=false},row);b.disabled=!log||!!log.endedAt||!isWithinAttendanceWindow()||!!getActiveOvernightLeave(r,date)||isResidentLateLocked(r,date)}}}draw()}d.showModal()}
 
 const invT=(a,b)=>currentLang==='zh'?b:a;
 const invManager=()=>canReviewProfiles();
@@ -6550,6 +6553,7 @@ window.openSelfProfileEdit = function() {
   }).join("");
   document.getElementById("selfProfileFields").insertAdjacentHTML("beforeend", `<button type="button" onclick="openRoomChangeRequest()" class="w-full border rounded-xl p-3 font-semibold">${tr("Yêu cầu chuyển phòng", "換房申請")}</button>`);
   renderProfileAvatar(document.getElementById("selfAvatarPreview"), r);
+  document.getElementById("selfProfileFields").insertAdjacentHTML("beforeend", `<button type="button" data-resident-id="${escapeHTML(String(r.id))}" onclick="openAbsenceDetails(this.dataset.residentId)" class="w-full border rounded-xl p-3">${invT("Lịch sử điểm danh", "點名紀錄")} · ${invT("Vắng", "缺席")}: ${absenceCount(r)}</button>`);
   const modal = document.getElementById("selfProfileModal");
   modal.classList.remove("hidden"); modal.classList.add("flex");
 };
@@ -6651,7 +6655,7 @@ window.openStudentProfile = function(residentId) {
 
   if (
     currentUser.role !== "ADMIN" &&
-    !isDormTeacherRole(currentUser.role)
+    !isDormTeacherRole(currentUser.role) && !classTeacherView()
   ) return;
 
   const r = getScopedResidents().find(
@@ -6781,6 +6785,7 @@ html += card(
   buildProfileChangeHistory(r)
 );
 
+html += `<p class="text-rose-700 font-semibold">${invT("Vắng không phép", "缺席")}: ${absenceCount(r)}</p>`;
 html += buildStudentProfileHistory(r);
   document.getElementById("studentProfileContent")
     .innerHTML = html;
@@ -7189,7 +7194,7 @@ function paginateStudentMgmtList(list) {
               <div class="text-xs font-mono text-indigo-600">${escapeHTML(res.studentId || "-")} · ${t("classPrefix")}: ${escapeHTML(res.className || "-")}</div>
             </td>
             <td class="py-3 px-4">${statusBadgeHTML}</td>
-            <td class="py-3 px-4">${detailHTML}</td>
+            <td class="py-3 px-4">${detailHTML}<button type="button" data-resident-id="${escapeHTML(String(res.id))}" onclick="openAbsenceDetails(this.dataset.residentId)" class="block text-xs text-rose-700 mt-2">${invT("Vắng không phép", "缺席")}: ${absenceCount(res)} · ${invT("Chi tiết", "詳情")}</button></td>
             ${canManage ? `
              <td class="py-3 px-4 text-right">
               <button type="button"
@@ -9433,10 +9438,11 @@ function initRealtimeSync() {
       return;
     }
 
-    studentDuty=val.studentDuty||{}; inventoryCatalog=val.inventoryCatalog||{}; inventoryChecks=val.inventoryChecks||{};
+    enrollmentData=val.enrollmentData||{}; studentDuty=val.studentDuty||{}; dutyLogs=val.dutyLogs||{}; dutyAssistants=val.dutyAssistants||{}; inventoryCatalog=val.inventoryCatalog||{}; inventoryChecks=val.inventoryChecks||{};
     applyCloudSnapshot(val);
 
     isFirebaseReady = true;
+    setTimeout(enTick,0);
 
     if (pendingWrites === 0) {
       setSyncStatus("ok", "Firebase Live");
@@ -9498,9 +9504,9 @@ window.openTeachersModal = function() {
   const teachers = (typeof staffAccounts !== "undefined" ? staffAccounts : []).filter(a =>
     ["HOMEROOM_TEACHER", "ASSISTANT_TEACHER", "DORM_TEACHER"].includes(a.role)
   );
-  selectedTeacherUsername = teachers[0]?.username || null;
-  renderTeachersModalList(teachers);
-  renderSelectedTeacherClasses(teachers);
+  teacherRoleFilter = "HOMEROOM_TEACHER";
+  document.getElementById("teacherSearch").value = "";
+  window.refreshTeacherPanel();
   const modal = document.getElementById("teachersModal");
   modal?.classList.remove("hidden");
   modal?.classList.add("flex");
@@ -9587,28 +9593,26 @@ function applyTeachersAndOfficersModalLanguage() {
   }
 }
 
+let teacherRoleFilter = "HOMEROOM_TEACHER";
+const teacherRoleNames = {HOMEROOM_TEACHER:["Giáo viên chủ nhiệm","導師","fa-chalkboard-user"],ASSISTANT_TEACHER:["Phó chủ nhiệm","副導師","fa-user-group"],DORM_TEACHER:["Giáo viên ký túc xá","宿舍老師","fa-building"]};
+window.refreshTeacherPanel = function(role) {
+ if (!currentUser || currentUser.role !== "ADMIN") return;
+ if(role) {teacherRoleFilter=role; document.getElementById("teacherSearch").value="";}
+ const teachers=staffAccounts.filter(t=>teacherRoleNames[t.role]);
+ const q=document.getElementById("teacherSearch").value.trim().toLowerCase();
+ const visible=teachers.filter(t=>t.role===teacherRoleFilter && `${t.displayName||""} ${t.username}`.toLowerCase().includes(q));
+ if(!visible.some(t=>t.username===selectedTeacherUsername)) selectedTeacherUsername=visible[0]?.username||null;
+ renderTeachersModalList(teachers); renderSelectedTeacherClasses(visible);
+};
 function renderTeachersModalList(teachers) {
-  const box = document.getElementById("teacherListContainer");
-  if (!box) return;
-  const zh = isZhLang();
-  if (!teachers.length) {
-    box.innerHTML = `<div class="py-4 text-xs text-slate-400 text-center">${zh ? "尚無教師帳號" : "Chưa có tài khoản giáo viên"}</div>`;
-    return;
-  }
-  box.innerHTML = teachers.map(t => {
-    const active = t.username === selectedTeacherUsername;
-    const clsCount = getTeacherClassList(t).length;
-    return `
-      <button type="button" onclick="window.selectTeacherForClasses('${escapeHTML(t.username)}')"
-        class="w-full text-left px-3 py-2.5 flex items-center justify-between text-xs ${active ? "bg-indigo-50 text-indigo-700 font-semibold" : "hover:bg-slate-50 text-slate-700"}">
-        <div>
-          <div>${escapeHTML(t.displayName || t.username)} <span class="text-slate-400">(${escapeHTML(t.username)})</span></div>
-          <div class="text-[11px] text-slate-500">${escapeHTML(t.role)}</div>
-        </div>
-        <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">${clsCount} ${zh ? "班" : "lớp"}</span>
-      </button>
-    `;
-  }).join("");
+ const box=document.getElementById("teacherListContainer"), zh=isZhLang();
+ const tabs=document.getElementById("teacherRoleTabs"), search=document.getElementById("teacherSearch");
+ search.placeholder=zh?"搜尋姓名或帳號":"Tìm tên hoặc tài khoản";
+ tabs.innerHTML=Object.entries(teacherRoleNames).map(([role,v])=>`<button type="button" onclick="window.refreshTeacherPanel('${role}')" class="text-left rounded-xl border p-3 ${role===teacherRoleFilter?'bg-indigo-50 border-indigo-400 text-indigo-800':'bg-white border-slate-200 text-slate-700'}"><i class="fa-solid ${v[2]} mr-2"></i><span class="font-semibold text-sm">${v[zh?1:0]}</span><div class="text-2xl font-bold mt-2">${teachers.filter(t=>t.role===role).length}</div></button>`).join("");
+ const q=search.value.trim().toLowerCase();
+ const visible=teachers.filter(t=>t.role===teacherRoleFilter && `${t.displayName||""} ${t.username}`.toLowerCase().includes(q));
+ box.innerHTML=visible.map(t=>`<button type="button" data-user="${escapeHTML(t.username)}" class="w-full text-left rounded-xl border p-3 flex items-center gap-3 ${t.username===selectedTeacherUsername?'border-indigo-400 bg-indigo-50':'border-slate-200 bg-white hover:border-indigo-300'}"><span class="w-10 h-10 shrink-0 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center"><i class="fa-solid ${teacherRoleNames[t.role][2]}"></i></span><span class="flex-1 min-w-0"><span class="block font-bold text-sm text-slate-800">${escapeHTML(t.displayName||t.username)}</span><span class="block text-xs text-slate-500">ID: ${escapeHTML(t.username)}</span></span><span class="text-xs font-semibold text-slate-600">${t.role==='DORM_TEACHER'?'':getTeacherClassList(t).length+(zh?' 班':' lớp')}</span><i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i></button>`).join("")||`<div class="p-6 text-center text-sm text-slate-400">${zh?'找不到教師':'Không tìm thấy giáo viên'}</div>`;
+ box.querySelectorAll('[data-user]').forEach(btn=>btn.onclick=()=>window.selectTeacherForClasses(btn.dataset.user));
 }
 
 function renderSelectedTeacherClasses(teachers) {
@@ -9616,6 +9620,12 @@ function renderSelectedTeacherClasses(teachers) {
   const listEl = document.getElementById("selectedTeacherClassesList");
   const teacher = teachers.find(t => t.username === selectedTeacherUsername);
   const zh = isZhLang();
+  document.getElementById("teacherClassControls").classList.toggle("hidden", !teacher || teacher.role === "DORM_TEACHER");
+  if (teacher?.role === "DORM_TEACHER") {
+    titleEl.textContent = teacher.displayName || teacher.username;
+    listEl.innerHTML = `<div class="rounded-xl bg-teal-50 text-teal-800 p-4 text-sm w-full"><i class="fa-solid fa-building mr-2"></i>${zh?'宿舍老師：無需指派班級。既有班級資料保留。':'Giáo viên ký túc xá: không cần phân công lớp. Dữ liệu lớp cũ được giữ nguyên.'}</div>`;
+    return;
+  }
   if (!teacher) {
     if (titleEl) titleEl.textContent = zh ? "請選擇一位教師查看班級" : "Chọn một giáo viên để xem lớp";
     if (listEl) listEl.innerHTML = "";
@@ -9685,7 +9695,7 @@ function renderAvailableStudentClasses(teacher) {
   if (!box) return;
   const zh = isZhLang();
   const studentClasses = getAvailableStudentClasses();
-  const allAssigned = getAllAssignedTeacherClasses();
+  const allAssigned = new Set(staffAccounts.filter(a => a.role === teacher?.role).flatMap(a => getTeacherClassList(a)));
   const unassignedClasses = studentClasses.filter(({ cls }) => !allAssigned.has(String(cls).trim()));
 
   if (!unassignedClasses.length) {
@@ -9707,7 +9717,7 @@ function renderAvailableStudentClasses(teacher) {
 window.toggleStudentClassForSelectedTeacher = function(className) {
   if (!selectedTeacherUsername) return;
   const teacher = staffAccounts.find(a => a.username === selectedTeacherUsername);
-  if (!teacher) return;
+  if (!currentUser || currentUser.role !== "ADMIN" || !teacher || teacher.role === "DORM_TEACHER") return;
   const current = getTeacherClassList(teacher);
   const next = current.includes(className)
     ? current.filter(c => c !== className)
@@ -9726,7 +9736,7 @@ window.addClassToSelectedTeacher = function() {
     : String(input?.value || "").split(",").map(s => s.trim()).filter(Boolean);
   if (!added.length || !selectedTeacherUsername) return;
   const teacher = staffAccounts.find(a => a.username === selectedTeacherUsername);
-  if (!teacher) return;
+  if (!currentUser || currentUser.role !== "ADMIN" || !teacher || teacher.role === "DORM_TEACHER") return;
   const merged = Array.from(new Set([...getTeacherClassList(teacher), ...added]));
   teacher.assignedClasses = merged;
   teacher.assignedClass = merged[0] || "";
@@ -9739,7 +9749,7 @@ window.addClassToSelectedTeacher = function() {
 window.removeClassFromSelectedTeacher = function(className) {
   if (!selectedTeacherUsername) return;
   const teacher = staffAccounts.find(a => a.username === selectedTeacherUsername);
-  if (!teacher) return;
+  if (!currentUser || currentUser.role !== "ADMIN" || !teacher || teacher.role === "DORM_TEACHER") return;
   const next = getTeacherClassList(teacher).filter(c => c !== className);
   teacher.assignedClasses = next;
   teacher.assignedClass = next[0] || "";
@@ -9756,15 +9766,20 @@ function getOfficerAccountsList() {
 }
 
 window.openOfficersModal = function() {
-  if (!currentUser || currentUser.role !== "ADMIN") return;
-  if (typeof applyTeachersAndOfficersModalLanguage === "function") applyTeachersAndOfficersModalLanguage();
-  const officers = getOfficerAccountsList();
-  selectedOfficerUsername = officers[0]?.username || null;
-  renderOfficersModalList(officers);
-  renderSelectedOfficerDetails(officers);
-  const modal = document.getElementById("officersModal");
-  modal?.classList.remove("hidden");
-  modal?.classList.add("flex");
+ if(currentUser?.role!=='ADMIN')return;
+ const t=invT,d=document.createElement('dialog');d.className='rounded-2xl p-6 w-[94vw] max-w-5xl max-h-[85vh] overflow-auto bg-white text-slate-900 shadow-xl';document.body.append(d);
+ const el=(tag,txt,parent=d)=>{const x=document.createElement(tag);x.textContent=txt;parent.append(x);return x};
+ const btn=(txt,fn,parent=d)=>{const b=el('button',txt,parent);b.className='rounded-xl border px-4 py-2 m-1 hover:bg-indigo-50';b.onclick=fn;return b};
+ const close=()=>{d.close();d.remove()};d.oncancel=e=>{e.preventDefault();close()};
+ el('h2',t('Quản lý cán bộ sinh viên','學生幹部管理')).className='text-2xl font-bold text-indigo-800';btn(t('Đóng','關閉'),close);
+ const nav=el('div','');nav.className='border-b py-3';const body=el('div','');body.className='space-y-3 py-4';
+ const find=k=>residents.find(r=>String(r.studentId||'').trim().toUpperCase()===k);
+ const card=()=>{const x=el('div','',body);x.className='rounded-xl border bg-slate-50 p-4';return x};
+ function list(){body.replaceChildren();btn(t('Phân quyền điểm danh','點名權限'),()=>{close();openStudentDuty()},body);for(const [k,v] of Object.entries(studentDuty)){if(!v?.scopes?.length)continue;const r=find(k),x=card();el('h3',`${r?.name||k} · ${k}`,x).className='font-bold';el('p',v.scopes.map(a=>a.building+' / '+a.floor).join(' · '),x);el('p',t('Cán bộ điểm danh','點名幹部'),x).className='text-indigo-700';for(const role of dutyAssistants[k]?.roles||[])el('span',role,x).className='inline-block bg-indigo-100 text-indigo-800 rounded-full px-3 py-1 m-1'}}
+ async function write(k,v){try{const result=await runTransaction(dbRef,data=>{if(!data||currentUser?.role!=='ADMIN'||!data.studentDuty?.[k]?.scopes?.length)return;data.dutyAssistants=data.dutyAssistants||{};data.dutyAssistants[k]=v;return data},{applyLocally:false});if(!result.committed)throw Error();dutyAssistants[k]=v;assist();alert(t('Đã lưu phân công thành công','分工已儲存'))}catch(e){alert(t('Không thể lưu','儲存失敗'))}}
+ function assist(){body.replaceChildren();for(const [k,v] of Object.entries(studentDuty)){if(!v?.scopes?.length)continue;const x=card();el('h3',`${find(k)?.name||k} · ${k}`,x).className='font-bold';const input=el('input','',x);input.className='border rounded-lg p-2 w-full';input.placeholder=t('Chức vụ, mảng phụ trách (mỗi mục cách bằng dấu phẩy)','職務與負責項目（逗號分隔）');input.value=(dutyAssistants[k]?.roles||[]).join(', ');el('p',input.value?t('Đã phân công: ','已分工：')+input.value:t('Chưa phân công trợ lý','尚未分配助理'),x).className='text-sm text-indigo-700 my-2';btn(t('Lưu','儲存'),()=>write(k,{roles:input.value.split(',').map(a=>a.trim()).filter(Boolean)}),x);btn(t('Thu hồi chức vụ','撤銷職務'),()=>{if(confirm(t('Thu hồi tất cả chức vụ trợ lý?','撤銷所有助理職務？')))write(k,{roles:[]})},x)}}
+ function logs(){body.replaceChildren();const f=el('input','',body);f.type='date';const q=el('input','',body);q.placeholder=t('Tên hoặc mã sinh viên','姓名或學號');q.className='border rounded p-2';const out=el('div','',body);function draw(){out.replaceChildren();for(const v of Object.values(dutyLogs).sort((a,b)=>b.startedAt-a.startedAt)){if(f.value&&v.date!==f.value)continue;if(!(`${v.name} ${v.studentId}`).toLowerCase().includes(q.value.toLowerCase()))continue;const x=el('div','',out);x.className='border rounded-xl p-4 my-2';el('h3',`${v.date} · ${v.name} · ${v.studentId}`,x).className='font-bold';el('p',(v.scopes||[]).map(a=>a.building+' / '+a.floor).join(' · '),x);el('p',t('Bắt đầu: ','開始：')+new Date(v.startedAt).toLocaleString(),x);el('p',t('Kết thúc: ','結束：')+(v.endedAt?new Date(v.endedAt).toLocaleString():t('Chưa kết thúc','尚未結束')),x);if(v.endedAt)el('p',t('Thời lượng: ','耗時：')+Math.round((v.endedAt-v.startedAt)/1000)+' s',x)}if(!out.children.length)el('p',t('Chưa có nhật ký','尚無紀錄'),out)}f.onchange=q.oninput=draw;draw()}
+ btn(t('Cán bộ sinh viên','學生幹部'),list,nav);btn(t('Phân công trợ lý','助理分工'),assist,nav);btn(t('Nhật ký làm việc','工作紀錄'),logs,nav);list();d.showModal();
 };
 
 window.closeOfficersModal = function() {
@@ -10144,6 +10159,13 @@ function isCurrentStudentRole() {
   return r === "STUDENT" || r === "RESIDENT" || r.includes("STUDENT");
 }
 
+
+function classTeacherView(){return !!currentUser&&(isHomeroomTeacherRole(currentUser.role)||currentUser.role==='ASSISTANT_TEACHER');}
+function absenceDays(r){return Object.entries(attendanceRecords||{}).filter(([d,v])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&v?.[String(r.id)]).map(([d,v])=>{const a=v[String(r.id)];return [d,typeof a==='string'?a:a.status||a.state]}).sort((a,b)=>b[0].localeCompare(a[0]));}
+function absenceCount(r){return absenceDays(r).filter(x=>x[1]==='ABSENT').length;}
+window.openAbsenceDetails=function(id){const r=getScopedResidents().find(x=>String(x.id)===String(id));if(!currentUser||!r)return;const d=document.createElement('dialog');d.className='rounded-2xl p-5 w-[94vw] max-w-xl max-h-[85vh] overflow-auto';const add=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;d.append(e);return e};add('h2',r.name+' — '+r.studentId).className='font-bold text-xl';const rows=absenceDays(r);add('p',invT('Vắng không phép: ','缺席：')+absenceCount(r)+' | '+invT('Có mặt: ','出席：')+rows.filter(x=>x[1]==='PRESENT').length+' | '+invT('Có phép: ','請假：')+rows.filter(x=>x[1]==='ON_LEAVE').length);for(const [date,status] of rows)add('p',date+' — '+getAttendanceLabel(status)).className='border-b py-2';if(!rows.length)add('p',invT('Chưa có dữ liệu','暫無紀錄'));const b=add('button',invT('Đóng','關閉'));b.className='border rounded-xl p-2 mt-3';b.onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();};
+function syncTeacherAbsence(){const root=document.getElementById('quickActionsHomeCard');if(!root)return;let panel=document.getElementById('teacherAbsencePanel');if(!panel){panel=document.createElement('section');panel.id='teacherAbsencePanel';panel.className='rounded-2xl border border-amber-200 bg-white p-4 mb-4';root.before(panel);}panel.hidden=!classTeacherView()||root.classList.contains('hidden');if(!classTeacherView()){panel.replaceChildren();return;}const list=getScopedResidents().filter(isResidentEligibleForAttendance);const dates=Object.keys(submittedFloors||{}).filter(d=>list.some(r=>getFloorLockInfo(d,r.building,r.floor))).sort().reverse();const date=dates[0];const absent=date?list.filter(r=>getFloorLockInfo(date,r.building,r.floor)&&absenceDays(r).some(x=>x[0]===date&&x[1]==='ABSENT')):[];panel.replaceChildren();const h=document.createElement('h2');h.className='font-bold text-amber-800';h.textContent=invT('Thông báo vắng mặt','缺席通知')+' — '+(date||invT('Chưa có phiên đã khóa','尚無已鎖定點名'));panel.append(h);const p=document.createElement('p');p.textContent=invT('Vắng không phép: ','缺席：')+absent.length;panel.append(p);for(const r of absent){const b=document.createElement('button');b.className='block text-left text-rose-700 py-1';b.textContent=r.name+' | '+r.studentId+' | '+r.room;b.onclick=()=>window.openAbsenceDetails(r.id);panel.append(b);}}
+
 function applyStudentQuickActionsFilter() {
   const isStudent = isCurrentStudentRole();
   const quickActionRoot = document.querySelector("#appContainer main") || document.body;
@@ -10313,6 +10335,8 @@ function runUiSyncHooks() {
   bindStatCardsClick();
   applyStudentQuickActionsFilter();
   syncStudentActionToolbar();
+  if(classTeacherView()) document.querySelectorAll('#quickActionsHomeCard button').forEach(b=>{b.classList.toggle('hidden',!['studentManagementSection','leaveSection','entryExitSection','statsSection'].some(k=>(b.getAttribute('onclick')||'').includes("'"+k+"'")));});
+  syncTeacherAbsence();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -11353,6 +11377,26 @@ function roomForm(title, fields, submitLabel) {
     d.showModal();
   });
 }
+var enrollmentData={}, enrollmentBusy=false, enrollmentPrompted='', enrollmentLastRun='';
+function enT(vi,zh){return currentLang==='zh'?zh:vi;}
+function enToday(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());}
+function enValid(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&s>='1900-01-01'&&s<=enToday()&&!isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;}
+function enPlan(r,e,today=enToday()){
+ const cls=String(r.className||''), m=cls.match(/([一二三四])([甲乙丙丁戊己庚辛壬癸])$/), special=cls.startsWith('國專');
+ if(!m||(!special&&!cls.includes('南向'))||!e||!enValid(e.date))return null;
+ const [y,mo,d]=e.date.split('-').map(Number), anniversary=n=>`${y+n}-${String(mo).padStart(2,'0')}-${String(Math.min(d,new Date(Date.UTC(y+n,mo,0)).getUTCDate())).padStart(2,'0')}`;
+ let elapsed=0;while(elapsed<6&&anniversary(elapsed+1)<=today)elapsed++;
+ const grade=Math.min(4,Math.max(1,1+elapsed-(special?1:0))), old='一二三四'.indexOf(m[1])+1, finished=elapsed>=(special?5:4);
+ return {old,grade,finished,next:finished?'':anniversary(Math.max(elapsed+1,special?2:1)),target:cls.slice(0,-2)+'一二三四'[grade-1]+m[2]};
+}
+async function enWrite(fn){if(enrollmentBusy||!currentUser||!isFirebaseReady)return false;enrollmentBusy=true;const actor=currentUser.username;try{const result=await runTransaction(dbRef,data=>{if(!data||!Array.isArray(data.residents)||currentUser?.username!==actor)return;data.enrollmentData=data.enrollmentData||{};return fn(data)?data:undefined;},{applyLocally:false});if(!result.committed)alert(enT('Không lưu: dữ liệu đã thay đổi hoặc không đủ quyền.','未儲存：資料已變更或權限不足。'));return result.committed;}catch(e){console.error(e);alert(enT('Lỗi lưu Firebase','Firebase 儲存失敗'));return false;}finally{enrollmentBusy=false;}}
+function enAudit(e,kind,details){e.history=e.history||{};e.history[crypto.randomUUID()]={kind,...details,at:Date.now(),by:currentUser.username};}
+window.openEnrollment=async function(){const r=getSelfProfileResident();if(!r)return;const id=String(r.id),e=enrollmentData[id]||{},p=enPlan(r,e);if(e.pending)return alert(enT('Đang chờ Admin duyệt: ','等待管理員審核：')+e.pending.date);const f=await roomForm(enT('Ngày nhập học','入學日期')+(e.date?' · '+e.date+(p?.next?' → '+p.next:''):''),[{key:'date',label:e.date?enT('Ngày mới (cần duyệt)','新日期（須審核）'):enT('Ngày nhập học (sẽ khóa sau khi lưu)','入學日期（儲存後鎖定）'),type:'date',value:e.date||''},...(e.date?[{key:'reason',label:enT('Lý do thay đổi','修改原因')}]:[])],enT('Xác nhận','確認'));if(!f)return;if(!enValid(f.date)||f.date===e.date||e.date&&!f.reason?.trim())return alert(enT('Ngày hoặc lý do không hợp lệ','日期或原因無效'));if(!confirm(enT('Xác nhận thông tin?','確認資料？')))return;await enWrite(data=>{if(currentUser.role!=='STUDENT'||!data.residents.some(z=>z&&String(z.id)===id&&String(z.studentId)===String(currentUser.studentId)))return false;const x=data.enrollmentData[id]||{};if((x.date||'')!==(e.date||'')||x.pending)return false;if(x.date)x.pending={date:f.date,reason:f.reason.trim(),at:Date.now()};else{x.date=f.date;enAudit(x,'initial',{date:f.date});}data.enrollmentData[id]=x;return true;});};
+async function enPromote(){if(currentUser?.role!=='ADMIN'||enrollmentBusy||!isFirebaseReady)return;const today=enToday();if(!residents.some(r=>{const e=enrollmentData[String(r.id)],p=enPlan(r,e);return p&&!e.paused&&!e.pending&&p.grade>p.old&&!p.finished;}))return;await enWrite(data=>{if(currentUser.role!=='ADMIN')return false;let changed=false;for(const r of data.residents.filter(Boolean)){const e=data.enrollmentData[String(r.id)],p=enPlan(r,e,today);if(!p||e.paused||e.pending||p.finished||p.grade<=p.old)continue;enAudit(e,'promotion',{before:r.className,after:p.target});r.className=p.target;changed=true;}return changed;});}
+window.openEnrollmentAdmin=function(){if(currentUser?.role!=='ADMIN')return;const d=document.createElement('dialog');d.className='rounded-xl p-5 w-[95vw] max-w-4xl max-h-[85vh] overflow-auto';document.body.append(d);const add=(tag,txt,parent=d)=>{const x=document.createElement(tag);x.textContent=txt;parent.append(x);return x;};const btn=(txt,fn,parent=d)=>{const b=add('button',txt,parent);b.className='border rounded p-2 m-1';b.onclick=fn;return b;};const close=()=>{d.close();d.remove();};d.oncancel=close;add('h2',enT('Quản lý nhập học và lên lớp','入學及升級管理')).className='font-bold text-xl';btn(enT('Đóng','關閉'),close);btn(enT('Kiểm tra lên lớp ngay','立即檢查升級'),async()=>{await enPromote();close();});const list=residents.map(r=>({r,e:enrollmentData[String(r.id)]||{}}));add('p',enT('Chưa khai báo / Chờ duyệt / Sắp lên lớp (30 ngày): ','未填寫／待審核／30日內升級：')+[list.filter(x=>!x.e.date).length,list.filter(x=>x.e.pending).length,list.filter(x=>{const p=enPlan(x.r,x.e);return p?.next&&!x.e.paused&&Date.parse(p.next)-Date.parse(enToday())<=30*86400000;}).length].join(' / '));const search=add('input','');search.placeholder=enT('Tìm tên, mã, lớp','搜尋姓名、學號、班級');search.className='border p-2 w-full';const body=add('div','');function draw(){body.replaceChildren();for(const {r,e} of list.filter(({r})=>`${r.name} ${r.studentId} ${r.className}`.toLowerCase().includes(search.value.toLowerCase()))){const id=String(r.id),p=enPlan(r,e),row=add('div','',body);row.className='border-b py-2';add('p',`${r.name} | ${r.studentId} | ${r.className} | ${e.date||'-'} | ${p?.finished?enT('Chờ tốt nghiệp','待畢業確認'):p?.next||'-'} ${e.paused?'⏸':''}`,row);const act=async fn=>{if(await enWrite(data=>{if(currentUser.role!=='ADMIN'||!data.residents.some(z=>z&&String(z.id)===id))return false;const x=data.enrollmentData[id]||{};if(JSON.stringify(x)!==JSON.stringify(e))return false;data.enrollmentData[id]=x;return fn(x,data);}))close();};if(e.pending){add('p',`${e.pending.date} — ${e.pending.reason}`,row);btn(enT('Duyệt','核准'),()=>act(x=>{enAudit(x,'approved',{before:x.date,after:x.pending.date,reason:x.pending.reason});x.date=x.pending.date;delete x.pending;return true;}),row);btn(enT('Từ chối','拒絕'),()=>act(x=>{enAudit(x,'rejected',{requested:x.pending.date});delete x.pending;return true;}),row);}btn(e.paused?enT('Tiếp tục','恢復'):enT('Tạm dừng','暫停'),()=>act(x=>{x.paused=!x.paused;enAudit(x,'pause',{paused:x.paused});return true;}),row);btn(enT('Sửa ngày','修改日期'),async()=>{const f=await roomForm(enT('Sửa ngày nhập học','修改入學日期'),[{key:'date',label:enT('Ngày','日期'),type:'date',value:e.date||''},{key:'reason',label:enT('Lý do','原因')}],enT('Lưu','儲存'));if(f&&enValid(f.date)&&f.reason.trim())await act(x=>{enAudit(x,'admin-date',{before:x.date||'',after:f.date,reason:f.reason});x.date=f.date;delete x.pending;return true;});},row);btn(enT('Lịch sử','歷史'),()=>{for(const h of Object.values(e.history||{}))add('p',`${new Date(h.at).toLocaleString()} | ${h.kind} | ${h.before||''} → ${h.after||h.date||''} | ${h.by}`,row);},row);}}search.oninput=draw;draw();d.showModal();};
+setInterval(enTick,60000);
+function enTick(){const role=currentUser?.role,b=document.getElementById('enrollmentAction');if(!b)return;b.hidden=!isFirebaseReady||!['ADMIN','STUDENT'].includes(role);b.textContent=role==='ADMIN'?enT('Nhập học / Lên lớp','入學／升級'):enT('Ngày nhập học','入學日期');b.onclick=()=>{window.closeSystemSettingsModal();(role==='ADMIN'?window.openEnrollmentAdmin:window.openEnrollment)();};if(!currentUser){enrollmentPrompted='';enrollmentLastRun='';return;}if(!isFirebaseReady)return;if(role==='STUDENT'){const r=getSelfProfileResident();if(r&&!enrollmentData[String(r.id)]?.date&&enrollmentPrompted!==currentUser.username){enrollmentPrompted=currentUser.username;window.openEnrollment();}}if(role==='ADMIN'&&enrollmentLastRun!==enToday()){enrollmentLastRun=enToday();enPromote();}}
+
 function roomFloorOptions(){return [...new Set(getDormRoomsData().map(r=>r.floor).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));}
 window.editBuildingCapacity = async function() {
   if (!currentUser || currentUser.role !== "ADMIN" || !isFirebaseReady || !lastSyncedState) return;
@@ -12608,5 +12652,6 @@ data.updatedAt = changedAt;
 
   </div>
 </div>
+<button id="enrollmentAction" hidden class="fixed bottom-36 right-6 z-[9980] bg-indigo-700 text-white rounded-xl p-3 shadow-lg"></button>
 </body>
 </html>
