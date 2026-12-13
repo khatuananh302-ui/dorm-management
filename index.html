@@ -5938,7 +5938,6 @@ window.approveSelectedProfileRequests = async function() {
           return;
         }
 
-        if(request.kind==="ROOM_CHANGE"&&!invReady(data,request)){failure=tr("Cần hoàn tất kiểm tra hai phòng trước khi duyệt.","請先完成兩房設備檢查。");return;}
         const student = studentList.find(r =>
           String(r.id) === String(request.residentId)
         );
@@ -6340,7 +6339,6 @@ window.reviewProfileRequest = async function(id, approved) {
         return;
       }
 
-      if (approved && request.kind==="ROOM_CHANGE"&&!invReady(data,request)){failure=tr("Cần hoàn tất kiểm tra hai phòng trước khi duyệt.","請先完成兩房設備檢查。");return;}
       if (approved) {
         const allowed = [
           "name", "className",
