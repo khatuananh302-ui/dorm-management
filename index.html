@@ -2826,7 +2826,7 @@ body:has(#studentProfileOverlay:not(.hidden)) {
 </div>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, set, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, set, update, onValue, runTransaction, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
     function escapeHTML(value) {
       if (value === null || value === undefined) return "";
       return String(value)
@@ -3904,59 +3904,86 @@ function getCurrentCloudState() {
   }));
 }
 
+// Conflict-safe three-way merge; preserve the existing Firebase schema.
+const syncCollections = {residents:'id',staffAccounts:'username',entryExitLogs:'id',leaveRequests:'id',repairRequests:'id',dormRooms:'id'};
+let syncQueue = Promise.resolve(), syncBlocked = false, syncReadVersion = 0;
+function syncList(v) {
+  if(v == null) return [];
+  if(Array.isArray(v)) return v.filter(x=>x!=null);
+  if(typeof v==='object' && Object.keys(v).every(k=>/^\d+$/.test(k))) return Object.values(v).filter(x=>x!=null);
+  throw Error('Invalid collection');
+}
+function syncCanonical(v) {
+  if(v==null) return null;
+  if(Array.isArray(v)) return v.length?v.map(syncCanonical):null;
+  if(typeof v==='object') {const o={}; for(const k of Object.keys(v).sort()) {const x=syncCanonical(v[k]);if(x!==null)o[k]=x;}return Object.keys(o).length?o:null;}
+  return v;
+}
+function syncEqual(a,b){return JSON.stringify(syncCanonical(a))===JSON.stringify(syncCanonical(b));}
+function syncObject(v){return v!==null&&typeof v==='object'&&!Array.isArray(v);}
+function syncMerge(base,next,remote,path='') {
+  if(syncEqual(base,next)) return remote;
+  if(syncEqual(next,remote)) return remote;
+  if(syncEqual(base,remote)) return next;
+  if((syncObject(base)||base==null)&&(syncObject(next)||next==null)&&(syncObject(remote)||remote==null)&&next!=null&&remote!=null) {
+    const out={...remote};for(const k of new Set([...Object.keys(base||{}),...Object.keys(next||{})])) {
+      const v=syncMerge(base?.[k],next?.[k],remote?.[k],path+'/'+k);if(v==null)delete out[k];else out[k]=v;
+    }return out;
+  }
+  throw Error('Concurrent edit: '+path);
+}
+function syncMergeList(base,next,remote,key,path) {
+  const index=v=>{const m=new Map();for(const r of syncList(v)){const id=String(r?.[key]??'');if(!id||m.has(id))throw Error('Invalid record identity: '+path);m.set(id,r);}return m;};
+  const a=index(base),b=index(next),c=index(remote);
+  for(const id of new Set([...a.keys(),...b.keys()])) {
+    const old=a.get(id),n=b.get(id),r=c.get(id);
+    if(syncEqual(old,n))continue;
+    // Never resurrect a record removed by another device or overwrite a concurrent creation.
+    if(old!=null&&r==null&&n!=null)throw Error('Record removed: '+path);
+    if(old==null&&r!=null&&!syncEqual(n,r))throw Error('Duplicate record: '+path);
+    const v=syncMerge(old,n,r,path+'/'+id);if(v==null)c.delete(id);else c.set(id,v);
+  }return [...c.values()];
+}
 function pushCloudState() {
-  if (isApplyingRemoteData) return;
-
-  if (!isFirebaseReady || !lastSyncedState) {
-    setSyncStatus("err", "Firebase Not Ready");
-    alert("Firebase chưa tải xong. Vui lòng tải lại trang.");
-    return;
-  }
-
-  const currentState = getCurrentCloudState();
-  const changes = {};
-
-  for (const key of Object.keys(currentState)) {
-    if (
-      JSON.stringify(currentState[key]) !==
-      JSON.stringify(lastSyncedState[key])
-    ) {
-      changes[key] = currentState[key];
-    }
-  }
-
-  if (Object.keys(changes).length === 0) return;
-
-  const previousState = lastSyncedState;
-  lastSyncedState = currentState;
-  pendingWrites++;
-
-  setSyncStatus("saving", "Saving...");
-
-  update(dbRef, {
-    ...changes,
-    updatedAt: Date.now()
-  }).then(() => {
+  if(isApplyingRemoteData)return;
+  if(!currentUser||!isFirebaseReady||!lastSyncedState||syncBlocked){setSyncStatus('err','Firebase Not Ready');return;}
+  const base=lastSyncedState,next=getCurrentCloudState();
+  const keys=Object.keys(next).filter(k=>!syncEqual(base[k],next[k]));
+  if(!keys.length)return;
+  lastSyncedState=next;pendingWrites++;setSyncStatus('saving','Saving...');
+  syncQueue=syncQueue.then(async()=>{
+    if(syncBlocked)return;
+    let reason='';
+    const result=await runTransaction(dbRef,data=>{
+      if(!data||typeof data!=='object'||!syncList(data.residents).length||!syncList(data.staffAccounts).length)return;
+      try {
+        const out={...data};
+        for(const k of keys){
+          let remote=data[k];
+          if(k==='residents')remote=syncList(remote).map(normalizeResidentRecord);
+          if(syncCollections[k])out[k]=syncMergeList(base[k],next[k],remote,syncCollections[k],k);
+          else out[k]=syncMerge(base[k],next[k],remote,k);
+          if((k==='residents'||k==='staffAccounts')&&!out[k]?.length)throw Error('Refusing empty critical collection');
+        }
+        out.updatedAt=Date.now();return out;
+      }catch(e){reason=e.message;return;}
+    },{applyLocally:false});
+    if(!result.committed)throw Error(reason||'Cloud transaction aborted');
+  }).catch(error=>{
+    syncBlocked=true;isFirebaseReady=false;console.error('Cloud save blocked',error);
+    setSyncStatus('err','Cloud Save Failed');
+    alert(currentLang==='zh'?'儲存失敗或資料衝突，請重新整理後再操作。':'Lưu thất bại hoặc dữ liệu bị xung đột. Vui lòng tải lại trang và thực hiện lại thao tác.');
+  }).finally(()=>{
     pendingWrites--;
-
-    if (pendingWrites === 0) {
-      setSyncStatus("ok", "Firebase Live");
+    if(!pendingWrites&&!syncBlocked){
+      // Read again after queued writes; do not apply an older deferred snapshot.
+      const version=syncReadVersion; get(dbRef).then(s=>{if(!pendingWrites&&!syncBlocked&&version===syncReadVersion)acceptCloudSnapshot(s.val());}).catch(e=>{isFirebaseReady=false;setSyncStatus('err','Cloud Read Failed');});
     }
-  }).catch((error) => {
-    pendingWrites--;
-    isFirebaseReady = false;
-    lastSyncedState = previousState;
-
-    console.error("Firebase save error:", error);
-
-    setSyncStatus("err", "Cloud Save Failed");
-
-    alert("Lưu Firebase thất bại. Vui lòng kiểm tra kết nối.");
   });
 }
 
-
     function persistAllState(pushToCloud = true) {
+      try {
       localStorage.setItem(
         "dorm_buildings_v1",
        JSON.stringify(buildingsList)
@@ -3970,6 +3997,7 @@ function pushCloudState() {
       localStorage.setItem("dorm_leave_requests_v1", JSON.stringify(leaveRequests));
       localStorage.setItem("dorm_repair_requests_v1", JSON.stringify(repairRequests));
       localStorage.setItem("dorm_curfew_settings_v1", JSON.stringify(curfewSettings));
+      } catch(e) { console.warn("Local cache unavailable",e); }
       if (pushToCloud) {
         pushCloudState();
       }
@@ -4715,6 +4743,7 @@ function refreshBuildingDropdowns() {
 
     window.handleLogin = function(e) {
       e.preventDefault();
+      if(!isFirebaseReady||syncBlocked){alert(currentLang==='zh'?'資料尚未載入，請稍後重試。':'Firebase chưa tải dữ liệu an toàn. Vui lòng thử lại.');return;}
       const username = document.getElementById("loginUsername").value.trim();
       const password = document.getElementById("loginPassword").value.trim();
       const allAccs = getAllAccountsList();
@@ -9028,6 +9057,7 @@ window.clearRequestPhoto = function() {
     }
     leaveRequests.unshift({
       id: generateUniqueId("lv"),
+      status: "PENDING", approvalStatus: "PENDING",
       residentId,
       startDate,
       endDate,
@@ -9421,42 +9451,22 @@ window.dormRooms = Array.isArray(val.dormRooms)
 }
 
   
-function initRealtimeSync() {
-  isFirebaseReady = false;
-
-  setSyncStatus("saving", "Connecting...");
-
-  onValue(dbRef, (snapshot) => {
-    const val = snapshot.val();
-
-    if (!val || typeof val !== "object") {
-      isFirebaseReady = false;
-
-      setSyncStatus("err", "Firebase Data Empty");
-
-      console.error("Firebase database is empty.");
-      return;
-    }
-
+function acceptCloudSnapshot(val) {
+  if(syncBlocked||pendingWrites)return;
+  try {
+    if(!val||typeof val!=='object')throw Error('Empty database');
+    const clean={...val};
+    for(const k of Object.keys(syncCollections))clean[k]=syncList(val[k]);
+    if(!clean.residents.length||!clean.staffAccounts.length)throw Error('Missing critical data');
     enrollmentData=val.enrollmentData||{}; studentDuty=val.studentDuty||{}; dutyLogs=val.dutyLogs||{}; dutyAssistants=val.dutyAssistants||{}; inventoryCatalog=val.inventoryCatalog||{}; inventoryChecks=val.inventoryChecks||{};
-    applyCloudSnapshot(val);
-
-    isFirebaseReady = true;
-    setTimeout(enTick,0);
-
-    if (pendingWrites === 0) {
-      setSyncStatus("ok", "Firebase Live");
-    }
-
-  }, (error) => {
-    isFirebaseReady = false;
-
-    console.error("Firebase connection error:", error);
-
-    setSyncStatus("err", "Firebase Connection Error");
-  });
+    applyCloudSnapshot(clean);
+    isFirebaseReady=true;setSyncStatus('ok','Firebase Live');setTimeout(enTick,0);
+  }catch(e){isFirebaseReady=false;setSyncStatus('err','Firebase Data Invalid');console.error(e);}
 }
-
+function initRealtimeSync(){
+  isFirebaseReady=false;setSyncStatus('saving','Connecting...');
+  onValue(dbRef,s=>{syncReadVersion++;acceptCloudSnapshot(s.val());},error=>{isFirebaseReady=false;console.error(error);setSyncStatus('err','Firebase Connection Error');});
+}
 
     lastTrackedSessionDate = getActiveAttendanceSessionDate();
     document.getElementById("attendanceDate").value = lastTrackedSessionDate;
@@ -10435,27 +10445,7 @@ function validateAndNormalizeOvernightLeaveForm(formEl) {
   return true;
 }
 
-function forcePendingStatusOnNewLeave() {
-  if (typeof leaveRequests === "undefined" || !Array.isArray(leaveRequests)) return;
-  let changed = false;
-  leaveRequests.forEach(item => {
-    if (!item || typeof item !== "object") return;
-    const st = String(item.status || item.approvalStatus || "").toUpperCase();
-    const isNewlySubmittedWithoutApproval =
-      !item.reviewedBy &&
-      !item.approvedBy &&
-      !item.approvedAt &&
-      (st === "" || st === "SUCCESS" || st === "APPROVED" || st === "COMPLETED");
-    if (isNewlySubmittedWithoutApproval) {
-      item.status = "PENDING";
-      item.approvalStatus = "PENDING";
-      changed = true;
-    }
-  });
-  if (changed && typeof persistAllState === "function") {
-    try { persistAllState(true); } catch (e) {}
-  }
-}
+function forcePendingStatusOnNewLeave() { /* New requests must set status at creation, never rewrite historical approvals. */ }
 
 document.addEventListener(
   "submit",
@@ -10478,7 +10468,7 @@ document.addEventListener(
   true
 );
 
-setInterval(forcePendingStatusOnNewLeave, 1500);
+// Disabled legacy background rewriting of existing leave approvals.
 function canApproveOvernightLeave() {
   const u = typeof getSafeCurrentUser === "function"
     ? getSafeCurrentUser()
