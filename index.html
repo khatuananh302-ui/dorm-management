@@ -13,7 +13,7 @@ body #studentDutyLaunch,body #inventoryLaunch,body #enrollmentAction,body #stude
 body #settingsActionGrid button:not([hidden]):not(.hidden) {display:flex!important;align-items:center;gap:8px}
 #settingsActionGrid button[hidden],#settingsActionGrid button.hidden {display:none!important}
 </style>
-</head>
+<style>#attendanceSection.student-duty-active #filterBuilding,#attendanceSection.student-duty-active #filterFloor{display:block!important}#attendanceSection.student-duty-active #filterBar{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}</style></head>
 <style id="attendance-modern-style">
   :root {
     --app-primary: #4f46e5;
@@ -4138,7 +4138,7 @@ function pushCloudState() {
 }
 
     window.openSubmitFloorModal = function() {
-      if (!currentUser || (currentUser.role !== "ADMIN" && currentUser.role !== "OFFICER")) return;
+      if (!currentUser || (currentUser.role !== "ADMIN" && currentUser.role !== "OFFICER" && !dutyOpen())) return;
       const scope = getTargetFloorScope();
       if (!scope) return;
       document.getElementById("submitFloorSummary").textContent = t("submitFloorSummaryText")
@@ -4155,6 +4155,7 @@ function pushCloudState() {
     };
 
     window.confirmSubmitFloorAttendance = function() {
+      if(isStudentOfficer()){const scope=getTargetFloorScope();if(!scope||!dutyOpen())return;window.closeSubmitFloorModal();return dutyWrite((data,key,date)=>{if(scope.dateStr!==date||!isWithinAttendanceWindow()||!data.dutyLogs?.[date+'_'+key]||data.dutyLogs[date+'_'+key].endedAt||!dutyMatch(scope,data.studentDuty[key]))return;const list=Object.values(data.residents||{}).filter(r=>r&&isResidentEligibleForAttendance(r)&&r.building===scope.building&&String(r.floor||'1F').toUpperCase()===scope.floor);if(!list.length||list.some(r=>!dutyMatch(r,data.studentDuty[key])||dutyRemoteStatus(data,r,date)==='UNMARKED'))return;data.submittedFloors=data.submittedFloors||{};data.submittedFloors[date]=data.submittedFloors[date]||{};const id=scope.building+'__'+scope.floor;if(data.submittedFloors[date][id])return;data.submittedFloors[date][id]={submittedBy:currentUser.displayName||key,submittedAt:formatNowTime(),studentId:key};return data;});}
       if (!currentUser || (currentUser.role !== "ADMIN" && currentUser.role !== "OFFICER")) return;
       const scope = getTargetFloorScope();
       if (!scope) return;
@@ -4439,7 +4440,7 @@ function refreshBuildingDropdowns() {
   function isFloorAttendanceComplete(scope) {
    if (!scope) return false;
 
-   const floorResidents = getAttendanceEligibleResidents()
+   const floorResidents = dutyRoster()
     .filter(r =>
       r.building === scope.building &&
       String(r.floor || "1F").trim().toUpperCase() ===
@@ -4464,7 +4465,7 @@ function refreshBuildingDropdowns() {
       const scope = getTargetFloorScope();
       const lockInfo = scope ? getFloorLockInfo(scope.dateStr, scope.building, scope.floor) : null;
       const isLockedFloor = Boolean(lockInfo);
-      const canMarkRole = currentUser && (currentUser.role === "ADMIN" || currentUser.role === "OFFICER");
+      const canMarkRole = currentUser && (currentUser.role === "ADMIN" || currentUser.role === "OFFICER" || dutyOpen());
 
       if (currentUser && currentUser.role === "ADMIN") {
         overrideBtn.classList.remove("hidden");
@@ -6524,7 +6525,7 @@ const dutyAllowedBuilding=b=>dutyManager()&&(currentUser.role==='ADMIN'||!curren
 const dutyKey=()=>String(currentUser?.studentId||'').trim().toUpperCase();
 const dutyMatch=(r,p)=>!!p&&Array.isArray(p.scopes)&&p.scopes.some(s=>s.building===r.building&&(s.floor==='ALL'||s.floor===r.floor));
 function dutyButton(){let b=document.getElementById('studentDutyLaunch');if(!b){b=document.createElement('button');b.id='studentDutyLaunch';b.className='fixed bottom-52 right-4 z-40 bg-emerald-700 text-white rounded-xl px-4 py-3 shadow';b.onclick=openStudentDuty;document.body.append(b)}b.hidden=!(dutyManager()||(currentUser?.role==='STUDENT'&&studentDuty[dutyKey()]?.scopes?.length));b.textContent=dutyManager()?invT('Phân quyền điểm danh','點名權限管理'):invT('Điểm danh sinh viên','學生點名')}
-function openStudentDuty(){const actor=currentUser?.username;if(!actor)return;const manager=dutyManager();if(!manager&&!(currentUser.role==='STUDENT'&&studentDuty[dutyKey()]?.scopes?.length))return;const d=document.createElement('dialog');d.className='rounded-2xl p-5 w-[94vw] max-w-3xl max-h-[85vh] overflow-auto bg-white text-slate-900';document.body.append(d);const t=invT;const el=(tag,txt,parent=d)=>{const x=document.createElement(tag);x.textContent=txt;parent.append(x);return x};const btn=(txt,fn,parent=d)=>{const x=el('button',txt,parent);x.className='border rounded-lg p-2 m-1';x.onclick=fn;return x};const close=()=>{d.close();d.remove()};d.oncancel=e=>{e.preventDefault();close()};el('h2',manager?t('Phân quyền cán bộ điểm danh','點名幹部權限'):t('Điểm danh sinh viên','學生點名')).className='font-bold text-xl text-emerald-700';btn(t('Đóng','關閉'),close);if(!manager){const roles=dutyAssistants[dutyKey()]?.roles||[];if(roles.length)el('p',t('Chức vụ và nhiệm vụ: ','職務與任務：')+roles.join(' · ')).className='bg-indigo-50 text-indigo-800 rounded-xl p-3 my-2'}const body=el('div','');const same=()=>currentUser?.username===actor;const save=async fn=>{try{if(!same()||!isFirebaseReady)throw Error();const r=await runTransaction(dbRef,data=>{if(!same()||!data)return;return fn(data)},{applyLocally:false});if(!r.committed)throw Error();return true}catch(e){alert(t('Không thể lưu, kiểm tra quyền và kết nối.','儲存失敗，請檢查權限及連線'));return false}};
+function openStudentDuty(){if(isStudentOfficer()){window.closeSystemSettingsModal?.();window.quickNav("attendanceSection");return;}const actor=currentUser?.username;if(!actor)return;const manager=dutyManager();if(!manager&&!(currentUser.role==='STUDENT'&&studentDuty[dutyKey()]?.scopes?.length))return;const d=document.createElement('dialog');d.className='rounded-2xl p-5 w-[94vw] max-w-3xl max-h-[85vh] overflow-auto bg-white text-slate-900';document.body.append(d);const t=invT;const el=(tag,txt,parent=d)=>{const x=document.createElement(tag);x.textContent=txt;parent.append(x);return x};const btn=(txt,fn,parent=d)=>{const x=el('button',txt,parent);x.className='border rounded-lg p-2 m-1';x.onclick=fn;return x};const close=()=>{d.close();d.remove()};d.oncancel=e=>{e.preventDefault();close()};el('h2',manager?t('Phân quyền cán bộ điểm danh','點名幹部權限'):t('Điểm danh sinh viên','學生點名')).className='font-bold text-xl text-emerald-700';btn(t('Đóng','關閉'),close);if(!manager){const roles=dutyAssistants[dutyKey()]?.roles||[];if(roles.length)el('p',t('Chức vụ và nhiệm vụ: ','職務與任務：')+roles.join(' · ')).className='bg-indigo-50 text-indigo-800 rounded-xl p-3 my-2'}const body=el('div','');const same=()=>currentUser?.username===actor;const save=async fn=>{try{if(!same()||!isFirebaseReady)throw Error();const r=await runTransaction(dbRef,data=>{if(!same()||!data)return;return fn(data)},{applyLocally:false});if(!r.committed)throw Error();return true}catch(e){alert(t('Không thể lưu, kiểm tra quyền và kết nối.','儲存失敗，請檢查權限及連線'));return false}};
 if(manager){const input=el('input','');input.placeholder=t('Nhập mã sinh viên','輸入學號');input.className='border rounded-lg p-3 w-full';function draw(){body.replaceChildren();const key=input.value.trim().toUpperCase();const r=residents.find(r=>String(r.studentId||'').trim().toUpperCase()===key&&isResidentEligibleForAttendance(r));if(!r){el('p',t('Nhập mã sinh viên đang nội trú','請輸入住宿生學號'),body);return}el('p',`${r.name} | ${r.studentId} | ${r.building} ${r.room}`,body);const old=studentDuty[key]?.scopes||[];const choices=[];const rooms=getDormRoomsData();for(const b of [...new Set(rooms.map(r=>r.building))].filter(dutyAllowedBuilding)){el('h3',b,body).className='font-bold mt-3';for(const f of ['ALL',...new Set(rooms.filter(r=>r.building===b).map(r=>r.floor).filter(Boolean))]){const l=el('label','',body);l.className='inline-flex gap-2 p-2';const c=el('input','',l);c.type='checkbox';c.checked=old.some(s=>s.building===b&&s.floor===f);el('span',f==='ALL'?t('Tất cả tầng','全部樓層'):f,l);choices.push({b,f,c})}}btn(t('Lưu quyền (bỏ chọn để thu hồi)','儲存權限（取消勾選以撤銷）'),async()=>{const scopes=choices.filter(x=>x.c.checked).map(x=>({building:x.b,floor:x.f}));if(await save(data=>{if(!dutyManager()||!scopes.every(s=>dutyAllowedBuilding(s.building)))return;const target=Object.values(data.residents||{}).find(z=>z&&String(z.studentId||'').trim().toUpperCase()===key&&(z.status||'ACTIVE')==='ACTIVE');if(!target)return;data.studentDuty=data.studentDuty||{};const prior=data.studentDuty[key]?.scopes||[];data.studentDuty[key]={scopes:[...prior.filter(s=>!dutyAllowedBuilding(s.building)),...scopes],updatedBy:actor,updatedAt:Date.now()};return data}))close()},body)}input.oninput=draw;draw();}else{function draw(){body.replaceChildren();const key=dutyKey(),p=studentDuty[key];const date=getActiveAttendanceSessionDate();el('p',date,body);const logId=date+'_'+key;const log=dutyLogs[logId];const clock=async(end)=>{if(await save(data=>{if(!data.studentDuty?.[key]?.scopes?.length)return;data.dutyLogs=data.dutyLogs||{};const old=data.dutyLogs[logId];if(end){if(!old||old.endedAt)return;old.endedAt=Date.now()}else{if(old||!isWithinAttendanceWindow())return;data.dutyLogs[logId]={date,studentId:key,name:currentUser.displayName||key,scopes:data.studentDuty[key].scopes,startedAt:Date.now()}}return data}))close()};el('p',log?new Date(log.startedAt).toLocaleString():'',body);if(!log)btn(t('Bắt đầu điểm danh','開始點名'),()=>clock(false),body);else if(!log.endedAt)btn(t('Kết thúc điểm danh','結束點名'),()=>clock(true),body);for(const r of residents.filter(r=>isResidentEligibleForAttendance(r)&&dutyMatch(r,p))){const row=el('div','',body);row.className='border-b py-2';el('p',`${r.room} | ${r.name} | ${r.studentId} | ${attendanceRecords[date]?.[String(r.id)]||'-'}`,row);for(const [status,label] of [['PRESENT',t('Có mặt','到')],['ABSENT',t('Vắng','缺席')]]){const b=btn(label,async()=>{if(!isWithinAttendanceWindow()||getActiveOvernightLeave(r,date)||isResidentLateLocked(r,date))return alert(t('Không thể điểm danh lúc này','目前無法點名'));b.disabled=true;const ok=await save(data=>{const target=Object.values(data.residents||{}).find(z=>z&&String(z.id)===String(r.id));if(!data.dutyLogs?.[logId]||data.dutyLogs[logId].endedAt||!target||!isResidentEligibleForAttendance(target)||!dutyMatch(target,data.studentDuty?.[key])||!isWithinAttendanceWindow()||data.submittedFloors?.[date]?.[`${target.building}__${String(target.floor).toUpperCase()}`]||getActiveOvernightLeave(target,date)||isResidentLateLocked(target,date))return;data.attendanceRecords=data.attendanceRecords||{};data.attendanceRecords[date]=data.attendanceRecords[date]||{};data.attendanceRecords[date][String(r.id)]=status;data.studentDutyAudit=data.studentDutyAudit||{};data.studentDutyAudit[crypto.randomUUID()]={date,residentId:String(r.id),studentId:key,name:currentUser.displayName||'',status,at:Date.now()};return data});if(ok)draw();else b.disabled=false},row);b.disabled=!log||!!log.endedAt||!isWithinAttendanceWindow()||!!getActiveOvernightLeave(r,date)||isResidentLateLocked(r,date)}}}draw()}d.showModal()}
 
 const invT=(a,b)=>currentLang==='zh'?b:a;
@@ -7811,6 +7812,7 @@ if (classInputEl) classInputEl.value = "";
       if (getActiveOvernightLeave(resident, getSelectedDate())) return false;
       if (isResidentLateLocked(resident)) return false;
       if (isFloorSubmittedLocked(resident)) return false;
+      if (isStudentOfficer()) return dutyOpen()&&dutyMatch(resident,studentDuty[dutyKey()]);
       if (currentUser.role === "ADMIN") return true;
       if (currentUser.role === "OFFICER") {
         return resident.building === currentUser.assignedBuilding && resident.floor === currentUser.assignedFloor;
@@ -7819,6 +7821,7 @@ if (classInputEl) classInputEl.value = "";
     }
 
     window.setAttendanceStatus = function(residentId, attStatus) {
+      if(isStudentOfficer())return dutyMark([String(residentId)],attStatus);
       const targetKey = String(residentId);
       const resident = residents.find(r => String(r.id) === targetKey);
       if (!resident || !canModifyResident(resident)) return;
@@ -7836,6 +7839,7 @@ if (classInputEl) classInputEl.value = "";
     };
 
     window.markAllFiltered = function(attStatus) {
+      if(isStudentOfficer()){const ids=getFilteredResidents().filter(r=>canModifyResident(r)&&getAttendanceStatus(r)==="UNMARKED").map(r=>String(r.id));if(ids.length)return dutyMark(ids,attStatus,true);return;}
       if (!canActAttendanceNow()) return;
       if (!currentUser || (currentUser.role !== "ADMIN" && currentUser.role !== "OFFICER")) return;
       const targets = getFilteredResidents().filter(r =>
@@ -8197,6 +8201,15 @@ window.openForgotPassword = function() {
     }
 
     // Sinh viên đang ở nội trú (loại trừ Đã dọn ra ngoài và Đi thực tập ngoài trường)
+    function isStudentOfficer(){return currentUser?.role==='STUDENT'&&!!studentDuty[dutyKey()]?.scopes?.length;}
+    function dutyRoster(){return isStudentOfficer()?residents.filter(r=>isResidentEligibleForAttendance(r)&&dutyMatch(r,studentDuty[dutyKey()])):getAttendanceEligibleResidents();}
+    function dutyOpen(){const log=dutyLogs[getActiveAttendanceSessionDate()+'_'+dutyKey()];return isStudentOfficer()&&getSelectedDate()===getActiveAttendanceSessionDate()&&isWithinAttendanceWindow()&&!!log&&!log.endedAt;}
+    function dutyRemoteStatus(data,r,date){const id=String(r.id);if(Object.values(data.leaveRequests||{}).some(l=>l&&String(l.residentId)===id&&['PENDING','APPROVED','SUCCESS'].includes(String(l.status||l.approvalStatus||'PENDING').toUpperCase())&&(l.startDate?date>=l.startDate&&date<=(l.endDate||l.startDate):String(l.period||'').includes(date))))return 'ON_LEAVE';const status=data.attendanceRecords?.[date]?.[id];if(status==='LATE'||Object.values(data.entryExitLogs||{}).some(l=>l&&String(l.residentId)===id&&l.sessionDate===date&&!l.returnedAt))return 'LATE';return status||'UNMARKED';}
+    let dutyBusy=false;
+    async function dutyWrite(fn){if(dutyBusy||!isStudentOfficer()||!isFirebaseReady||syncBlocked)return;const key=dutyKey(),actor=currentUser.username,date=getActiveAttendanceSessionDate();dutyBusy=true;try{const result=await runTransaction(dbRef,data=>{if(!data||currentUser?.username!==actor||dutyKey()!==key||!data.studentDuty?.[key]?.scopes?.length)return;return fn(data,key,date);},{applyLocally:false});if(!result.committed)throw Error('aborted');}catch(e){alert(invT('Không thể lưu. Kiểm tra quyền, phiên điểm danh và kết nối.','無法儲存，請確認權限、點名場次及連線。'));}finally{dutyBusy=false;renderTable();}}
+    function dutyClock(end){return dutyWrite((data,key,date)=>{data.dutyLogs=data.dutyLogs||{};const id=date+'_'+key,old=data.dutyLogs[id];if(end){if(!old||old.endedAt)return;old.endedAt=Date.now();}else{if(old||!isWithinAttendanceWindow()||getSelectedDate()!==date)return;data.dutyLogs[id]={date,studentId:key,name:currentUser.displayName||key,scopes:data.studentDuty[key].scopes,startedAt:Date.now()};}return data;});}
+    function dutyMark(ids,status,bulk=false){if(!dutyOpen()||!['PRESENT','ABSENT'].includes(status))return;const audit=crypto.randomUUID();return dutyWrite((data,key,date)=>{const log=data.dutyLogs?.[date+'_'+key];if(!log||log.endedAt||!isWithinAttendanceWindow()||getSelectedDate()!==date)return;const targets=Object.values(data.residents||{}).filter(r=>r&&ids.includes(String(r.id)));if(targets.length!==ids.length)return;for(const r of targets){const st=dutyRemoteStatus(data,r,date);if(!isResidentEligibleForAttendance(r)||!dutyMatch(r,data.studentDuty[key])||data.submittedFloors?.[date]?.[r.building+'__'+String(r.floor||'1F').toUpperCase()]||['LATE','ON_LEAVE'].includes(st)|| (bulk&&st!=='UNMARKED'))return;}data.attendanceRecords=data.attendanceRecords||{};data.attendanceRecords[date]=data.attendanceRecords[date]||{};data.studentDutyAudit=data.studentDutyAudit||{};for(const r of targets){data.attendanceRecords[date][String(r.id)]=status;data.studentDutyAudit[audit+'_'+r.id]={date,residentId:String(r.id),studentId:key,status,at:Date.now()};}return data;});}
+    function renderDutyBar(){const section=document.getElementById('attendanceSection');let bar=document.getElementById('dutyMainBar');if(!bar){bar=document.createElement('div');bar.id='dutyMainBar';bar.className='rounded-xl border bg-emerald-50 p-3 my-3 flex flex-wrap gap-3 items-center';section.prepend(bar);}bar.hidden=!isStudentOfficer();bar.style.display=isStudentOfficer()?'flex':'none';section.classList.toggle('student-duty-active',isStudentOfficer());if(!isStudentOfficer()){for(const id of ['filterBuilding','filterFloor'])for(const o of document.getElementById(id).options)o.hidden=false;return;}const log=dutyLogs[getActiveAttendanceSessionDate()+'_'+dutyKey()];bar.replaceChildren();const text=document.createElement('span');text.textContent=invT('Cán bộ điểm danh','點名幹部')+' · '+(studentDuty[dutyKey()].scopes||[]).map(x=>x.building+' '+x.floor).join(' / ')+(log?' · '+new Date(log.startedAt).toLocaleTimeString()+(log.endedAt?' – '+new Date(log.endedAt).toLocaleTimeString():''):'');bar.append(text);if(!log||!log.endedAt){const b=document.createElement('button');b.className='bg-emerald-700 text-white rounded-lg px-3 py-2';b.textContent=log?invT('Kết thúc điểm danh','結束點名'):invT('Bắt đầu điểm danh','開始點名');b.disabled=dutyBusy||(!log&&(!isWithinAttendanceWindow()||getSelectedDate()!==getActiveAttendanceSessionDate()));b.onclick=()=>dutyClock(!!log);bar.append(b);}for(const [id,field] of [['filterBuilding','building'],['filterFloor','floor']]){const sel=document.getElementById(id),allowed=new Set(dutyRoster().filter(r=>field==='building'||document.getElementById('filterBuilding').value==='ALL'||r.building===document.getElementById('filterBuilding').value).map(r=>String(r[field])));for(const o of sel.options)o.hidden=o.value!=='ALL'&&!allowed.has(o.value);if(sel.value!=='ALL'&&!allowed.has(sel.value))sel.value='ALL';}document.getElementById('filterBar').classList.remove('hidden');document.getElementById('btnMarkAllPresent').classList.toggle('hidden',!dutyOpen());}
     function getAttendanceEligibleResidents() {
       return getScopedResidents().filter(r => isResidentEligibleForAttendance(r));
     }
@@ -8241,10 +8254,10 @@ function refreshRoomFilterOptions(eligibleResidents) {
   }
 }
     function getFilteredResidents() {
-  const scoped = getAttendanceEligibleResidents();
+  const scoped = dutyRoster();
   refreshRoomFilterOptions(scoped);
 
-  if (currentUser && (currentUser.role === "STUDENT" || isHomeroomTeacherRole(currentUser.role))) {
+  if (currentUser && ((currentUser.role === "STUDENT" && !isStudentOfficer()) || isHomeroomTeacherRole(currentUser.role))) {
     return [...scoped].sort(compareByBuildingFloorRoom);
   }
 
@@ -8635,7 +8648,7 @@ function renderAttendanceQuick() {
   if (!panel) return;
 
   if (!currentUser ||
-      !["ADMIN", "OFFICER"].includes(currentUser.role) ||
+      (!["ADMIN", "OFFICER"].includes(currentUser.role)&&!isStudentOfficer()) ||
       activeQuickModule !== "attendanceSection") {
     attendanceQuickKey = null;
     panel.classList.add("hidden");
@@ -8660,7 +8673,7 @@ function renderAttendanceQuick() {
   const getLabel = key =>
     (labels[key] || [key, key])[isZh ? 1 : 0];
 
-  const matched = getAttendanceEligibleResidents()
+  const matched = dutyRoster()
     .filter(r =>
       attendanceQuickKey === "ALL" ||
       getAttendanceStatus(r) === attendanceQuickKey
@@ -8711,7 +8724,9 @@ function renderAttendanceQuick() {
       getSelectedDate();
       
       const scopedAll = getScopedResidents();
-      const eligible = getAttendanceEligibleResidents();
+      const personalEligible = getAttendanceEligibleResidents();
+      const eligible = dutyRoster();
+      renderDutyBar();
       renderBuildingAndFloorSteps(eligible);
     function isFloorAttendanceComplete(scope) {
      if (!scope) return false;
@@ -8836,9 +8851,9 @@ if (progressText)
         }
       }
 
-      renderEntryExitSection(eligible);
+      renderEntryExitSection(personalEligible);
       renderOfficerManagementSection();
-      renderDedicatedSections(scopedAll, eligible);
+      renderDedicatedSections(scopedAll, personalEligible);
       syncWorkspaceVisibility();
     }
 
