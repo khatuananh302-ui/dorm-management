@@ -11342,7 +11342,7 @@ function getRoomCollection() {
 }
 
 
-function roomForm(title, fields, submitLabel) {
+function roomForm(title, fields, submitLabel, setup) {
   return new Promise(resolve => {
     const d=document.createElement('dialog'); d.className='rounded-2xl p-0 w-[92vw] max-w-md shadow-xl backdrop:bg-black/50';
     const f=document.createElement('form'); f.className='p-6 space-y-4';
@@ -11362,6 +11362,7 @@ function roomForm(title, fields, submitLabel) {
     let done=false;const finish=v=>{if(done)return;done=true;d.close();d.remove();resolve(v);};
     cancel.onclick=()=>finish(null);d.addEventListener('cancel',e=>{e.preventDefault();finish(null);});
     f.onsubmit=e=>{e.preventDefault();finish(Object.fromEntries(Object.entries(controls).map(([k,c])=>[k,c.value])));};
+    if(setup) setup(controls);
     d.showModal();
   });
 }
@@ -11386,6 +11387,24 @@ setInterval(enTick,60000);
 function enTick(){const role=currentUser?.role,b=document.getElementById('enrollmentAction');if(!b)return;b.hidden=!isFirebaseReady||!['ADMIN','STUDENT'].includes(role);b.textContent=role==='ADMIN'?enT('Nhập học / Lên lớp','入學／升級'):enT('Ngày nhập học','入學日期');b.onclick=()=>{window.closeSystemSettingsModal();(role==='ADMIN'?window.openEnrollmentAdmin:window.openEnrollment)();};if(!currentUser){enrollmentPrompted='';enrollmentLastRun='';return;}if(!isFirebaseReady)return;if(role==='STUDENT'){const r=getSelfProfileResident();if(r&&!enrollmentData[String(r.id)]?.date&&enrollmentPrompted!==currentUser.username){enrollmentPrompted=currentUser.username;window.openEnrollment();}}if(role==='ADMIN'&&enrollmentLastRun!==enToday()){enrollmentLastRun=enToday();enPromote();}}
 
 function roomFloorOptions(){return [...new Set(getDormRoomsData().map(r=>r.floor).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));}
+function roomCapacityDefault(building,floor) {
+  const rooms=getDormRoomsData().filter(r=>r.building===building);
+  const same=rooms.filter(r=>r.floor===floor);
+  const counts=new Map();
+  for(const r of (same.length?same:rooms)) {const n=Number(r.capacity);if(Number.isInteger(n)&&n>0)counts.set(n,(counts.get(n)||0)+1);}
+  const ranked=[...counts].sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+  return ranked.length&&(!ranked[1]||ranked[0][1]>ranked[1][1])?String(ranked[0][0]):'';
+}
+function setupRoomChoices(c,tr) {
+  const extra=document.createElement('input');extra.className=c.floor.className;extra.placeholder=tr('Nhập tầng mới (VD: 5F)','輸入新樓層（例：5F）');extra.hidden=true;c.floor.after(extra);
+  const original=c.floor;
+  const refreshCapacity=()=>{c.capacity.value=roomCapacityDefault(c.building.value,original.value);};
+  const changeFloor=()=>{extra.hidden=original.value!=='__new';extra.required=!extra.hidden;refreshCapacity();};
+  const refresh=()=>{original.replaceChildren();const floors=[...new Set(getDormRoomsData().filter(r=>r.building===c.building.value).map(r=>String(r.floor||'').toUpperCase()).filter(v=>/^[1-9]\d*F$/.test(v)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));for(const v of floors)original.add(new Option(v,v));original.add(new Option(tr('Thêm tầng mới','新增樓層'),'__new'));extra.value='';changeFloor();};
+  c.building.addEventListener('change',refresh);original.addEventListener('change',changeFloor);
+  original.form.addEventListener('submit',()=>{if(original.value==='__new'){const o=new Option(extra.value,extra.value);original.add(o);original.value=extra.value;}},true);
+  refresh();
+}
 window.editBuildingCapacity = async function() {
   if (!currentUser || currentUser.role !== "ADMIN" || !isFirebaseReady || !lastSyncedState) return;
   const tr=(vi,zh)=>currentLang==="zh"?zh:vi;
@@ -11394,7 +11413,7 @@ window.editBuildingCapacity = async function() {
   const form=await roomForm(tr("Điều chỉnh sức chứa tòa nhà","棟別床位設定"),[
     {key:"building",label:tr("Chọn tòa nhà","選擇棟別"),options:names,value:names[0]},
     {key:"capacity",label:tr("Số giường mỗi phòng (áp dụng toàn tòa)","每房床位數（套用全棟）"),type:"number",value:4}
-  ],tr("Lưu thay đổi","儲存變更"));
+  ],tr("Lưu thay đổi","儲存變更"),c=>{const refresh=()=>{c.capacity.value=roomCapacityDefault(c.building.value);};c.building.addEventListener("change",refresh);refresh();});
   if(!form)return;const building=form.building,capacity=Number(form.capacity);
   if(!names.includes(building)||!Number.isInteger(capacity)||capacity<1)return;
   try {
@@ -11440,10 +11459,10 @@ window.openAddRoomModal = async function() {
 
   const form=await roomForm(tr("Thêm phòng","新增房間"),[
     {key:"building",label:tr("Tòa nhà","棟別"),options:allowedBuildings,value:allowedBuildings[0]},
-    {key:"floor",label:tr("Tầng (chọn hoặc nhập tầng mới)","樓層（選擇或輸入）"),suggestions:roomFloorOptions(),value:"1F"},
+    {key:"floor",label:tr("Tầng (chọn hoặc nhập tầng mới)","樓層（選擇或輸入）"),options:["1F"],value:"1F"},
     {key:"room",label:tr("Số phòng mới","新房號")},
     {key:"capacity",label:tr("Số giường","床位數"),type:"number",value:4}
-  ],tr("Thêm phòng","新增房間"));
+  ],tr("Thêm phòng","新增房間"),c=>setupRoomChoices(c,tr));
   if(!form)return;
   const cleanBuilding=form.building,cleanRoom=form.room.trim(),capacity=Number(form.capacity);
   let cleanFloor=form.floor.trim().toUpperCase();if(/^\d+$/.test(cleanFloor))cleanFloor+="F";
