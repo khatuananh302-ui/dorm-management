@@ -1294,6 +1294,42 @@ body:has(#studentProfileOverlay:not(.hidden)) {
 </div>
 
 
+
+  <!-- ================= MODAL ĐỔI MẬT KHẨU LẦN ĐẦU ================= -->
+  <div id="forcePwModal" role="dialog" aria-modal="true" aria-labelledby="forcePwTitle"
+    class="hidden fixed inset-0 z-[100] bg-slate-900/70 flex items-center justify-center p-4">
+    <form onsubmit="submitForcedPassword(event)" autocomplete="off"
+      class="bg-white rounded-2xl shadow-2xl p-6 sm:p-7 w-full max-w-sm space-y-4">
+      <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+        <i class="fa-solid fa-key"></i>
+      </div>
+      <div>
+        <h2 id="forcePwTitle" class="text-lg font-bold text-slate-900"></h2>
+        <p id="forcePwDesc" class="text-sm text-slate-500 mt-1"></p>
+      </div>
+
+      <div>
+        <label for="forcePw1" id="forcePwLabel1" class="block text-sm font-semibold text-slate-700 mb-1.5"></label>
+        <input id="forcePw1" type="password" required autocomplete="new-password" minlength="8"
+          class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+      </div>
+      <div>
+        <label for="forcePw2" id="forcePwLabel2" class="block text-sm font-semibold text-slate-700 mb-1.5"></label>
+        <input id="forcePw2" type="password" required autocomplete="new-password" minlength="8"
+          class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+      </div>
+
+      <p id="forcePwError" role="alert" class="hidden text-xs text-rose-600 bg-rose-50 px-3 py-2.5 rounded-xl"></p>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="cancelForcedPassword()" id="forcePwCancel"
+          class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition"></button>
+        <button type="submit" id="forcePwSubmit"
+          class="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-semibold shadow hover:from-indigo-700 hover:to-violet-700 transition"></button>
+      </div>
+    </form>
+  </div>
+
   <!-- ================= GIAO DIỆN CHÍNH SAU KHI ĐĂNG NHẬP ================= -->
   <div id="appContainer" class="hidden">
     <!-- Top bar -->
@@ -1318,13 +1354,13 @@ body:has(#studentProfileOverlay:not(.hidden)) {
        
         <div class="flex flex-wrap items-center gap-2">
         <button id="headerTeacherQrBtn" type="button" onclick="openTeacherDynamicQrModal()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-1.5">
-          <i class="fa-solid fa-qrcode"></i>
-          <span id="headerTeacherQrText">Mã QR Trực (30s)</span>
+          <i class="fa-solid fa-camera"></i>
+          <span id="headerTeacherQrText">Quét QR sinh viên</span>
         </button>
 
         <button id="headerStudentScanQrBtn" type="button" onclick="openStudentScanQrModal()" class="hidden bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-1.5">
-          <i class="fa-solid fa-camera"></i>
-          <span id="headerStudentScanQrText">Quét QR Về Muộn</span>
+          <i class="fa-solid fa-qrcode"></i>
+          <span id="headerStudentScanQrText">Mã QR của tôi</span>
         </button>
          <div class="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-semibold border border-slate-200">
           <button type="button" onclick="setLanguage('vi')" class="lang-btn-vi px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition">
@@ -1343,14 +1379,21 @@ body:has(#studentProfileOverlay:not(.hidden)) {
  <section id="clockCalendarWidget" class="grid grid-cols-1 md:grid-cols-2 gap-4">
   <!-- Cột trái: Đồng hồ -->
   <div class="rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-100/80 to-white p-6 flex flex-col items-center justify-center text-center shadow-sm min-h-[240px]">
-    <i class="fa-regular fa-calendar text-2xl text-slate-800 mb-3"></i>
+    <div id="clockDayIcon" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-orange-500/30 ring-1 ring-white/40 mb-4">
+      <i class="fa-solid fa-sun"></i>
+    </div>
     <div id="liveDateText" class="text-sm text-slate-500 font-medium mb-1"></div>
     <div id="liveClockText" class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 font-mono">00:00:00</div>
   </div>
 
   <!-- Cột phải: Lịch tháng -->
   <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between">
-    <div id="miniCalTitle" class="text-sm font-medium text-slate-700 mb-3">Lịch</div>
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-400 to-violet-600 text-white flex items-center justify-center text-sm shadow shadow-indigo-500/30">
+        <i class="fa-solid fa-calendar-days"></i>
+      </span>
+      <div id="miniCalTitle" class="text-sm font-semibold text-slate-700">Lịch</div>
+    </div>
 
     <div class="rounded-xl border border-slate-200 p-4">
       <div class="flex items-center justify-between mb-3">
@@ -1368,17 +1411,38 @@ body:has(#studentProfileOverlay:not(.hidden)) {
     </div>
   </div>
  </section>
+      <script>
+(function(){
+  function setDayIcon(){
+    const box=document.getElementById("clockDayIcon"); if(!box) return;
+    const h=new Date().getHours();
+    let icon="fa-sun", g="from-amber-300 to-orange-500", sh="shadow-orange-500/30";
+    if(h>=17&&h<19){icon="fa-cloud-sun";g="from-orange-400 to-rose-500";sh="shadow-rose-500/30";}
+    else if(h>=19||h<5){icon="fa-moon";g="from-indigo-500 to-violet-700";sh="shadow-indigo-500/40";}
+    box.className="w-14 h-14 rounded-2xl bg-gradient-to-br "+g+" text-white flex items-center justify-center text-2xl shadow-lg "+sh+" ring-1 ring-white/40 mb-4";
+    box.innerHTML='<i class="fa-solid '+icon+'"></i>';
+  }
+  setDayIcon(); setInterval(setDayIcon,60000);
+})();
+</script>
       <!-- ================= KHỐI THAO TÁC NHANH ================= -->
       <section id="quickActionsHomeCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="bg-[#080d1a] text-white px-6 py-5">
-          <h2 data-i18n="quickActionsTitle" class="text-xl font-bold tracking-tight">Thao tác nhanh</h2>
-          <p data-i18n="quickActionsSubtitle" class="text-xs sm:text-sm text-slate-300 mt-1">Chức năng hệ thống thường dùng</p>
+        <div class="relative overflow-hidden bg-gradient-to-r from-[#080d1a] via-indigo-950 to-indigo-800 text-white px-6 py-5 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-white/10 ring-1 ring-white/20 flex items-center justify-center text-xl text-amber-300 shrink-0 shadow-inner">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div class="relative z-10">
+            <h2 data-i18n="quickActionsTitle" class="text-xl font-bold tracking-tight">Thao tác nhanh</h2>
+            <p data-i18n="quickActionsSubtitle" class="text-xs sm:text-sm text-slate-300 mt-1">Chức năng hệ thống thường dùng</p>
+          </div>
+          <i class="fa-solid fa-bolt absolute -right-3 -bottom-8 text-[130px] text-white/5 -rotate-12 pointer-events-none"></i>
+          <i class="fa-solid fa-star absolute right-24 top-4 text-base text-white/10 pointer-events-none"></i>
         </div>
 
         <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <button type="button" data-student-allowed="1" onclick="quickNav('attendanceSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-indigo-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-400 to-blue-600 text-white flex items-center justify-center text-lg shrink-0 shadow-lg shadow-blue-500/30 ring-1 ring-white/30 transition duration-200 group-hover:scale-110 group-hover:-rotate-6">
                 <i class="fa-solid fa-user-check"></i>
               </div>
               <div>
@@ -1386,12 +1450,12 @@ body:has(#studentProfileOverlay:not(.hidden)) {
                 <div data-i18n="qaAttendanceDesc" class="text-xs text-slate-400 mt-0.5">Điểm danh tối & khóa tầng</div>
               </div>
             </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-indigo-600 transition"></i>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-indigo-600 group-hover:translate-x-1 transition"></i>
           </button>
 
           <button type="button" onclick="quickNav('studentManagementSection', true)" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-indigo-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-400 to-indigo-600 text-white flex items-center justify-center text-lg shrink-0 shadow-lg shadow-indigo-500/30 ring-1 ring-white/30 transition duration-200 group-hover:scale-110 group-hover:-rotate-6">
                 <i class="fa-solid fa-users"></i>
               </div>
               <div>
@@ -1399,38 +1463,38 @@ body:has(#studentProfileOverlay:not(.hidden)) {
                 <div data-i18n="qaStudentsDesc" class="text-xs text-slate-400 mt-0.5">Đang ở, đã chuyển ra & thực tập</div>
               </div>
             </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-indigo-600 transition"></i>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-indigo-600 group-hover:translate-x-1 transition"></i>
           </button>
 
           <button type="button" onclick="quickNav('roomManagementSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-purple-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base shrink-0">
-                <i class="fa-regular fa-building"></i>
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-400 to-violet-600 text-white flex items-center justify-center text-lg shrink-0 shadow-lg shadow-violet-500/30 ring-1 ring-white/30 transition duration-200 group-hover:scale-110 group-hover:-rotate-6">
+                <i class="fa-solid fa-building"></i>
               </div>
               <div>
                 <div data-i18n="qaRooms" class="font-semibold text-slate-900 text-sm">Phòng & Tầng</div>
                 <div data-i18n="qaRoomsDesc" class="text-xs text-slate-400 mt-0.5">Chọn tòa nhà & tầng quản lý</div>
               </div>
             </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-purple-600 transition"></i>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-purple-600 group-hover:translate-x-1 transition"></i>
           </button>
 
           <button type="button" data-student-allowed="1" onclick="quickNav('leaveSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-amber-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base shrink-0">
-                <i class="fa-regular fa-file-lines"></i>
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-white flex items-center justify-center text-lg shrink-0 shadow-lg shadow-amber-500/30 ring-1 ring-white/30 transition duration-200 group-hover:scale-110 group-hover:-rotate-6">
+                <i class="fa-solid fa-file-pen"></i>
               </div>
               <div>
                 <div data-i18n="qaLeave" class="font-semibold text-slate-900 text-sm">Xin nghỉ qua đêm</div>
                 <div data-i18n="qaLeaveDesc" class="text-xs text-slate-400 mt-0.5">Tra cứu theo Mã SV / Ngày nghỉ</div>
               </div>
             </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-amber-600 transition"></i>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-amber-600 group-hover:translate-x-1 transition"></i>
           </button>
 
           <button type="button" data-student-allowed="1" onclick="quickNav('entryExitSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-slate-400 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-base shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 text-white flex items-center justify-center text-lg shrink-0 shadow-lg shadow-teal-500/30 ring-1 ring-white/30 transition duration-200 group-hover:scale-110 group-hover:-rotate-6">
                 <i class="fa-solid fa-clock-rotate-left"></i>
               </div>
               <div>
@@ -1438,12 +1502,12 @@ body:has(#studentProfileOverlay:not(.hidden)) {
                 <div data-i18n="qaHistoryDesc" class="text-xs text-slate-400 mt-0.5">Xem theo từng ngày & xác nhận về</div>
               </div>
             </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-slate-800 transition"></i>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-slate-800 group-hover:translate-x-1 transition"></i>
           </button>
 
           <button type="button" data-student-allowed="1" onclick="quickNav('repairSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-orange-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center text-base shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 text-white flex items-center justify-center text-lg shrink-0 shadow-lg shadow-orange-500/30 ring-1 ring-white/30 transition duration-200 group-hover:scale-110 group-hover:-rotate-6">
                 <i class="fa-solid fa-screwdriver-wrench"></i>
               </div>
               <div>
@@ -1451,12 +1515,12 @@ body:has(#studentProfileOverlay:not(.hidden)) {
                 <div data-i18n="qaRepairDesc" class="text-xs text-slate-400 mt-0.5">Sự cố phòng ở & thiết bị</div>
               </div>
             </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-orange-600 transition"></i>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-orange-600 group-hover:translate-x-1 transition"></i>
           </button>
 
           <button type="button" onclick="window.openOfficersModal()" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-cyan-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-base shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-cyan-600 text-white flex items-center justify-center text-lg shrink-0 shadow-lg shadow-cyan-500/30 ring-1 ring-white/30 transition duration-200 group-hover:scale-110 group-hover:-rotate-6">
                 <i class="fa-solid fa-shield-halved"></i>
               </div>
               <div>
@@ -1464,12 +1528,12 @@ body:has(#studentProfileOverlay:not(.hidden)) {
                 <div data-i18n="qaAdminsDesc" class="text-xs text-slate-400 mt-0.5">Phân công chức vụ và nhật ký điểm danh</div>
               </div>
             </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-cyan-600 transition"></i>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-cyan-600 group-hover:translate-x-1 transition"></i>
           </button>
 
           <button type="button" onclick="window.openTeachersModal()" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-sky-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-base shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 text-white flex items-center justify-center text-lg shrink-0 shadow-lg shadow-sky-500/30 ring-1 ring-white/30 transition duration-200 group-hover:scale-110 group-hover:-rotate-6">
                 <i class="fa-solid fa-graduation-cap"></i>
               </div>
               <div>
@@ -1477,12 +1541,12 @@ body:has(#studentProfileOverlay:not(.hidden)) {
                 <div data-i18n="qaTeachersDesc" class="text-xs text-slate-400 mt-0.5">GV quản lý KTX & GV chủ nhiệm</div>
               </div>
             </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-sky-600 transition"></i>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-sky-600 group-hover:translate-x-1 transition"></i>
           </button>
 
           <button type="button" data-student-allowed="1" onclick="quickNav('statsSection')" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-rose-300 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center text-base shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-400 to-rose-600 text-white flex items-center justify-center text-lg shrink-0 shadow-lg shadow-rose-500/30 ring-1 ring-white/30 transition duration-200 group-hover:scale-110 group-hover:-rotate-6">
                 <i class="fa-solid fa-chart-simple"></i>
               </div>
               <div>
@@ -1490,12 +1554,12 @@ body:has(#studentProfileOverlay:not(.hidden)) {
                 <div data-i18n="qaStatsDesc" class="text-xs text-slate-400 mt-0.5">Tỷ lệ có mặt, vắng & nghỉ phép</div>
               </div>
             </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-rose-600 transition"></i>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-rose-600 group-hover:translate-x-1 transition"></i>
           </button>
 
           <button type="button" data-student-allowed="1" onclick="quickActionSettings()" class="group text-left bg-white hover:bg-slate-50/80 border border-slate-200 hover:border-slate-400 rounded-2xl p-4 transition flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-base shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-500 to-slate-700 text-white flex items-center justify-center text-lg shrink-0 shadow-lg shadow-slate-500/30 ring-1 ring-white/30 transition duration-200 group-hover:scale-110 group-hover:-rotate-6">
                 <i class="fa-solid fa-gear"></i>
               </div>
               <div>
@@ -1503,7 +1567,7 @@ body:has(#studentProfileOverlay:not(.hidden)) {
                 <div data-i18n="qaSettingsDesc" class="text-xs text-slate-400 mt-0.5">Giờ giới nghiêm & đổi mật khẩu</div>
               </div>
             </div>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-slate-800 transition"></i>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-slate-800 group-hover:translate-x-1 transition"></i>
           </button>
         </div>
       </section>
@@ -2776,15 +2840,52 @@ body:has(#studentProfileOverlay:not(.hidden)) {
 </div>
   <!-- Modal Giáo viên trực chiếu QR động 30s -->
 <div id="teacherDynamicQrModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
-  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[92dvh] overflow-y-auto">
+    <div class="flex justify-between items-center border-b pb-3">
+      <div>
+        <h2 id="teacherQrModalTitle" class="text-lg font-bold text-slate-900">Quét QR sinh viên về KTX</h2>
+        <p id="teacherQrModalSubtitle" class="text-xs text-slate-500">Quét mã QR trên điện thoại của sinh viên, đối chiếu mặt rồi xác nhận</p>
+      </div>
+      <button type="button" onclick="closeTeacherDynamicQrModal()" class="text-slate-400 hover:text-slate-600" aria-label="Đóng"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+    <div id="qrReaderViewport" class="w-full rounded-2xl overflow-hidden border border-slate-300 bg-slate-900 min-h-[240px]"></div>
+    <p id="qrScanFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></p>
+    <div id="qrScanResultCard" class="hidden rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-4 space-y-3">
+      <div>
+        <div id="qrResName" class="text-xl font-extrabold text-slate-900"></div>
+        <div id="qrResInfo" class="text-sm text-slate-600 mt-1"></div>
+        <div id="qrResStatus" class="text-xs font-semibold mt-2"></div>
+      </div>
+      <p id="qrResCheckHint" class="text-xs text-amber-800 bg-amber-100 rounded-lg px-2.5 py-1.5"><i class="fa-solid fa-user-check"></i> Hãy nhìn mặt sinh viên để chắc đúng người trước khi xác nhận.</p>
+      <div class="flex gap-2">
+        <button id="qrResConfirmBtn" type="button" onclick="confirmScannedStudentReturn()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl">Xác nhận đã về</button>
+        <button id="qrResNextBtn" type="button" onclick="resumeStudentQrScan()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-xl">Bỏ qua</button>
+      </div>
+    </div>
+    <form onsubmit="lookupStudentForReturn(event)" class="pt-2 border-t border-slate-100 space-y-2">
+      <label id="qrManualLabel" class="block text-xs font-semibold text-slate-600">Sinh viên không mở được mã? Nhập MSSV (sinh viên phải có mặt trước bạn):</label>
+      <div class="flex gap-2">
+        <input id="manualDynamicCodeInput" type="text" placeholder="MSSV" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono font-bold uppercase" />
+        <button id="qrManualBtn" type="submit" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-xl">Tìm</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: mã QR cá nhân của sinh viên (giáo viên trực quét mã này) -->
+<div id="studentScanQrModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center max-h-[92dvh] overflow-y-auto">
     <div class="flex justify-between items-center border-b pb-3 text-left">
       <div>
-        <h2 id="teacherQrModalTitle" class="text-lg font-bold text-slate-900">Mã QR Động Xác Nhận Về Muộn</h2>
-        <p id="teacherQrModalSubtitle" class="text-xs text-slate-500">Tự động làm mới sau mỗi 30 giây</p>
+        <h2 id="studentQrModalTitle" class="text-lg font-bold text-slate-900">Mã QR của tôi</h2>
+        <p id="studentQrModalSubtitle" class="text-xs text-slate-500">Đưa mã này cho giáo viên / cán bộ trực quét khi về KTX</p>
       </div>
-      <button type="button" onclick="closeTeacherDynamicQrModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <button type="button" onclick="closeStudentScanQrModal()" class="text-slate-400 hover:text-slate-600" aria-label="Đóng"><i class="fa-solid fa-xmark text-lg"></i></button>
     </div>
+    <div id="myQrReturnedBanner" class="hidden text-sm font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700"></div>
     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col items-center space-y-3">
+      <div id="myQrName" class="text-lg font-extrabold text-slate-900"></div>
+      <div id="myQrInfo" class="text-xs text-slate-500 -mt-2"></div>
       <div id="dynamicQrCanvasBox" class="bg-white p-3.5 rounded-2xl border border-slate-200 min-h-[228px] min-w-[228px] flex items-center justify-center"></div>
       <div class="w-full max-w-[240px] space-y-1">
         <div class="flex justify-between text-xs font-semibold">
@@ -2795,33 +2896,8 @@ body:has(#studentProfileOverlay:not(.hidden)) {
           <div id="qrCountdownBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 100%"></div>
         </div>
       </div>
-      <div>
-        <span class="text-[11px] text-slate-500 block">Mã dự phòng (6 số):</span>
-        <span id="qrBackupCodeDisplay" class="font-mono text-xl font-extrabold tracking-widest text-indigo-700 bg-indigo-50 px-3.5 py-1 rounded-xl border border-indigo-200 inline-block mt-1">------</span>
-      </div>
+      <p id="myQrNote" class="text-[11px] text-slate-500">Mã tự đổi liên tục, ảnh chụp màn hình sẽ hết hạn sau khoảng 1 phút.</p>
     </div>
-  </div>
-</div>
-
-<!-- Modal Sinh viên quét QR động 30s -->
-<div id="studentScanQrModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
-  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-    <div class="flex justify-between items-center border-b pb-3">
-      <div>
-        <h2 id="studentQrModalTitle" class="text-lg font-bold text-slate-900">Quét QR Giáo Viên Trực</h2>
-        <p id="studentQrModalSubtitle" class="text-xs text-slate-500">Đưa camera vào mã QR động (30s) của giáo viên trực</p>
-      </div>
-      <button type="button" onclick="closeStudentScanQrModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
-    </div>
-    <div id="qrReaderViewport" class="w-full rounded-2xl overflow-hidden border border-slate-300 bg-slate-900 min-h-[240px]"></div>
-    <p id="qrScanFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></p>
-    <form onsubmit="submitManualDynamicQrCode(event)" class="pt-2 border-t border-slate-100 space-y-2">
-      <label class="block text-xs font-semibold text-slate-600">Hoặc nhập mã 6 số hiển thị dưới QR của giáo viên trực:</label>
-      <div class="flex gap-2">
-        <input id="manualDynamicCodeInput" type="text" maxlength="6" placeholder="VD: 849201" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono font-bold uppercase tracking-widest" />
-        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-xl">Xác nhận</button>
-      </div>
-    </form>
   </div>
 </div>
   <script type="module">
@@ -4759,11 +4835,107 @@ function refreshBuildingDropdowns() {
       }
 
       errEl.classList.add("hidden");
-      currentUser = found;
+
+      // Mật khẩu vẫn là mặc định -> bắt buộc đổi trước khi vào hệ thống
+      if (found.password === DEFAULT_PASSWORD) {
+        pendingLoginUser = found;
+        openForcePasswordModal();
+        return;
+      }
+      completeLogin(found);
+    };
+
+    const DEFAULT_PASSWORD = "123456";
+    let pendingLoginUser = null;
+
+    function completeLogin(user) {
+      currentUser = user;
       hasSelectedBuildingStep = false;
       hasSelectedFloorStep = false;
       sessionStorage.setItem("dorm_session_user_v1", JSON.stringify(currentUser));
       updateAuthUI();
+    }
+
+    function forcePwText() {
+      const zh = currentLang === "zh";
+      return {
+        title:  zh ? "首次登入請變更密碼" : "Đổi mật khẩu lần đầu",
+        desc:   zh ? "您目前使用的是預設密碼，請先設定新密碼才能繼續。" : "Bạn đang dùng mật khẩu mặc định. Hãy đặt mật khẩu mới để tiếp tục.",
+        label1: zh ? "新密碼（至少 8 個字元）" : "Mật khẩu mới (tối thiểu 8 ký tự)",
+        label2: zh ? "再次輸入新密碼" : "Nhập lại mật khẩu mới",
+        cancel: zh ? "取消" : "Hủy",
+        submit: zh ? "儲存並繼續" : "Lưu và tiếp tục",
+        tooShort: zh ? "密碼至少需要 8 個字元。" : "Mật khẩu phải có ít nhất 8 ký tự.",
+        sameAsDefault: zh ? "不可再使用預設密碼。" : "Không được dùng lại mật khẩu mặc định.",
+        mismatch: zh ? "兩次輸入的密碼不一致。" : "Hai mật khẩu không khớp.",
+        notReady: zh ? "資料尚未載入，請稍後重試。" : "Dữ liệu chưa tải xong. Vui lòng thử lại."
+      };
+    }
+
+    function openForcePasswordModal() {
+      const x = forcePwText();
+      document.getElementById("forcePwTitle").textContent = x.title;
+      document.getElementById("forcePwDesc").textContent = x.desc;
+      document.getElementById("forcePwLabel1").textContent = x.label1;
+      document.getElementById("forcePwLabel2").textContent = x.label2;
+      document.getElementById("forcePwCancel").textContent = x.cancel;
+      document.getElementById("forcePwSubmit").textContent = x.submit;
+      document.getElementById("forcePw1").value = "";
+      document.getElementById("forcePw2").value = "";
+      document.getElementById("forcePwError").classList.add("hidden");
+      document.getElementById("forcePwModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("forcePw1").focus(), 0);
+    }
+
+    function closeForcePasswordModal() {
+      document.getElementById("forcePwModal").classList.add("hidden");
+      document.getElementById("forcePw1").value = "";
+      document.getElementById("forcePw2").value = "";
+    }
+
+    window.cancelForcedPassword = function () {
+      pendingLoginUser = null;
+      closeForcePasswordModal();
+      document.getElementById("loginPassword").value = "";
+    };
+
+    window.submitForcedPassword = function (e) {
+      e.preventDefault();
+      const x = forcePwText();
+      const err = document.getElementById("forcePwError");
+      const fail = msg => { err.textContent = msg; err.classList.remove("hidden"); };
+
+      if (!pendingLoginUser) { closeForcePasswordModal(); return; }
+      if (!isFirebaseReady || syncBlocked) return fail(x.notReady);
+
+      const p1 = document.getElementById("forcePw1").value.trim();
+      const p2 = document.getElementById("forcePw2").value.trim();
+      if (p1.length < 8)           return fail(x.tooShort);
+      if (p1 === DEFAULT_PASSWORD) return fail(x.sameAsDefault);
+      if (p1 !== p2)               return fail(x.mismatch);
+
+      const u = pendingLoginUser;
+      if (u.role === "STUDENT") {
+        studentPasswords[u.studentId || u.username] = p1;
+      } else {
+        const idx = staffAccounts.findIndex(
+          a => a.username.trim().toLowerCase() === u.username.trim().toLowerCase()
+        );
+        if (idx !== -1) {
+          staffAccounts[idx].password = p1;
+        } else {
+          // tài khoản mặc định chưa nằm trong danh sách lưu -> thêm vào để mật khẩu mới được ghi nhận
+          staffAccounts.push({ ...u, password: p1 });
+        }
+      }
+
+      const updated = { ...u, password: p1 };
+      pendingLoginUser = null;
+      closeForcePasswordModal();
+      // Phải đăng nhập (gán currentUser) TRƯỚC khi lưu: pushCloudState bỏ qua khi chưa có currentUser,
+      // khiến mật khẩu mới chỉ nằm trên máy này và bị dữ liệu Firebase ghi đè về mật khẩu mặc định.
+      completeLogin(updated);
+      persistAllState(true);
     };
 
     window.logout = function() {
@@ -8122,10 +8294,10 @@ window.openForgotPassword = function() {
       const studentScanQrText = document.getElementById("headerStudentScanQrText");
 
      if (teacherQrText) {
-       teacherQrText.textContent = isZh ? "即時 QR 碼 (30秒)" : "Mã QR Trực (30s)";
+       teacherQrText.textContent = isZh ? "掃描學生 QR" : "Quét QR sinh viên";
       }
      if (studentScanQrText) {
-       studentScanQrText.textContent = isZh ? "掃描晚歸 QR" : "Quét QR Về Muộn";
+       studentScanQrText.textContent = isZh ? "我的 QR 碼" : "Mã QR của tôi";
       }
       if (typeof window.syncClockCalendarLanguage === "function") {
        window.syncClockCalendarLanguage();
@@ -10695,12 +10867,18 @@ window.alert = function(msg) {
 
   return _origAlert(msg);
 };
-const DYNAMIC_QR_SECRET = "DORM_KTX_2026_SECRET";
-let teacherQrTimer = null, lastRenderedQrWindow = -1, html5QrScanner = null, isProcessingScan = false;
+// ===== QR VỀ KTX: sinh viên trình mã cá nhân, giáo viên/cán bộ trực quét và xác nhận =====
+// Sinh viên KHÔNG thể tự đánh dấu mình đã về: chỉ tài khoản trực (canConfirmStudentReturn) mới ghi được.
+// Mã của sinh viên đổi mỗi 30 giây để ảnh chụp màn hình gửi cho người khác nhanh chóng hết hạn.
+const STU_QR_PREFIX = "KTX_STU";
+const STU_QR_WINDOW = 30;      // giây
+const STU_QR_TOLERANCE = 2;    // chấp nhận lệch ±2 khung (≈ ±60s) do đồng hồ điện thoại lệch nhau
+let teacherQrTimer = null, lastRenderedQrWindow = -1, html5QrScanner = null, isProcessingScan = false, scannedResidentId = null;
+const qrT = (vi, zh) => (typeof currentLang !== "undefined" && currentLang === "zh") ? zh : vi;
 
-function computeDynamicOtp(winIdx) {
-  const str = `${DYNAMIC_QR_SECRET}::${winIdx}`;
-  let h1 = 0xdeadbeef ^ winIdx, h2 = 0x41c6ce57 ^ winIdx;
+function stuQrSig(rid, win) {
+  const str = `KTX::${rid}::${win}`;
+  let h1 = 0xdeadbeef ^ win, h2 = 0x41c6ce57 ^ win;
   for (let i = 0; i < str.length; i++) {
     const ch = str.charCodeAt(i);
     h1 = Math.imul(h1 ^ ch, 2654435761);
@@ -10708,97 +10886,198 @@ function computeDynamicOtp(winIdx) {
   }
   h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
   h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-  return String(Math.abs((4294967296 * (2097151 & h2) + (h1 >>> 0)) % 1000000)).padStart(6, "0");
+  return ((h2 >>> 0).toString(36) + (h1 >>> 0).toString(36)).slice(0, 10);
+}
+function currentQrWindow() { return Math.floor(Date.now() / 1000 / STU_QR_WINDOW); }
+
+// Trả về { rid } nếu mã hợp lệ, hoặc { error } nếu không
+function parseStudentQr(raw) {
+  const parts = String(raw || "").trim().split("|");
+  if (parts.length !== 4 || parts[0] !== STU_QR_PREFIX) return { error: qrT("Đây không phải mã QR sinh viên của hệ thống.", "這不是本系統的學生 QR 碼。") };
+  const [, rid, w, sig] = parts;
+  const win = Number(w);
+  if (!Number.isInteger(win) || stuQrSig(rid, win) !== sig) return { error: qrT("Mã QR không hợp lệ.", "QR 碼無效。") };
+  if (Math.abs(currentQrWindow() - win) > STU_QR_TOLERANCE) return { error: qrT("Mã QR đã hết hạn (có thể là ảnh chụp màn hình). Yêu cầu sinh viên mở lại mã trên điện thoại.", "QR 碼已過期（可能是截圖），請學生重新開啟。") };
+  return { rid };
 }
 
-function verifyDynamicQrInput(raw) {
-  const txt = String(raw || "").trim().toUpperCase();
-  const nowSec = Math.floor(Date.now() / 1000);
-  const curWin = Math.floor(nowSec / 30);
-  const validWins = (nowSec % 30) <= 5 ? [curWin, curWin - 1] : [curWin];
-  if (txt.startsWith("DORM_LATE_QR|")) {
-    const [, w, c] = txt.split("|");
-    return validWins.includes(Number(w)) && computeDynamicOtp(Number(w)) === c;
-  }
-  return /^\d{6}$/.test(txt) && validWins.some(w => computeDynamicOtp(w) === txt);
+function getMyResident() {
+  return (typeof getScopedResidents === "function" ? getScopedResidents() : [])[0] || null;
+}
+function isResidentReturnedToday(rid) {
+  const ses = getActiveAttendanceSessionDate();
+  return attendanceRecords?.[ses]?.[String(rid)] === "PRESENT";
+}
+function residentPlaceText(r) {
+  return [r.building, r.floor, r.room ? qrT("Phòng ", "房 ") + r.room : ""].filter(Boolean).join(" · ");
+}
+function setQrFeedback(kind, text) {
+  const fb = document.getElementById("qrScanFeedback");
+  if (!fb) return;
+  if (!text) { fb.classList.add("hidden"); return; }
+  const cls = { err: "bg-rose-50 text-rose-700", ok: "bg-emerald-50 text-emerald-700", info: "bg-slate-100 text-slate-700" }[kind] || "";
+  fb.className = "text-xs font-semibold px-3 py-2 rounded-xl " + cls;
+  fb.textContent = text;
 }
 
-window.openTeacherDynamicQrModal = () => {
- if (!currentUser || !["ADMIN", "DORM_TEACHER", "OFFICER"].includes(currentUser.role)) return;
-  const m = document.getElementById("teacherDynamicQrModal");
+// ---------- Sinh viên: hiển thị mã QR cá nhân ----------
+window.openStudentScanQrModal = () => {
+  if (!currentUser || currentUser.role !== "STUDENT") return;
+  const me = getMyResident();
+  if (!me) { alert(qrT("Không tìm thấy hồ sơ ký túc xá của bạn. Vui lòng liên hệ quản lý KTX.", "找不到您的宿舍資料，請聯絡宿舍管理員。")); return; }
+  const m = document.getElementById("studentScanQrModal");
   m.classList.remove("hidden"); m.classList.add("flex");
+  document.getElementById("myQrName").textContent = me.name || "";
+  document.getElementById("myQrInfo").textContent = [qrT("MSSV ", "學號 ") + (me.studentId || ""), residentPlaceText(me)].join(" · ");
   lastRenderedQrWindow = -1;
   const tick = () => {
     const nowSec = Math.floor(Date.now() / 1000);
-    const win = Math.floor(nowSec / 30);
-    const rem = 30 - (nowSec % 30);
-    const code = computeDynamicOtp(win);
+    const win = Math.floor(nowSec / STU_QR_WINDOW);
+    const rem = STU_QR_WINDOW - (nowSec % STU_QR_WINDOW);
     document.getElementById("qrCountdownSeconds").textContent = `${rem}s`;
-    document.getElementById("qrCountdownBar").style.width = `${Math.round((rem / 30) * 100)}%`;
-    document.getElementById("qrBackupCodeDisplay").textContent = code;
+    document.getElementById("qrCountdownBar").style.width = `${Math.round((rem / STU_QR_WINDOW) * 100)}%`;
     if (win !== lastRenderedQrWindow) {
       lastRenderedQrWindow = win;
       const box = document.getElementById("dynamicQrCanvasBox");
       box.innerHTML = "";
-      new QRCode(box, { text: `DORM_LATE_QR|${win}|${code}`, width: 200, height: 200 });
+      const payload = `${STU_QR_PREFIX}|${me.id}|${win}|${stuQrSig(String(me.id), win)}`;
+      if (typeof QRCode === "function") new QRCode(box, { text: payload, width: 220, height: 220, correctLevel: QRCode.CorrectLevel ? QRCode.CorrectLevel.M : undefined });
+      else box.textContent = qrT("Không tải được thư viện QR. Kiểm tra kết nối mạng.", "QR 函式庫載入失敗，請檢查網路。");
     }
+    const banner = document.getElementById("myQrReturnedBanner");
+    const done = isResidentReturnedToday(me.id);
+    banner.classList.toggle("hidden", !done);
+    if (done) banner.textContent = qrT("✔ Bạn đã được xác nhận có mặt tại KTX hôm nay.", "✔ 您今天已確認在宿舍。");
   };
   tick();
   clearInterval(teacherQrTimer);
   teacherQrTimer = setInterval(tick, 500);
 };
 
-window.closeTeacherDynamicQrModal = () => {
+window.closeStudentScanQrModal = () => {
   clearInterval(teacherQrTimer);
+  const m = document.getElementById("studentScanQrModal");
+  m.classList.add("hidden"); m.classList.remove("flex");
+};
+
+// ---------- Giáo viên / cán bộ trực: quét mã của sinh viên ----------
+async function stopStudentQrScanner() {
+  const s = html5QrScanner; html5QrScanner = null;
+  if (!s) return;
+  try { if (s.isScanning) await s.stop(); } catch (e) {}
+  try { s.clear(); } catch (e) {}
+}
+
+async function startStudentQrScanner() {
+  await stopStudentQrScanner();
+  if (typeof Html5Qrcode !== "function") { setQrFeedback("err", qrT("Không tải được thư viện quét QR. Kiểm tra mạng, hoặc nhập MSSV bên dưới.", "QR 掃描函式庫載入失敗，請檢查網路或輸入學號。")); return; }
+  const scanner = new Html5Qrcode("qrReaderViewport");
+  html5QrScanner = scanner;
+  try {
+    await scanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 220, height: 220 } },
+      decoded => { if (!isProcessingScan) { isProcessingScan = true; handleScannedStudentQr(decoded); } },
+      () => {}
+    );
+    // Modal đã bị đóng trong lúc camera đang khởi động -> tắt ngay
+    if (html5QrScanner !== scanner) { try { await scanner.stop(); scanner.clear(); } catch (e) {} }
+  } catch (err) {
+    if (html5QrScanner === scanner) html5QrScanner = null;
+    setQrFeedback("err", qrT("Không mở được camera. Hãy cho phép quyền camera (trang phải chạy qua https://), hoặc nhập MSSV bên dưới.", "無法開啟相機，請允許相機權限（需 https://），或在下方輸入學號。"));
+  }
+}
+
+window.openTeacherDynamicQrModal = () => {
+  if (!canConfirmStudentReturn()) return;
+  const m = document.getElementById("teacherDynamicQrModal");
+  m.classList.remove("hidden"); m.classList.add("flex");
+  document.getElementById("manualDynamicCodeInput").value = "";
+  hideScannedStudentCard();
+  setQrFeedback("info", qrT("Đang mở camera…", "正在開啟相機…"));
+  isProcessingScan = false;
+  startStudentQrScanner().then(() => { if (html5QrScanner) setQrFeedback(null); });
+};
+
+window.closeTeacherDynamicQrModal = () => {
+  stopStudentQrScanner();
+  isProcessingScan = false;
+  scannedResidentId = null;
   const m = document.getElementById("teacherDynamicQrModal");
   m.classList.add("hidden"); m.classList.remove("flex");
 };
 
-window.openStudentScanQrModal = () => {
-  const m = document.getElementById("studentScanQrModal");
-  m.classList.remove("hidden"); m.classList.add("flex");
-  document.getElementById("qrScanFeedback").classList.add("hidden");
-  isProcessingScan = false;
-  html5QrScanner = new Html5Qrcode("qrReaderViewport");
-  html5QrScanner.start(
-    { facingMode: "environment" },
-    { fps: 10, qrbox: { width: 220, height: 220 } },
-    (decoded) => {
-      if (isProcessingScan) return;
-      isProcessingScan = true;
-      processStudentQrVerification(decoded);
-    },
-    () => {}
-  ).catch(() => {});
-};
+function hideScannedStudentCard() {
+  scannedResidentId = null;
+  document.getElementById("qrScanResultCard")?.classList.add("hidden");
+}
 
-window.closeStudentScanQrModal = () => {
-  if (html5QrScanner) html5QrScanner.stop().then(() => html5QrScanner.clear()).catch(() => {});
-  const m = document.getElementById("studentScanQrModal");
-  m.classList.add("hidden"); m.classList.remove("flex");
-};
+function showScannedStudentCard(r) {
+  scannedResidentId = String(r.id);
+  const card = document.getElementById("qrScanResultCard");
+  document.getElementById("qrResName").textContent = r.name || "";
+  document.getElementById("qrResInfo").textContent = [qrT("MSSV ", "學號 ") + (r.studentId || ""), r.className || "", residentPlaceText(r)].filter(Boolean).join(" · ");
+  const st = document.getElementById("qrResStatus");
+  const pending = (entryExitLogs || []).filter(l => String(l.residentId) === scannedResidentId && !l.returnedAt);
+  const parts = [];
+  if (isResidentReturnedToday(r.id)) { parts.push(qrT("Đã được xác nhận có mặt hôm nay.", "今日已確認在宿舍。")); st.className = "text-xs font-semibold mt-2 text-emerald-700"; }
+  else { parts.push(qrT("Chưa xác nhận về hôm nay.", "今日尚未確認返舍。")); st.className = "text-xs font-semibold mt-2 text-amber-700"; }
+  if (pending.length) parts.push(qrT("Có đăng ký về muộn", "有晚歸登記") + (pending[0].expectedTime && pending[0].expectedTime !== "-" ? ` (${qrT("dự kiến", "預計")} ${pending[0].expectedTime})` : ""));
+  st.textContent = parts.join(" ");
+  card.classList.remove("hidden");
+  setQrFeedback(null);
+  card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
 
-window.submitManualDynamicQrCode = (e) => {
-  e.preventDefault();
-  processStudentQrVerification(document.getElementById("manualDynamicCodeInput").value);
-};
+function findResidentInMyScope(pred) {
+  const all = (residents || []).filter(Boolean);
+  const found = all.find(pred);
+  if (!found) return { error: qrT("Không tìm thấy sinh viên này trong hệ thống.", "系統中找不到此學生。") };
+  const inScope = getScopedResidents().some(r => String(r.id) === String(found.id));
+  if (!inScope) return { error: qrT(`${found.name || ""} không thuộc khu bạn phụ trách.`, `${found.name || ""} 不在您負責的範圍內。`) };
+  return { resident: found };
+}
 
-function processStudentQrVerification(rawPayload) {
-  const fb = document.getElementById("qrScanFeedback");
-  fb.classList.remove("hidden");
-  if (!verifyDynamicQrInput(rawPayload)) {
-    fb.className = "text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-700";
-    fb.textContent = "Mã QR không hợp lệ hoặc đã hết hạn 30 giây!";
-    setTimeout(() => { isProcessingScan = false; }, 1000);
+function handleScannedStudentQr(raw) {
+  const parsed = parseStudentQr(raw);
+  const res = parsed.error ? parsed : findResidentInMyScope(r => String(r.id) === parsed.rid);
+  if (res.error) {
+    setQrFeedback("err", res.error);
+    setTimeout(() => { if (!scannedResidentId) isProcessingScan = false; }, 1500);
     return;
   }
-  const studentRes = getAttendanceEligibleResidents()[0];
-  if (!studentRes) return;
-  markStudentReturnedById(studentRes.id, studentRes.studentId);
-  fb.className = "text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700";
-  fb.textContent = "Xác nhận về KTX thành công!";
-  setTimeout(() => window.closeStudentScanQrModal(), 900);
+  try { navigator.vibrate?.(80); } catch (e) {}
+  showScannedStudentCard(res.resident); // giữ isProcessingScan = true cho đến khi xác nhận / bỏ qua
 }
+
+window.lookupStudentForReturn = (e) => {
+  e.preventDefault();
+  if (!canConfirmStudentReturn()) return;
+  const sid = document.getElementById("manualDynamicCodeInput").value.trim().toLowerCase();
+  if (!sid) return;
+  const res = findResidentInMyScope(r => (r.studentId || "").trim().toLowerCase() === sid);
+  if (res.error) { setQrFeedback("err", res.error); return; }
+  isProcessingScan = true;
+  showScannedStudentCard(res.resident);
+};
+
+window.resumeStudentQrScan = () => {
+  hideScannedStudentCard();
+  document.getElementById("manualDynamicCodeInput").value = "";
+  isProcessingScan = false;
+};
+
+window.confirmScannedStudentReturn = () => {
+  if (!canConfirmStudentReturn() || !scannedResidentId) return;
+  if (!isFirebaseReady || syncBlocked) { setQrFeedback("err", qrT("Chưa kết nối Firebase, chưa thể lưu. Vui lòng thử lại.", "尚未連線 Firebase，暫時無法儲存。")); return; }
+  const r = residents.find(x => String(x.id) === scannedResidentId);
+  if (!r) { hideScannedStudentCard(); isProcessingScan = false; return; }
+  if (markStudentReturnedById(r.id, r.studentId)) {
+    window.resumeStudentQrScan();
+    setQrFeedback("ok", qrT(`Đã xác nhận ${r.name || ""} về KTX. Có thể quét người tiếp theo.`, `已確認 ${r.name || ""} 返舍，可掃描下一位。`));
+  }
+};
+
 function getDormRoomsData(residentsList = residents, savedRooms = getRoomCollection()) {
   residentsList = residentsList.filter(Boolean);
   savedRooms = savedRooms.filter(Boolean);
@@ -11090,39 +11369,18 @@ setText(
  window.renderRoomManagement = renderRoomManagement;
 
 function syncQrModalLanguage() {
-  const isZh = (typeof currentLang !== "undefined" && currentLang === "zh") || document.documentElement.lang === "zh";
-  const map = isZh
-    ? {
-        qrModalTitle: "晚歸確認動態 QR 碼",
-        qrModalSubtitle: "每 30 秒自動更新一次",
-        qrCountdownLabel: "重新產生倒數：",
-        qrBackupCodeLabel: "備用驗證碼（6 碼）："
-      }
-    : {
-        qrModalTitle: "Mã QR Động Xác Nhận Về Muộn",
-        qrModalSubtitle: "Tự động làm mới sau mỗi 30 giây",
-        qrCountdownLabel: "Làm mới mã sau:",
-        qrBackupCodeLabel: "Mã dự phòng (6 số):"
-      };
-
-  Object.entries(map).forEach(([id, text]) => {
-    if (id === "qrModalTitle") {
-      ["teacherQrModalTitle", "studentQrModalTitle"].forEach((targetId) => {
-        const el = document.getElementById(targetId);
-        if (el) el.textContent = text;
-      });
-      return;
-    }
-    if (id === "qrModalSubtitle") {
-      ["teacherQrModalSubtitle", "studentQrModalSubtitle"].forEach((targetId) => {
-        const el = document.getElementById(targetId);
-        if (el) el.textContent = text;
-      });
-      return;
-    }
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
-  });
+  const zh = (typeof currentLang !== "undefined" && currentLang === "zh") || document.documentElement.lang === "zh";
+  const set = (id, vi, z) => { const el = document.getElementById(id); if (el) el.textContent = zh ? z : vi; };
+  set("teacherQrModalTitle", "Quét QR sinh viên về KTX", "掃描學生返舍 QR 碼");
+  set("teacherQrModalSubtitle", "Quét mã QR trên điện thoại của sinh viên, đối chiếu mặt rồi xác nhận", "掃描學生手機上的 QR 碼，核對本人後確認");
+  set("studentQrModalTitle", "Mã QR của tôi", "我的 QR 碼");
+  set("studentQrModalSubtitle", "Đưa mã này cho giáo viên / cán bộ trực quét khi về KTX", "返舍時請出示此碼給值班老師／幹部掃描");
+  set("qrCountdownLabel", "Làm mới mã sau:", "重新產生倒數：");
+  set("myQrNote", "Mã tự đổi liên tục, ảnh chụp màn hình sẽ hết hạn sau khoảng 1 phút.", "QR 碼會持續更新，截圖約 1 分鐘後失效。");
+  set("qrResConfirmBtn", "Xác nhận đã về", "確認已返舍");
+  set("qrResNextBtn", "Bỏ qua", "略過");
+  set("qrManualLabel", "Sinh viên không mở được mã? Nhập MSSV (sinh viên phải có mặt trước bạn):", "學生無法開啟 QR 碼？輸入學號（學生須在您面前）：");
+  set("qrManualBtn", "Tìm", "查詢");
 }
 (function bindStudentMgmtFastSearch() {
   const input = document.getElementById("studentMgmtSearchInput");
@@ -12715,5 +12973,119 @@ data.updatedAt = changedAt;
   </div>
 </div>
 <button id="annSettings" hidden>Thông báo / 公告</button><button id="enrollmentAction" hidden class="fixed bottom-36 right-6 z-[9980] bg-indigo-700 text-white rounded-xl p-3 shadow-lg"></button>
+<style id="modal-manager-style">
+  html.modal-open, html.modal-open body { overflow: hidden !important; }
+  /* Cửa sổ cao hơn màn hình: cuộn bên trong lớp nền, vẫn căn giữa khi đủ chỗ */
+  .modal-scrollable { overflow-y: auto; overscroll-behavior: contain; align-items: flex-start !important; }
+  .modal-scrollable > * { margin-top: auto; margin-bottom: auto; }
+</style>
+<script>
+// ===== Quản lý chung cho các cửa sổ (modal) =====
+// - Esc đóng cửa sổ trên cùng
+// - Bấm ra vùng tối bên ngoài để đóng (chỉ cửa sổ không có ô nhập liệu, tránh mất dữ liệu đang gõ)
+// - Khóa cuộn trang phía sau khi có cửa sổ đang mở
+(function () {
+  // [id, hàm đóng, cho phép bấm nền để đóng]
+  const MODALS = [
+    ["forcePwModal", () => window.cancelForcedPassword?.(), false],
+    ["formModal", () => window.closeModal?.(), false],
+    ["submitFloorModal", () => window.closeSubmitFloorModal?.(), false],
+    ["curfewSettingsModal", () => window.closeCurfewSettingsModal?.(), false],
+    ["curfewOutModal", () => window.closeCurfewOutModal?.(), false],
+    ["lateRegisterModal", () => window.closeLateRegisterModal?.(), false],
+    ["quickStatusModal", () => window.closeQuickStatusModal?.(), false],
+    ["dedicatedRequestModal", () => window.closeDedicatedRequestModal?.(), false],
+    ["changePasswordModal", () => window.closeChangePasswordModal?.(), false],
+    ["accountsModal", () => window.closeAccountsModal?.(), true],
+    ["teachersModal", () => window.closeTeachersModal?.(), true],
+    ["officersModal", () => window.closeOfficersModal?.(), true],
+    ["systemSettingsModal", () => window.closeSystemSettingsModal?.(), true],
+    ["teacherDynamicQrModal", () => window.closeTeacherDynamicQrModal?.(), true],
+    ["studentScanQrModal", () => window.closeStudentScanQrModal?.(), true],
+    ["addBuildingModal", () => window.closeAddBuildingModal?.(), false],
+    ["roomRequestModal", () => { const m = document.getElementById("roomRequestModal"); m?.classList.add("hidden"); m?.classList.remove("flex"); }, false],
+    ["selfProfileModal", () => window.closeSelfProfileEdit?.(), false],
+    ["profileReviewModal", () => window.closeProfileReview?.(), true]
+  ];
+  // Hai cửa sổ này đã có xử lý Esc và khóa cuộn riêng: chỉ tính vào khóa cuộn
+  const SELF_HANDLED = ["studentProfileOverlay", "appThemePanel"];
+
+  const isShown = el => !!el && !el.classList.contains("hidden") && !el.hidden && getComputedStyle(el).display !== "none";
+  const zOf = el => { const z = parseInt(getComputedStyle(el).zIndex, 10); return isNaN(z) ? 0 : z; };
+
+  function topOpenModal() {
+    let top = null;
+    for (const entry of MODALS) {
+      const el = document.getElementById(entry[0]);
+      if (!isShown(el)) continue;
+      // z-index cao hơn ở trên; bằng nhau thì phần tử nằm sau trong trang ở trên
+      if (!top || zOf(el) > zOf(top.el) || (zOf(el) === zOf(top.el) && (top.el.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)))
+        top = { el, close: entry[1] };
+    }
+    return top;
+  }
+
+  function updateScrollLock() {
+    const open = MODALS.some(([id]) => isShown(document.getElementById(id))) ||
+      SELF_HANDLED.some(id => isShown(document.getElementById(id))) ||
+      [...document.querySelectorAll('body > [aria-modal="true"]')].some(isShown) || // thông báo tạo động
+      !!document.querySelector("dialog[open]");
+    document.documentElement.classList.toggle("modal-open", open);
+  }
+
+  function init() {
+    const watch = new MutationObserver(updateScrollLock);
+    for (const [id, , backdropClose] of MODALS) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      el.classList.add("modal-scrollable");
+      watch.observe(el, { attributes: true, attributeFilter: ["class", "style", "hidden"] });
+      if (backdropClose) {
+        let downOnBackdrop = false;
+        el.addEventListener("mousedown", e => { downOnBackdrop = e.target === el; });
+        el.addEventListener("click", e => {
+          if (e.target === el && downOnBackdrop) MODALS.find(m => m[0] === id)[1]();
+          downOnBackdrop = false;
+        });
+      }
+    }
+    for (const id of SELF_HANDLED) {
+      const el = document.getElementById(id);
+      if (el) watch.observe(el, { attributes: true, attributeFilter: ["class", "style", "hidden"] });
+    }
+    watch.observe(document.body, { childList: true }); // thông báo / popup tạo động
+    watch.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] }); // <dialog> mở / đóng
+
+    // Đăng xuất: đóng mọi cửa sổ còn mở, để người dùng tiếp theo trên cùng máy
+    // không bị hộp thoại của tài khoản trước (vd. "Ngày nhập học") che màn hình đăng nhập.
+    const origLogout = window.logout;
+    if (typeof origLogout === "function") {
+      window.logout = function () {
+        for (const [id, close] of MODALS) { if (isShown(document.getElementById(id))) { try { close(); } catch (e) {} } }
+        window.closeStudentProfile?.(); window.closeAppThemePanel?.();
+        document.querySelectorAll("dialog[open]").forEach(d => {
+          // gửi "cancel" trước để mã đang chờ hộp thoại nhận kết quả "Hủy" và tự dọn dẹp
+          try { d.dispatchEvent(new Event("cancel", { cancelable: true })); } catch (e) {}
+          try { if (d.open) d.close(); } catch (e) {}
+          d.remove();
+        });
+        document.querySelectorAll('body > [aria-modal="true"]').forEach(d => d.remove());
+        return origLogout.apply(this, arguments);
+      };
+    }
+    updateScrollLock();
+
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (SELF_HANDLED.some(id => isShown(document.getElementById(id)))) return; // để xử lý riêng của chúng chạy
+      const top = topOpenModal();
+      if (top) { e.preventDefault(); top.close(); }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>
